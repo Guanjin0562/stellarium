@@ -1529,10 +1529,12 @@ bool SolarSystem::loadPlanets(const QString& filePath)
 
 	// Also comets just have static textures.
 	if (!Comet::comaTexture)
-		Comet::comaTexture = StelApp::getInstance().getTextureManager().createTextureThread(StelFileMgr::getInstallationDir()+"/textures/cometComa.png", StelTexture::StelTextureParams(true, GL_LINEAR, GL_CLAMP_TO_EDGE));
+		Comet::comaTexture = StelApp::getInstance().getTextureManager().createTextureThread(StelFileMgr::getInstallationDir()+"/textures/cometComa.png",
+		                                                                                    StelTexture::Params().enableMipmapGen());
 	//tail textures. We use paraboloid tail bodies, textured like a fisheye sphere, i.e. center=head. The texture should be something like a mottled star to give some structure.
 	if (!Comet::tailTexture)
-		Comet::tailTexture = StelApp::getInstance().getTextureManager().createTextureThread(StelFileMgr::getInstallationDir()+"/textures/cometTail.png", StelTexture::StelTextureParams(true, GL_LINEAR, GL_CLAMP_TO_EDGE));
+		Comet::tailTexture = StelApp::getInstance().getTextureManager().createTextureThread(StelFileMgr::getInstallationDir()+"/textures/cometTail.png",
+		                                                                                    StelTexture::Params().enableMipmapGen());
 
 	if (readOk==0)
 		qWarning().noquote() << "No Solar System objects loaded from" << QDir::toNativeSeparators(filePath);
@@ -2060,6 +2062,7 @@ void SolarSystem::postDrawAsteroidMarkers(StelPainter *sPainter)
 // Draw a point source halo.
 bool SolarSystem::drawAsteroidMarker(StelCore* core, StelPainter* sPainter, const float x, const float y, Vec3f &color)
 {
+	Q_UNUSED(core)
 	const float reducer=markerFader.getInterstate();
 	if (reducer==0.)
 		return false;

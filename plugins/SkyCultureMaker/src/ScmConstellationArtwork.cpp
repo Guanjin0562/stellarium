@@ -71,7 +71,7 @@ void scm::ScmConstellationArtwork::setupArt()
 		return;
 	}
 
-	artTexture = app.getTextureManager().createTexture(artwork, StelTexture::StelTextureParams(true));
+	artTexture = app.getTextureManager().createTexture(artwork, StelTexture::Params().enableMipmapGen());
 
 	// Coded is copied from src/modules/ConstellationMgr.cpp from loadlinesNamesAndArt
 	// This is done because the functions are public and not separable to only showing the Art
@@ -183,6 +183,16 @@ void scm::ScmConstellationArtwork::setArtwork(const QImage &artwork)
 const QImage &scm::ScmConstellationArtwork::getArtwork() const
 {
 	return artwork;
+}
+
+void scm::ScmConstellationArtwork::setSourceImageFileName(const QString &fileName)
+{
+	sourceImageFileName = fileName;
+}
+
+const QString &scm::ScmConstellationArtwork::getSourceImageFileName() const
+{
+	return sourceImageFileName;
 }
 
 bool scm::ScmConstellationArtwork::getHasArt() const

@@ -457,7 +457,10 @@ void HipsSurvey::draw(StelPainter* sPainter, double angle, HipsSurvey::DrawCallb
 		if (landscapeMgr)
 		{
 			const float atmLum = qMax(0.f, landscapeMgr->getAtmosphereAverageLuminance() - lightPollutionLum);
-			const float modelFactor = landscapeMgr->getAtmosphereModel() == "showmysky" ? 0.2f : 1.f;
+			const auto atmoModel = landscapeMgr->getAtmosphereModel();
+			const bool smsLikeAtmosphere = atmoModel.compare(L1S("showmysky"), Qt::CaseInsensitive) == 0 ||
+			                               atmoModel.compare(L1S("lightweight"), Qt::CaseInsensitive) == 0;
+			const float modelFactor = smsLikeAtmosphere ? 0.2f : 1.f;
 			const float atmFactor = qMax(0.35f, 50.0f * (0.02f - modelFactor * atmLum));
 			extinctionColor *= atmFactor * atmFactor;
 		}
@@ -620,7 +623,7 @@ HipsTile* HipsSurvey::getTile(int order, int pix)
 		const bool isShifted = planetarySurvey && properties["type"].toString().isEmpty();
 		const int texturePix = isShifted ? shiftPix180deg(order, pix) : pix;
 		QUrl path = getUrlFor(QString("Norder%1/Dir%2/Npix%3.%4").arg(order).arg((texturePix / 10000) * 10000).arg(texturePix).arg(ext));
-		const StelTexture::StelTextureParams texParams(true, GL_LINEAR, GL_CLAMP_TO_EDGE, true, 1, false);
+		const auto texParams = StelTexture::Params().enableMipmapGen().enableMipmapFilter().disallowHttp2();
 		tile->texture = texMgr.createTextureThread(path.url(), texParams, false);
 
 		// Use the allsky image until we load the full texture.

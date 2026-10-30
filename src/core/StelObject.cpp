@@ -151,7 +151,7 @@ float StelObject::getVMagnitude(const StelCore* core) const
 Vec4d StelObject::getRTSTime(const StelCore *core, const double altitude) const
 {
 	const StelLocation loc=core->getCurrentLocation();
-	if (loc.name.contains("->")) // a spaceship
+	if (core->getCurrentObserver()->isObserverLifeOver()) // a spaceship
 		return Vec4d(0., 0., 0., -1000.);
 
 	//StelObjectMgr* omgr=GETSTELMODULE(StelObjectMgr);
@@ -430,7 +430,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 	Q_UNUSED(az_app)
 
 	if (withTables && (flags&(RaDecJ2000|RaDecOfDate|HourAngle|AltAzi|GalacticCoord|SupergalacticCoord|EclipticCoordJ2000) || ((flags&EclipticCoordOfDate) && (currentPlanet==L1S("Earth")))))
-		res += "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+		res += "<table class='info-string'>";
 	else
 		res+="<br/>";
 
@@ -785,7 +785,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 		QString eqlObl = q_("Ecliptic obliquity");
 		if (withTables)
 		{
-			res += "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+			res += "<table class='info-string'>";
 			res += QString("<tr><td>%1 (%3):</td><td>%2</td></tr>").arg(eqlObl, firstCoordinate, cepoch);
 		}
 		else
@@ -799,7 +799,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 	if (flags&OtherCoord)
 	{
 		if (withTables)
-			res += "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+			res += "<table class='info-string'>";
 		res += getExtraInfoStrings(OtherCoord).join("");
 		res += omgr->getExtraInfoStrings(OtherCoord).join("");
 		if (withTables)
@@ -816,7 +816,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 
 		if (withTables)
 		{
-			res += "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+			res += "<table class='info-string'>";
 			res += QString("<tr><td>%1:</td><td style='text-align:right;'>%2</td></tr>").arg(STc, STd);
 		}
 		else
@@ -873,7 +873,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 		int year, month, day;
 
 		if (withTables && !(flags&SiderealTime && currentPlanet==L1S("Earth")))
-			res += "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+			res += "<table class='info-string'>";
 
 		// Rise
 		StelUtils::getDateFromJulianDay(rts[0]+utcShift, &year, &month, &day);
@@ -1020,7 +1020,7 @@ QString StelObject::getCommonInfoString(const StelCore *core, const InfoStringGr
 
 			if (withTables)
 			{
-				res += "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+				res += "<table class='info-string'>";
 				res += QString("<tr><td>%1:</td><td style='text-align:right;'>%2:</td><td style='text-align:right;'>%3</td><td style='text-align:right;'>/%4:</td><td style='text-align:right;'>%5</td></tr>").arg(event,  azStr,  firstCoordinate, haStr, secondCoordinate);
 			}
 			else
@@ -1149,7 +1149,6 @@ QString StelObject::getCommonNarration(const StelCore *core, const InfoStringGro
 	//const QString cepoch = qc_("on date", "coordinates for current epoch");
 	const QString currentPlanetName = core->getCurrentPlanet()->getEnglishName();
 	const QString apparent = " " + (withAtmosphere && (airmass>-1.f) ? q_("(apparent)") : "");
-	const QString dash = QChar(0x2014);
 	const double currentJD = core->getJD();
 	const double utcShift = core->getUTCOffset(currentJD) / 24.; // Fix DST shift...
 	QString currentObjStr = getEnglishName();
@@ -1676,8 +1675,8 @@ void StelObject::postProcessInfoString(QString& str, const InfoStringGroup& flag
 	static const QString LRM{"\u200e"}; // left-right-mark which may be present in Arab strings from translations.
 
 	str.replace(LRM, "");
-	str.replace(FSI, "<span dir=\"auto\">");
-	//str.replace(FSI, "<span dir=\"ltr\">");
+	str.replace(FSI, "<span dir='auto'>");
+	//str.replace(FSI, "<span dir='ltr'>");
 	str.replace(PDI, "</span>");
 
 	StelObjectMgr* omgr;
@@ -1707,7 +1706,7 @@ void StelObject::postProcessInfoString(QString& str, const InfoStringGroup& flag
 		static const QRegularExpression tdRe3("<td \\w+=\"[^\"]*\">");
 		static const QRegularExpression tableRe2("<table\\s*>");
 		static const QRegularExpression tableRe3("<table style='[^']*'>");
-		static const QRegularExpression tableRe4("<table style=\"[^\"]*\">");
+		static const QRegularExpression tableRe5("<table class='[^']*'>");
 		str.replace("<b>", "");
 		str.replace("</b>", "");
 		str.replace(h2Re, "");
@@ -1721,25 +1720,8 @@ void StelObject::postProcessInfoString(QString& str, const InfoStringGroup& flag
 		str.replace("</tr>", "\n");
 		str.replace(tableRe2, "");
 		str.replace(tableRe3, "");
-		str.replace(tableRe4, "");
+		str.replace(tableRe5, "");
 		str.replace("</table>", "");
-	}
-	else if(!(flags&NoFont))
-	{
-		Vec3f color = getInfoColor();
-		StelCore* core = StelApp::getInstance().getCore();
-		if (StelApp::getInstance().getFlagOverwriteInfoColor())
-		{
-			// make info text more readable...
-			color = StelApp::getInstance().getOverwriteInfoColor();
-		}
-		if (core->isBrightDaylight() && !StelApp::getInstance().getVisionModeNight())
-		{
-			// make info text more readable when atmosphere enabled at daylight.
-			color = StelApp::getInstance().getDaylightInfoColor();
-		}
-		str.prepend(QString("<font color=%1>").arg(color.toHtmlColor()));
-		str.append(QString("</font>"));
 	}
 }
 
@@ -2029,7 +2011,7 @@ QString StelObject::getSolarLunarInfoString(const StelCore *core, const InfoStri
 		const bool withDecimalDegree = StelApp::getInstance().getFlagUseDecDegreesCoords();
 
 		if (withTables)
-			oss << "<table style='margin:0em 0em 0em -0.125em;border-spacing:0px;border:0px;'>";
+			oss << "<table class='info-string'>";
 		const bool useSouthAzimuth = StelApp::getInstance().getFlagSouthAzimuthUsage();
 		const bool withDesignations = StelApp::getInstance().getFlagUseCCSDesignation();
 		double az, alt;
@@ -2120,5 +2102,6 @@ QString StelObject::getSolarLunarNarration(const StelCore *core, const InfoStrin
 
 QString StelObject::getNarration(const StelCore *core, const InfoStringGroup &flags) const
 {
+	Q_UNUSED(core) Q_UNUSED(flags)
 	return getNameI18n();
 }

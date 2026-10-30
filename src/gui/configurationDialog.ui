@@ -165,8 +165,8 @@
          </property>
          <property name="icon">
           <iconset>
-           <normalon>:/graphicGui/tabTools.png</normalon>
-           <selectedon>:/graphicGui/tabTools-selected.png</selectedon>
+           <normalon>:/graphicGui/tabSpeech.png</normalon>
+           <selectedon>:/graphicGui/tabSpeech-selected.png</selectedon>
           </iconset>
          </property>
         </item>
@@ -2462,7 +2462,7 @@
                 </spacer>
                </item>
                <item>
-                <widget class="QPushButton" name="editShortcutsPushButton">
+                <widget class="QToolButton" name="editShortcutsToolButton">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -2723,6 +2723,24 @@
                </item>
               </layout>
              </item>
+             <item row="11" column="3">
+              <layout class="QHBoxLayout" name="horizontalLayout_toolbarCorner">
+               <item>
+                <widget class="QLabel" name="labelToolbarCorner">
+                 <property name="text">
+                  <string>Toolbar location:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="toolbarCornerComboBox">
+                 <property name="toolTip">
+                  <string>Corner of the screen where both toolbar bars are docked</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
              <item row="11" column="1">
               <layout class="QHBoxLayout" name="horizontalLayout_11">
                <item>
@@ -2800,7 +2818,7 @@
                 <widget class="QLineEdit" name="screenshotDirEdit"/>
                </item>
                <item>
-                <widget class="QPushButton" name="screenshotBrowseButton">
+                <widget class="QToolButton" name="screenshotBrowseButton">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -2818,7 +2836,7 @@
                 </widget>
                </item>
                <item>
-                <widget class="QPushButton" name="pushButtonConfigureScreenshotsDialog">
+                <widget class="QToolButton" name="toolButtonConfigureScreenshotsDialog">
                  <property name="toolTip">
                   <string>Rules for screenshot file naming</string>
                  </property>
@@ -3476,7 +3494,7 @@
   <tabstop>gravityLabelCheckbox</tabstop>
   <tabstop>autoZoomResetsDirectionCheckbox</tabstop>
   <tabstop>enableKeysNavigationCheckBox</tabstop>
-  <tabstop>editShortcutsPushButton</tabstop>
+  <tabstop>editShortcutsToolButton</tabstop>
   <tabstop>enableMouseNavigationCheckBox</tabstop>
   <tabstop>enableMouseZoomingCheckBox</tabstop>
   <tabstop>mouseTimeoutCheckbox</tabstop>
@@ -3502,7 +3520,7 @@
   <tabstop>fontSaveToolButton</tabstop>
   <tabstop>screenshotDirEdit</tabstop>
   <tabstop>screenshotBrowseButton</tabstop>
-  <tabstop>pushButtonConfigureScreenshotsDialog</tabstop>
+  <tabstop>toolButtonConfigureScreenshotsDialog</tabstop>
   <tabstop>screenshotFileFormatComboBox</tabstop>
   <tabstop>invertScreenShotColorsCheckBox</tabstop>
   <tabstop>useCustomScreenshotSizeCheckBox</tabstop>

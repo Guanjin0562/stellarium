@@ -44,6 +44,7 @@ src/core/SimbadSearcher.cpp
 src/core/StelLocaleMgr.cpp
 src/core/StelModuleMgr.cpp
 src/core/StelUtils.cpp
+src/gui/AngleSpinBox.cpp
 src/gui/ConfigurationDialog.cpp
 src/gui/HelpDialog.cpp
 src/gui/StelGui.cpp
@@ -214,6 +215,7 @@ plugins/Scenery3d/src/ui_scenery3dDialog.h
 plugins/Scenery3d/src/ui_storedViewDialog.h
 plugins/SkyCultureMaker/src/SkyCultureMaker.cpp
 plugins/SkyCultureMaker/src/SkyCultureMaker.hpp
+plugins/SkyCultureMaker/src/ScmSCLoader.cpp
 plugins/SkyCultureMaker/src/gui/ScmStartDialog.cpp
 plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.cpp
 plugins/SkyCultureMaker/src/gui/ScmSkyCultureDialog.hpp

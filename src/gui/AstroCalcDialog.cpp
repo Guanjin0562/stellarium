@@ -380,19 +380,22 @@ void AstroCalcDialog::createDialogContent()
 	connect(ui->solareclipseslocalCleanupButton,   &QPushButton::clicked, this, &AstroCalcDialog::cleanupSolarEclipsesLocal);
 	connect(ui->solareclipseslocalSaveButton,      &QPushButton::clicked, this, &AstroCalcDialog::saveSolarEclipsesLocal);
 	connect(ui->solareclipselocalTreeWidget,       &QTreeWidget::clicked, this, [this]{ enableSolarEclipsesLocalSingleEclipseButtons(true); });
-	connect(ui->solareclipselocalTreeWidget,       &QTreeWidget::doubleClicked, this, &AstroCalcDialog::selectCurrentSolarEclipseLocal);
+	connect(ui->solareclipselocalTreeWidget,       &QTreeWidget::itemDoubleClicked, this, &AstroCalcDialog::selectCurrentSolarEclipseLocal);
 	initListTransit();
 	enableTransitsButtons(buttonState);
 	connect(ui->transitsCalculateButton, &QPushButton::clicked, this, &AstroCalcDialog::generateTransits);
 	connect(ui->transitsCleanupButton,   &QPushButton::clicked, this, &AstroCalcDialog::cleanupTransits);
 	connect(ui->transitsSaveButton,      &QPushButton::clicked, this, &AstroCalcDialog::saveTransits);
-	connect(ui->transitTreeWidget,       &QTreeWidget::doubleClicked, this, &AstroCalcDialog::selectCurrentTransit);
+	connect(ui->transitTreeWidget,       &QTreeWidget::itemDoubleClicked, this, &AstroCalcDialog::selectCurrentTransit);
 
 	connect(ui->eclipseFilterTotal,     &QCheckBox::clicked, this, &AstroCalcDialog::saveEclipseFiltersState);
 	connect(ui->eclipseFilterHybrid,    &QCheckBox::clicked, this, &AstroCalcDialog::saveEclipseFiltersState);
 	connect(ui->eclipseFilterAnnular,   &QCheckBox::clicked, this, &AstroCalcDialog::saveEclipseFiltersState);
 	connect(ui->eclipseFilterPartial,   &QCheckBox::clicked, this, &AstroCalcDialog::saveEclipseFiltersState);
 	connect(ui->eclipseFilterPenumbral, &QCheckBox::clicked, this, &AstroCalcDialog::saveEclipseFiltersState);
+	
+	connect(core, &StelCore::locationChanged, this, &AstroCalcDialog::enableLocalCoordinatesButton);
+	connect(ui->localCoordinates, &QPushButton::clicked, this, &AstroCalcDialog::goToLocalCoordinates);
 
 	// Let's use DMS and decimal degrees as acceptable values for "Maximum allowed separation" input box
 	ui->allowedSeparationSpinBox->setDisplayFormat(AngleSpinBox::DMSSymbols);
@@ -2716,6 +2719,8 @@ void AstroCalcDialog::setLunarEclipseHeaderNames()
 void AstroCalcDialog::setLunarEclipseContactsHeaderNames()
 {
 	lunareclipsecontactsHeader = QStringList({
+		// The first column is without header name
+		"",
 		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
 		qc_("Circumstances", "column name"),
 		q_("Date and Time"),
@@ -3062,9 +3067,16 @@ void AstroCalcDialog::generateLunarEclipses()
 
 		// sort-by-date
 		ui->lunareclipseTreeWidget->sortItems(LunarEclipseDate, Qt::AscendingOrder);
+		isLunarEclipsesComputed = true;
 		enableLunarEclipsesButtons(true);
-		enableLunarEclipsesCircumstancesButtons(false);
-		StelApp::getInstance().enableBottomStelBarUpdates(true);
+		enableLunarEclipsesCircumstancesButtons(false);		
+		if (isLocationChanged)
+		{
+			cleanupSolarEclipsesLocal();
+			cleanupTransits();
+		}
+		showLocalCoordinates();
+		StelApp::getInstance().enableBottomStelBarUpdates(true);		
 	}
 	else
 		cleanupLunarEclipses();
@@ -3074,6 +3086,8 @@ void AstroCalcDialog::cleanupLunarEclipses()
 {
 	ui->lunareclipseTreeWidget->clear();
 	ui->lunareclipsecontactsTreeWidget->clear();
+	isLunarEclipsesComputed = false;
+	cleanupLocalCoordinates();
 	enableLunarEclipsesButtons(false);
 	enableLunarEclipsesCircumstancesButtons(false);
 }
@@ -3136,22 +3150,29 @@ void AstroCalcDialog::selectCurrentLunarEclipse(const QModelIndex& modelIndex)
 		double x,y,L1,L2,L3,latitude,longitude, positionAngle=0, axisDistance=0;
 		bool event = false;
 		double JD = JDMid;
+		QString phase, info;
 		if (i==0)
 		{
 			LunarEclipseBessel::iteration(JD,positionAngle,axisDistance,true,0);
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
+			phase = "P1";
+			info  = q_("Moon enters penumbra");
 			event = true;
 		}
 		else if (i==1 && uMag>0.)
 		{
 			LunarEclipseBessel::iteration(JD,positionAngle,axisDistance,true,1);
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
+			phase = "U1";
+			info  = q_("Moon enters umbra");
 			event = true;
 		}
 		else if (i==2 && uMag>=1.)
 		{
 			LunarEclipseBessel::iteration(JD,positionAngle,axisDistance,true,2);
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
+			phase = "U2";
+			info  = q_("Total eclipse begins");
 			event = true;
 		}
 		else if (i==3)
@@ -3160,38 +3181,40 @@ void AstroCalcDialog::selectCurrentLunarEclipse(const QModelIndex& modelIndex)
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
 			positionAngle = eclipseData.positionAngle;
 			axisDistance = eclipseData.axisDistance;
+			phase = "G";
+			info  = q_("Greatest eclipse");
 			event = true;
 		}
 		else if (i==4 && uMag>=1.)
 		{
 			LunarEclipseBessel::iteration(JD,positionAngle,axisDistance,false,2);
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
+			phase = "U3";
+			info  = q_("Total eclipse ends");
 			event = true;
 		}
 		else if (i==5 && uMag>0.)
 		{
 			LunarEclipseBessel::iteration(JD,positionAngle,axisDistance,false,1);
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
+			phase = "U4";
+			info  = q_("Moon leaves umbra");
 			event = true;
 		}
 		else if (i==6)
 		{
 			LunarEclipseBessel::iteration(JD,positionAngle,axisDistance,false,0);
 			LunarEclipseBessel::computeElements(x,y,L1,L2,L3,latitude,longitude);
+			phase = "P4";
+			info  = q_("Moon leaves penumbra");
 			event = true;
 		}
 		if (event)
 		{
 			ACLunarEclipseContactsTreeWidgetItem* treeItem = new ACLunarEclipseContactsTreeWidgetItem(ui->lunareclipsecontactsTreeWidget);
-			QStringList events={
-				q_("Moon enters penumbra"),
-				q_("Moon enters umbra"),
-				q_("Total eclipse begins"),
-				q_("Maximum eclipse"),
-				q_("Total eclipse ends"),
-				q_("Moon leaves umbra"),
-				q_("Moon leaves penumbra")};
-			treeItem->setText(LunarEclipseContact, events.at(i));
+			treeItem->setText(LunarEclipseContactPhase, phase);
+			treeItem->setToolTip(LunarEclipseContactPhase, q_("Timing or eclipse phase"));
+			treeItem->setText(LunarEclipseContactInfo, info);
 			const double utcOffsetHrs = core->getUTCOffset(JD);
 			treeItem->setText(LunarEclipseContactDate, QString("%1 %2").arg(localeMgr->getPrintableDateLocal(JD, utcOffsetHrs), localeMgr->getPrintableTimeLocal(JD, utcOffsetHrs)));
 			treeItem->setData(LunarEclipseContactDate, Qt::UserRole, JD);
@@ -3232,18 +3255,19 @@ void AstroCalcDialog::selectCurrentLunarEclipse(const QModelIndex& modelIndex)
 			treeItem->setText(LunarEclipseContactDistance, distanceStr);
 			treeItem->setData(LunarEclipseContactDistance, Qt::UserRole, axisDistance);
 			treeItem->setToolTip(LunarEclipseContactDistance, q_("Geocentric angular distance of center of the Moon from the axis or center of the Earth's shadow"));
-			treeItem->setTextAlignment(LunarEclipseContactDate, Qt::AlignRight);
 			if (alt<0.)
 			{
-				for (auto column : {LunarEclipseContact,         LunarEclipseContactDate,      LunarEclipseContactAltitude, LunarEclipseContactAzimuth,
-						    LunarEclipseContactLatitude, LunarEclipseContactLongitude, LunarEclipseContactPA,       LunarEclipseContactDistance})
+				for (auto column : {LunarEclipseContactPhase,     LunarEclipseContactInfo,     LunarEclipseContactDate,
+				                    LunarEclipseContactAltitude,  LunarEclipseContactAzimuth,  LunarEclipseContactLatitude,
+				                    LunarEclipseContactLongitude, LunarEclipseContactPA,       LunarEclipseContactDistance})
 #if (QT_VERSION>=QT_VERSION_CHECK(5,15,0))
 					treeItem->setForeground(column, Qt::gray);
 #else
 					treeItem->setTextColor(column, Qt::gray);
 #endif
 			}
-			treeItem->setTextAlignment(LunarEclipseContact, Qt::AlignLeft);
+			treeItem->setTextAlignment(LunarEclipseContactPhase, Qt::AlignLeft);
+			treeItem->setTextAlignment(LunarEclipseContactInfo, Qt::AlignLeft);
 			for (auto column : {LunarEclipseContactDate, LunarEclipseContactAltitude, LunarEclipseContactAzimuth, LunarEclipseContactLatitude,
 					    LunarEclipseContactLongitude, LunarEclipseContactPA, LunarEclipseContactDistance})
 				treeItem->setTextAlignment(column, Qt::AlignRight);
@@ -3315,6 +3339,8 @@ void AstroCalcDialog::setSolarEclipseHeaderNames()
 void AstroCalcDialog::setSolarEclipseContactsHeaderNames()
 {
 	solareclipsecontactsHeader = QStringList({
+		// The first column is without header name
+		"",
 		qc_("Circumstances", "column name"),
 		q_("Date and Time"),
 		q_("Latitude"),
@@ -3421,6 +3447,69 @@ LocalSEparams localSolarEclipse(double JD,int contact,bool central) {
 	result.ce = ce;
 
 	return result;
+}
+
+void AstroCalcDialog::cleanupLocalCoordinates()
+{
+	if (!isSolarEclipsesComputed && !isLunarEclipsesComputed && !isTransitsComputed)
+	{
+		ui->localCoordinates->setText("");
+		ui->localCoordinates->setToolTip("");
+		ui->localCoordinates->setVisible(false);
+	}
+}
+
+void AstroCalcDialog::goToLocalCoordinates()
+{
+	ui->localCoordinates->setEnabled(false);
+	ui->localCoordinates->setToolTip(location.name);
+	ui->localCoordinates->setStyleSheet("");
+	isReturned = true;
+	core->moveObserverTo(location, 1.);
+}
+
+void AstroCalcDialog::enableLocalCoordinatesButton()
+{
+	if ((isSolarEclipsesComputed || isLunarEclipsesComputed || isTransitsComputed) && !isReturned)
+	{
+		ui->localCoordinates->setEnabled(true);
+		ui->localCoordinates->setToolTip(q_("Location is changed! Go to back..."));
+		ui->localCoordinates->setStyleSheet(QString("QPushButton{ background: red; }"));
+		isLocationChanged = true;
+	}
+}
+
+void AstroCalcDialog::showLocalCoordinates()
+{
+	location = core->getCurrentLocation();	
+	float lat  = location.getLatitude();
+	float lon = location.getLongitude();
+	const QString degree = QChar(0x00B0);
+	QString pmc;
+	if (lat < 0.f)
+	{
+		pmc = qc_("S", "latitude");
+		lat *= -1.f;
+	}
+	else
+		pmc = qc_("N", "latitude");
+	QString latStr = QString("%1%2%3").arg(pmc, QString::number(lat, 'f', 5), degree);
+	if (lon < 0.f)
+	{
+		pmc = qc_("W", "longitude");
+		lon *= -1.f;
+	}
+	else
+		pmc = qc_("E", "longitude");
+	QString lonStr = QString("%1%2%3").arg(pmc, QString::number(lon, 'f', 5), degree);
+
+	ui->localCoordinates->setText(QString("%1 %2").arg(latStr, lonStr));
+	ui->localCoordinates->setToolTip(location.name);
+	ui->localCoordinates->setVisible(true);
+	ui->localCoordinates->setEnabled(false);
+	ui->localCoordinates->setStyleSheet("");
+	isReturned = false;
+	isLocationChanged = false;
 }
 
 void AstroCalcDialog::generateSolarEclipses()
@@ -3643,24 +3732,26 @@ void AstroCalcDialog::generateSolarEclipses()
 
 void AstroCalcDialog::setSolarEclipseLocalHeaderNames()
 {
-	solareclipselocalHeader = QStringList({
-		q_("Date"),
-		q_("Type"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Partial Eclipse Begins", "column name"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Central Eclipse Begins", "column name"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Maximum Eclipse", "column name"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Eclipse Magnitude", "column name"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Central Eclipse Ends", "column name"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Partial Eclipse Ends", "column name"),
-		// TRANSLATORS: The name of column in AstroCalc/Eclipses tool
-		qc_("Duration", "column name")});
-	ui->solareclipselocalTreeWidget->setHeaderLabels(solareclipselocalHeader);
+	const QString headers[][2] = {
+		{q_("Date"),                     ""},
+		{q_("Type"),                     ""},
+		{"P1",                           q_("Partial eclipse begins")},
+		{"U1",                           q_("Umbral total or annular eclipse begins")},
+		{"G",                            q_("Greatest eclipse")},
+		{"M",                            q_("Eclipse magnitude")},
+		{"U4",                           q_("Umbral total or annular eclipse ends")},
+		{"P4",                           q_("Partial eclipse ends")},
+		{qc_("Duration", "column name"), ""},
+	};
+	solareclipselocalHeader.clear();
+	const auto header = ui->solareclipselocalTreeWidget->headerItem();
+	for (int colN = 0; colN < SolarEclipseLocalCount; ++colN)
+	{
+		solareclipselocalHeader.push_back(headers[colN][0]);
+		header->setText(colN, headers[colN][0]);
+		if (!headers[colN][1].isEmpty())
+			header->setToolTip(colN, headers[colN][1]);
+	}
 
 	// adjust the column width
 	for (int i = 0; i < SolarEclipseLocalCount; ++i)
@@ -3725,7 +3816,7 @@ void AstroCalcDialog::generateSolarEclipsesLocal()
 				{
 					double magLocal = 0., altitudeMideclipse = 0.;
 
-					// Find time of maximum eclipse for current location
+					// Find time of greatest eclipse for current location
 					double dt = 1.;
 					int iteration = 0;
 					LocalSEparams eclipseData = localSolarEclipse(JD,0,false);
@@ -3796,7 +3887,7 @@ void AstroCalcDialog::generateSolarEclipsesLocal()
 								{
 									// Eclipse begins at Sunrise, after Mid-eclipse
 									JD1 = JD; // time of first contact at Sunrise
-									JDmax = JD; // time of maximum eclipse
+									JDmax = JD; // time of greatest eclipse
 									magLocal = eclipseData.magnitude;
 									magStr = QString::number(magLocal, 'f', 3);
 								}
@@ -3821,7 +3912,7 @@ void AstroCalcDialog::generateSolarEclipsesLocal()
 									{
 										// Eclipse ends at Sunset before Mid-eclipse
 										JD4 = JD; // time of last contact at Sunset
-										JDmax = JD; // time of maximum eclipse
+										JDmax = JD; // time of greatest eclipse
 										magLocal = eclipseData.magnitude;
 										magStr = QString::number(magLocal, 'f', 3);
 									}
@@ -3904,26 +3995,49 @@ void AstroCalcDialog::generateSolarEclipsesLocal()
 								treeItem->setText(SolarEclipseLocalType, eclipseTypeStr);
 								treeItem->setText(SolarEclipseLocalFirstContact, localeMgr->getPrintableTimeLocal(JD1, core->getUTCOffset(JD1)));
 								if (centraleclipse && JD2<JD1) // central eclipse  in progress at Sunrise
+								{
 									treeItem->setText(SolarEclipseLocalFirstContact, dash);
-								treeItem->setToolTip(SolarEclipseLocalFirstContact, q_("The time of first contact"));
+									treeItem->setData(SolarEclipseLocalFirstContact, Qt::UserRole, invalidJD);
+								}
+								else
+									treeItem->setData(SolarEclipseLocalFirstContact, Qt::UserRole, JD1);
+								treeItem->setToolTip(SolarEclipseLocalFirstContact, q_("Partial eclipse begins"));
 
 								if (centraleclipse)
+								{
 									treeItem->setText(SolarEclipseLocal2ndContact, localeMgr->getPrintableTimeLocal(JD2, core->getUTCOffset(JD2)));
+									treeItem->setData(SolarEclipseLocal2ndContact, Qt::UserRole, JD2);
+								}
 								else
+								{
 									treeItem->setText(SolarEclipseLocal2ndContact, dash);
-								treeItem->setToolTip(SolarEclipseLocal2ndContact, q_("The time of second contact"));
+									treeItem->setData(SolarEclipseLocal2ndContact, Qt::UserRole, invalidJD);
+								}
+								treeItem->setToolTip(SolarEclipseLocal2ndContact, q_("Umbral total or annular eclipse begins"));
 								treeItem->setText(SolarEclipseLocalMaximum, localeMgr->getPrintableTimeLocal(JDmax, core->getUTCOffset(JDmax)));
-								treeItem->setToolTip(SolarEclipseLocalMaximum, q_("The time of greatest eclipse"));
+								treeItem->setToolTip(SolarEclipseLocalMaximum, q_("Greatest eclipse"));
 								treeItem->setText(SolarEclipseLocalMagnitude, magStr);
+								treeItem->setToolTip(SolarEclipseLocalMagnitude, q_("Eclipse magnitude"));
 								if (centraleclipse)
+								{
 									treeItem->setText(SolarEclipseLocal3rdContact, localeMgr->getPrintableTimeLocal(JD3, core->getUTCOffset(JD3)));
+									treeItem->setData(SolarEclipseLocal3rdContact, Qt::UserRole, JD3);
+								}
 								else
+								{
 									treeItem->setText(SolarEclipseLocal3rdContact, dash);
-								treeItem->setToolTip(SolarEclipseLocal3rdContact, q_("The time of third contact"));
+									treeItem->setData(SolarEclipseLocal3rdContact, Qt::UserRole, invalidJD);
+								}
+								treeItem->setToolTip(SolarEclipseLocal3rdContact, q_("Umbral total or annular eclipse ends"));
 								treeItem->setText(SolarEclipseLocalLastContact, localeMgr->getPrintableTimeLocal(JD4, core->getUTCOffset(JD4)));
 								if (centraleclipse && JD3>JD4) // central eclipse in progress at Sunset
+								{
 									treeItem->setText(SolarEclipseLocalLastContact, dash);
-								treeItem->setToolTip(SolarEclipseLocalLastContact, q_("The time of fourth contact"));
+									treeItem->setData(SolarEclipseLocalLastContact, Qt::UserRole, invalidJD);
+								}
+								else
+									treeItem->setData(SolarEclipseLocalLastContact, Qt::UserRole, JD4);
+								treeItem->setToolTip(SolarEclipseLocalLastContact, q_("Partial eclipse ends"));
 								if (centraleclipse)
 									treeItem->setText(SolarEclipseLocalDuration, durationStr);
 								else
@@ -3951,8 +4065,15 @@ void AstroCalcDialog::generateSolarEclipsesLocal()
 
 		// sort-by-date
 		ui->solareclipselocalTreeWidget->sortItems(SolarEclipseLocalDate, Qt::AscendingOrder);
+		isSolarEclipsesComputed = true;
 		enableSolarEclipsesLocalButtons(true);
-		enableSolarEclipsesLocalSingleEclipseButtons(false);
+		enableSolarEclipsesLocalSingleEclipseButtons(false);		
+		if (isLocationChanged)
+		{
+			cleanupLunarEclipses();
+			cleanupTransits();
+		}
+		showLocalCoordinates();
 	}
 	else
 		cleanupSolarEclipsesLocal();
@@ -3961,7 +4082,7 @@ void AstroCalcDialog::generateSolarEclipsesLocal()
 void AstroCalcDialog::cleanupSolarEclipses()
 {
 	ui->solareclipseTreeWidget->clear();
-	ui->solareclipsecontactsTreeWidget->clear();
+	ui->solareclipsecontactsTreeWidget->clear();	
 	enableSolarEclipsesButtons(false);
 	enableSolarEclipsesCircumstancesButtons(false);
 }
@@ -4079,27 +4200,33 @@ void AstroCalcDialog::selectCurrentSolarEclipse(const QModelIndex& modelIndex)
 			switch (i)
 			{
 				case 0:
-					treeItem->setText(SolarEclipseContact, QString(q_("Eclipse begins; first contact with Earth")));
-					treeItem->setData(SolarEclipseContact, Qt::UserRole, false);
+					treeItem->setText(SolarEclipseContactPhase, "P1");
+					treeItem->setText(SolarEclipseContactInfo, q_("Partial eclipse begins"));
+					treeItem->setData(SolarEclipseContactInfo, Qt::UserRole, false);
 					break;
 				case 1:
-					treeItem->setText(SolarEclipseContact, QString(q_("Beginning of center line; central eclipse begins")));
-					treeItem->setData(SolarEclipseContact, Qt::UserRole, false);
+					treeItem->setText(SolarEclipseContactPhase, "U1");
+					treeItem->setText(SolarEclipseContactInfo, q_("Umbral total or annular eclipse begins"));
+					treeItem->setData(SolarEclipseContactInfo, Qt::UserRole, false);
 					break;
 				case 2:
-					treeItem->setText(SolarEclipseContact, QString(q_("Greatest eclipse")));
-					treeItem->setData(SolarEclipseContact, Qt::UserRole, true);
+					treeItem->setText(SolarEclipseContactPhase, "G");
+					treeItem->setText(SolarEclipseContactInfo, q_("Greatest eclipse"));
+					treeItem->setData(SolarEclipseContactInfo, Qt::UserRole, true);
 					break;
 				case 3:
-					treeItem->setText(SolarEclipseContact, QString(q_("End of center line; central eclipse ends")));
-					treeItem->setData(SolarEclipseContact, Qt::UserRole, false);
+					treeItem->setText(SolarEclipseContactPhase, "U4");
+					treeItem->setText(SolarEclipseContactInfo, q_("Umbral total or annular eclipse ends"));
+					treeItem->setData(SolarEclipseContactInfo, Qt::UserRole, false);
 					break;
 				case 4:
-					treeItem->setText(SolarEclipseContact, QString(q_("Eclipse ends; last contact with Earth")));
-					treeItem->setData(SolarEclipseContact, Qt::UserRole, false);
+					treeItem->setText(SolarEclipseContactPhase, "P4");
+					treeItem->setText(SolarEclipseContactInfo, q_("Partial eclipse ends"));
+					treeItem->setData(SolarEclipseContactInfo, Qt::UserRole, false);
 					break;
 			}
 			const double utcOffsetHrs = core->getUTCOffset(JD);
+			treeItem->setToolTip(SolarEclipseContactPhase, q_("Timing or eclipse phase"));
 			treeItem->setText(SolarEclipseContactDate, QString("%1 %2").arg(localeMgr->getPrintableDateLocal(JD, utcOffsetHrs), localeMgr->getPrintableTimeLocal(JD, utcOffsetHrs)));
 			treeItem->setData(SolarEclipseContactDate, Qt::UserRole, JD);
 			treeItem->setText(SolarEclipseContactLatitude, StelUtils::decDegToLatitudeStr(latDeg, !withDecimalDegree));
@@ -4167,8 +4294,9 @@ void AstroCalcDialog::selectCurrentSolarEclipse(const QModelIndex& modelIndex)
 			treeItem->setToolTip(SolarEclipseContactPathwidth, q_("Width of the path of totality or annularity"));
 			treeItem->setText(SolarEclipseContactDuration, durationStr);
 			treeItem->setToolTip(SolarEclipseContactDuration, q_("Duration of total or annular phase"));
-			treeItem->setText(SolarEclipseContactType, eclipseTypeStr);			
-			treeItem->setTextAlignment(SolarEclipseContact, Qt::AlignLeft);
+			treeItem->setText(SolarEclipseContactType, eclipseTypeStr);
+			treeItem->setTextAlignment(SolarEclipseContactPhase, Qt::AlignLeft);
+			treeItem->setTextAlignment(SolarEclipseContactInfo, Qt::AlignLeft);
 			treeItem->setTextAlignment(SolarEclipseContactDate, Qt::AlignRight);
 			treeItem->setTextAlignment(SolarEclipseContactLatitude, Qt::AlignRight);
 			treeItem->setTextAlignment(SolarEclipseContactLongitude, Qt::AlignRight);
@@ -4198,7 +4326,7 @@ void AstroCalcDialog::selectCurrentSolarEclipseContact(const QModelIndex& modelI
 	const double JD = modelIndex.sibling(modelIndex.row(), SolarEclipseContactDate).data(Qt::UserRole).toDouble();
 	const float lat = modelIndex.sibling(modelIndex.row(), SolarEclipseContactLatitude).data(Qt::UserRole).toFloat();
 	const float lon = modelIndex.sibling(modelIndex.row(), SolarEclipseContactLongitude).data(Qt::UserRole).toFloat();
-	const bool greatest = modelIndex.sibling(modelIndex.row(), SolarEclipseContact).data(Qt::UserRole).toBool();
+	const bool greatest = modelIndex.sibling(modelIndex.row(), SolarEclipseContactInfo).data(Qt::UserRole).toBool();
 
 	StelLocation contactLoc(greatest ? q_("Greatest eclipse’s point") : q_("Eclipse’s contact point"), "", "", lon, lat, 10, 0, "LMST", 1, 'X');
 	// Find landscape color at the spot
@@ -4316,6 +4444,8 @@ void AstroCalcDialog::saveSolarEclipseMap(const bool local)
 void AstroCalcDialog::cleanupSolarEclipsesLocal()
 {
 	ui->solareclipselocalTreeWidget->clear();
+	isSolarEclipsesComputed = false;
+	cleanupLocalCoordinates();
 	enableSolarEclipsesLocalButtons(false);
 	enableSolarEclipsesLocalSingleEclipseButtons(false);
 }
@@ -4331,11 +4461,14 @@ void AstroCalcDialog::enableSolarEclipsesLocalSingleEclipseButtons(bool enable)
 	ui->solareclipseslocalMapSaveButton->setEnabled(enable);
 }
 
-void AstroCalcDialog::selectCurrentSolarEclipseLocal(const QModelIndex& modelIndex)
+void AstroCalcDialog::selectCurrentSolarEclipseLocal(QTreeWidgetItem *item, int idx)
 {
-	// Find the Sun
-	const double JD = modelIndex.sibling(modelIndex.row(), SolarEclipseLocalDate).data(Qt::UserRole).toDouble();
-	goToObject("Sun", JD);
+	double JD = item->data(SolarEclipseLocalDate, Qt::UserRole).toDouble();
+	if (idx == SolarEclipseLocalFirstContact || idx == SolarEclipseLocal2ndContact || idx == SolarEclipseLocal3rdContact || idx == SolarEclipseLocalLastContact)
+		JD = item->data(idx, Qt::UserRole).toDouble();
+	// Find the Sun if the date & time is actual (>-25000-01-01)
+	if (JD > invalidJD)
+		goToObject("Sun", JD);
 }
 
 void AstroCalcDialog::saveSolarEclipsesLocal()
@@ -4350,7 +4483,6 @@ void AstroCalcDialog::saveSolarEclipsesLocal()
 void AstroCalcDialog::setTransitHeaderNames()
 {
 	transitHeader = QStringList({
-		qc_("Date of mid-transit", "column name"),
 		// TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
 		q_("Planet"),
 		// TRANSLATORS: The name of column in AstroCalc/Eclipses/Transits tool
@@ -4784,10 +4916,8 @@ void AstroCalcDialog::generateTransits()
 							}
 						}
 						const double utcOffsetHrs = core->getUTCOffset(JDMid);
-						const double shift = utcOffsetHrs/24.;
 						ACTransitTreeWidgetItem* treeItem = new ACTransitTreeWidgetItem(ui->transitTreeWidget);
-						treeItem->setText(TransitDate, QString("%1 %2").arg(localeMgr->getPrintableDateLocal(JDMid, utcOffsetHrs), localeMgr->getPrintableTimeLocal(JDMid, utcOffsetHrs))); // local date and time
-						treeItem->setData(TransitDate, Qt::UserRole, JDMid);
+						QString transitMid = QString("%1 %2").arg(localeMgr->getPrintableDateLocal(JDMid, utcOffsetHrs), localeMgr->getPrintableTimeLocal(JDMid, utcOffsetHrs));
 						treeItem->setText(TransitPlanet, planetStr);
 						treeItem->setData(TransitPlanet, Qt::UserRole, planetStr);
 
@@ -4807,7 +4937,7 @@ void AstroCalcDialog::generateTransits()
 						}
 						else
 							treeItem->setText(TransitContact1, dash);
-						treeItem->setData(TransitContact1, Qt::UserRole, StelUtils::getHoursFromJulianDay(JD1 + shift));
+						treeItem->setData(TransitContact1, Qt::UserRole, JD1);
 						treeItem->setToolTip(TransitContact1, q_("The time of first contact, the instant when the planet's disk is externally tangent to the Sun (transit begins)"));
 						if (transitData.ce <= 0.)
 								treeItem->setText(TransitContact2, dash);
@@ -4822,13 +4952,13 @@ void AstroCalcDialog::generateTransits()
 						}
 						else
 							treeItem->setText(TransitContact2, localeMgr->getPrintableTimeLocal(JD2, core->getUTCOffset(JD2)));
-						treeItem->setData(TransitContact2, Qt::UserRole, StelUtils::getHoursFromJulianDay(JD2 + shift));
+						treeItem->setData(TransitContact2, Qt::UserRole, JD2);
 						treeItem->setToolTip(TransitContact2, q_("The time of second contact, the entire disk of the planet is internally tangent to the Sun"));
 						if (transitMagnitude > 0.)
 						{
 							if (saveTopocentric && altitudeMidtransit < 0.)
 								{
-									treeItem->setText(TransitMid, QString("(%1)").arg(localeMgr->getPrintableTimeLocal(JDMid, utcOffsetHrs)));
+									treeItem->setText(TransitMid, QString("(%1)").arg(transitMid));
 #if (QT_VERSION>=QT_VERSION_CHECK(5,15,0))
 									treeItem->setForeground(TransitMid, Qt::gray);
 #else
@@ -4836,12 +4966,12 @@ void AstroCalcDialog::generateTransits()
 #endif
 								}
 							else
-								treeItem->setText(TransitMid, localeMgr->getPrintableTimeLocal(JDMid, utcOffsetHrs));
+								treeItem->setText(TransitMid, transitMid);
 						}
 						else
 							treeItem->setText(TransitMid, dash);
-						treeItem->setData(TransitMid, Qt::UserRole, StelUtils::getHoursFromJulianDay(JDMid + shift));
-						treeItem->setToolTip(TransitMid, q_("The time of minimum angular distance of planet to Sun's center"));
+						treeItem->setData(TransitMid, Qt::UserRole, JDMid);
+						treeItem->setToolTip(TransitMid, q_("The date and time of minimum angular distance of planet to Sun's center"));
 						core->setUseTopocentricCoordinates(saveTopocentric);
 						core->setJD(JDMid);
 						core->update(0);
@@ -4872,7 +5002,7 @@ void AstroCalcDialog::generateTransits()
 						}
 						else
 							treeItem->setText(TransitContact3, localeMgr->getPrintableTimeLocal(JD3, core->getUTCOffset(JD3)));
-						treeItem->setData(TransitContact3, Qt::UserRole, StelUtils::getHoursFromJulianDay(JD3 + shift));
+						treeItem->setData(TransitContact3, Qt::UserRole, JD3);
 						treeItem->setToolTip(TransitContact3, q_("The time of third contact, the planet reaches the opposite limb and is once again internally tangent to the Sun"));
 						if (transitMagnitude > 0.)
 						{
@@ -4890,7 +5020,7 @@ void AstroCalcDialog::generateTransits()
 						}
 						else
 							treeItem->setText(TransitContact4, dash);
-						treeItem->setData(TransitContact4, Qt::UserRole, StelUtils::getHoursFromJulianDay(JD4 + shift));
+						treeItem->setData(TransitContact4, Qt::UserRole, JD4);
 						treeItem->setToolTip(TransitContact4, q_("The time of fourth contact, the planet's disk is externally tangent to the Sun (transit ends)"));
 						double totalDuration = 0.;
 						if (transitMagnitude > 0.)
@@ -4954,7 +5084,6 @@ void AstroCalcDialog::generateTransits()
 						treeItem->setText(TransitObservableDuration, observableDurationStr);
 						treeItem->setData(TransitObservableDuration, Qt::UserRole, observableDuration);
 						treeItem->setToolTip(TransitObservableDuration, q_("Observable duration of transit"));
-						treeItem->setTextAlignment(TransitDate, Qt::AlignRight);
 						treeItem->setTextAlignment(TransitPlanet, Qt::AlignRight);
 						treeItem->setTextAlignment(TransitContact1, Qt::AlignCenter);
 						treeItem->setTextAlignment(TransitContact2, Qt::AlignCenter);
@@ -4979,9 +5108,15 @@ void AstroCalcDialog::generateTransits()
 		}
 
 		// sort-by-date
-		ui->transitTreeWidget->sortItems(TransitDate, Qt::AscendingOrder);
-		enableTransitsButtons(true);
-
+		ui->transitTreeWidget->sortItems(TransitMid, Qt::AscendingOrder);
+		isTransitsComputed = true;
+		enableTransitsButtons(true);		
+		if (isLocationChanged)
+		{
+			cleanupSolarEclipsesLocal();
+			cleanupLunarEclipses();
+		}
+		showLocalCoordinates();
 		StelApp::getInstance().enableBottomStelBarUpdates(true);
 	}
 	else
@@ -4997,7 +5132,9 @@ void AstroCalcDialog::enableRTSButtons(bool enable)
 void AstroCalcDialog::cleanupTransits()
 {
 	ui->transitTreeWidget->clear();
-	enableTransitsButtons(false);
+	isTransitsComputed = false;
+	cleanupLocalCoordinates();
+	enableTransitsButtons(false);	
 }
 
 void AstroCalcDialog::enableTransitsButtons(bool enable)
@@ -5006,11 +5143,13 @@ void AstroCalcDialog::enableTransitsButtons(bool enable)
 	ui->transitsSaveButton->setEnabled(enable);
 }
 
-void AstroCalcDialog::selectCurrentTransit(const QModelIndex& modelIndex)
+void AstroCalcDialog::selectCurrentTransit(QTreeWidgetItem *item, int idx)
 {
 	// Find the planet
-	const QString name = modelIndex.sibling(modelIndex.row(), TransitPlanet).data(Qt::UserRole).toString();
-	const double JD = modelIndex.sibling(modelIndex.row(), TransitDate).data(Qt::UserRole).toDouble();
+	const QString name = item->data(TransitPlanet, Qt::UserRole).toString();
+	double JD = item->data(TransitMid, Qt::UserRole).toDouble();
+	if (idx == TransitContact1 || idx == TransitContact2 || idx == TransitContact3 || idx == TransitContact4)
+		JD = item->data(idx, Qt::UserRole).toDouble();
 	goToObject(name, JD);
 }
 
@@ -7665,13 +7804,18 @@ void AstroCalcDialog::changeEclipsesTab(int index)
 		{3,	q_("Transits of Mercury and Venus across the Sun")}
 		};
 	ui->eclipseHeaderLabel->setText(headermap.value(index, q_("Table of solar eclipses")));
+	bool flag = (isSolarEclipsesComputed || isLunarEclipsesComputed || isTransitsComputed);
 	switch(index)
 	{
 	case 0: // Solar eclipses
-		ui->eclipseFilterWidget->setVisible(true);
+		//ui->eclipseFilterWidget->setVisible(true);
 		ui->eclipseFilterHybrid->setVisible(true);
 		ui->eclipseFilterAnnular->setVisible(true);
 		ui->eclipseFilterPenumbral->setVisible(false);
+		ui->eclipseFilterPartial->setVisible(true);
+		ui->eclipseFilterTotal->setVisible(true);
+		
+		ui->localCoordinates->setVisible(false);
 
 		ui->eclipseFilterTotal->setChecked(conf->value("astrocalc/eclipse_filter/global_solar/total_enabled", true).toBool());
 		ui->eclipseFilterHybrid->setChecked(conf->value("astrocalc/eclipse_filter/global_solar/hybrid_enabled", true).toBool());
@@ -7679,27 +7823,44 @@ void AstroCalcDialog::changeEclipsesTab(int index)
 		ui->eclipseFilterPartial->setChecked(conf->value("astrocalc/eclipse_filter/global_solar/partial_enabled", true).toBool());
 		break;
 	case 1: // Local solar eclipses
-		ui->eclipseFilterWidget->setVisible(true);
+		//ui->eclipseFilterWidget->setVisible(true);
 		ui->eclipseFilterHybrid->setVisible(false);
 		ui->eclipseFilterAnnular->setVisible(true);
 		ui->eclipseFilterPenumbral->setVisible(false);
+		ui->eclipseFilterPartial->setVisible(true);
+		ui->eclipseFilterTotal->setVisible(true);
+		
+		ui->localCoordinates->setVisible(flag);
 
 		ui->eclipseFilterTotal->setChecked(conf->value("astrocalc/eclipse_filter/local_solar/total_enabled", true).toBool());
 		ui->eclipseFilterAnnular->setChecked(conf->value("astrocalc/eclipse_filter/local_solar/annular_enabled", true).toBool());
 		ui->eclipseFilterPartial->setChecked(conf->value("astrocalc/eclipse_filter/local_solar/partial_enabled", true).toBool());
 		break;
 	case 2: // Lunar eclipses
-		ui->eclipseFilterWidget->setVisible(true);
+		//ui->eclipseFilterWidget->setVisible(true);
 		ui->eclipseFilterHybrid->setVisible(false);
 		ui->eclipseFilterAnnular->setVisible(false);
 		ui->eclipseFilterPenumbral->setVisible(true);
+		ui->eclipseFilterPartial->setVisible(true);
+		ui->eclipseFilterTotal->setVisible(true);
+		
+		ui->localCoordinates->setVisible(flag);
 
 		ui->eclipseFilterTotal->setChecked(conf->value("astrocalc/eclipse_filter/lunar/total_enabled", true).toBool());
 		ui->eclipseFilterPartial->setChecked(conf->value("astrocalc/eclipse_filter/lunar/partial_enabled", true).toBool());
 		ui->eclipseFilterPenumbral->setChecked(conf->value("astrocalc/eclipse_filter/lunar/penumbral_enabled", true).toBool());
 		break;
+	case 3: // Transits
+		ui->eclipseFilterHybrid->setVisible(false);
+		ui->eclipseFilterAnnular->setVisible(false);
+		ui->eclipseFilterPenumbral->setVisible(false);
+		ui->eclipseFilterTotal->setVisible(false);
+		ui->eclipseFilterPartial->setVisible(false);
+		
+		ui->localCoordinates->setVisible(flag);
+		break;
 	default:
-		ui->eclipseFilterWidget->setVisible(false);
+		//ui->eclipseFilterWidget->setVisible(false);
 		break;
 	}
 }
@@ -7780,44 +7941,45 @@ void AstroCalcDialog::populateWutGroups()
 	category->blockSignals(true);
 
 	wutCategories = {
-		{ q_("Planets"),                              EWPlanets},
-		{ q_("Bright stars"),                         EWBrightStars},
-		{ q_("Bright nebulae"),                       EWBrightNebulae},
-		{ q_("Dark nebulae"),                         EWDarkNebulae},
-		{ q_("Galaxies"),                             EWGalaxies},
-		{ q_("Open star clusters"),                   EWOpenStarClusters},
-		{ q_("Asteroids"),                            EWAsteroids},
-		{ q_("Comets"),                               EWComets},
-		{ q_("Plutinos"),                             EWPlutinos},
-		{ q_("Dwarf planets"),                        EWDwarfPlanets},
-		{ q_("Cubewanos"),                            EWCubewanos},
-		{ q_("Scattered disc objects"),               EWScatteredDiscObjects},
-		{ q_("Oort cloud objects"),                   EWOortCloudObjects},
-		{ q_("Sednoids"),                             EWSednoids},
-		{ q_("Planetary nebulae"),                    EWPlanetaryNebulae},
-		{ q_("Bright double stars"),                  EWBrightDoubleStars},
-		{ q_("Bright variable stars"),                EWBrightVariableStars},
-		{ q_("Bright stars with high proper motion"), EWBrightStarsWithHighProperMotion},
-		{ q_("Symbiotic stars"),                      EWSymbioticStars},
-		{ q_("Emission-line stars"),                  EWEmissionLineStars},
-		{ q_("Supernova candidates"),                 EWSupernovaeCandidates},
-		{ q_("Supernova remnant candidates"),         EWSupernovaeRemnantCandidates},
-		{ q_("Supernova remnants"),                   EWSupernovaeRemnants},
-		{ q_("Clusters of galaxies"),                 EWClustersOfGalaxies},
-		{ q_("Interstellar objects"),                 EWInterstellarObjects},
-		{ q_("Globular star clusters"),               EWGlobularStarClusters},
-		{ q_("Regions of the sky"),                   EWRegionsOfTheSky},
-		{ q_("Active galaxies"),                      EWActiveGalaxies},
-		{ q_("Interacting galaxies"),                 EWInteractingGalaxies},
-		{ q_("Deep-sky objects"),                     EWDeepSkyObjects},
-		{ q_("Messier objects"),                      EWMessierObjects},
-		{ q_("NGC/IC objects"),                       EWNGCICObjects},
-		{ q_("Caldwell objects"),                     EWCaldwellObjects},
-		{ q_("Herschel 400 objects"),                 EWHerschel400Objects},
-		{ q_("Algol-type eclipsing systems"),         EWAlgolTypeVariableStars},
-		{ q_("The classical cepheids"),               EWClassicalCepheidsTypeVariableStars},
-		{ q_("Bright carbon stars"),                  EWCarbonStars},
-		{ q_("Bright barium stars"),                  EWBariumStars}};
+		{ q_("Planets"),                              EWPlanets },
+		{ q_("Bright stars"),                         EWBrightStars },
+		{ q_("Bright nebulae"),                       EWBrightNebulae },
+		{ q_("Dark nebulae"),                         EWDarkNebulae },
+		{ q_("Galaxies"),                             EWGalaxies },
+		{ q_("Open star clusters"),                   EWOpenStarClusters },
+		{ q_("Asteroids"),                            EWAsteroids },
+		{ q_("Comets"),                               EWComets },
+		{ q_("Plutinos"),                             EWPlutinos },
+		{ q_("Dwarf planets"),                        EWDwarfPlanets },
+		{ q_("Cubewanos"),                            EWCubewanos },
+		{ q_("Scattered disc objects"),               EWScatteredDiscObjects },
+		{ q_("Oort cloud objects"),                   EWOortCloudObjects },
+		{ q_("Sednoids"),                             EWSednoids },
+		{ q_("Planetary nebulae"),                    EWPlanetaryNebulae },
+		{ q_("Bright double stars"),                  EWBrightDoubleStars },
+		{ q_("Bright variable stars"),                EWBrightVariableStars },
+		{ q_("Bright stars with high proper motion"), EWBrightStarsWithHighProperMotion },
+		{ q_("Symbiotic stars"),                      EWSymbioticStars },
+		{ q_("Emission-line stars"),                  EWEmissionLineStars },
+		{ q_("Supernova candidates"),                 EWSupernovaeCandidates },
+		{ q_("Supernova remnant candidates"),         EWSupernovaeRemnantCandidates },
+		{ q_("Supernova remnants"),                   EWSupernovaeRemnants },
+		{ q_("Clusters of galaxies"),                 EWClustersOfGalaxies },
+		{ q_("Interstellar objects"),                 EWInterstellarObjects },
+		{ q_("Globular star clusters"),               EWGlobularStarClusters },
+		{ q_("Regions of the sky"),                   EWRegionsOfTheSky },
+		{ q_("Active galaxies"),                      EWActiveGalaxies },
+		{ q_("Interacting galaxies"),                 EWInteractingGalaxies },
+		{ q_("Deep-sky objects"),                     EWDeepSkyObjects },
+		{ q_("Messier objects"),                      EWMessierObjects },
+		{ q_("NGC/IC objects"),                       EWNGCICObjects },
+		{ q_("Caldwell objects"),                     EWCaldwellObjects },
+		{ q_("Herschel 400 objects"),                 EWHerschel400Objects },
+		{ q_("Algol-type eclipsing systems"),         EWAlgolTypeVariableStars },
+		{ q_("The classical cepheids"),               EWClassicalCepheidsTypeVariableStars },
+		{ q_("Bright carbon stars"),                  EWCarbonStars },
+		{ q_("Bright barium stars"),                  EWBariumStars }
+	};
 	if (moduleMgr.isPluginLoaded("Novae"))
 		wutCategories.insert(q_("Bright nova stars"), EWBrightNovaStars);
 	if (moduleMgr.isPluginLoaded("Supernovae"))
@@ -7839,49 +8001,49 @@ void AstroCalcDialog::populateWutGroups()
 QString AstroCalcDialog::getWUTObjectType()
 {
 	static const QMap<int, QString> wutObjectTypes = {
-		{ EWPlanets,							"Planet" },
-		{ EWBrightStars,						"Star" },
-		{ EWBrightNebulae,					"Nebula" },
-		{ EWDarkNebulae,						"Nebula" },
-		{ EWGalaxies,						"Nebula" },
-		{ EWOpenStarClusters,				 	"Nebula" },
-		{ EWAsteroids,						"Planet" },
-		{ EWComets,							"Planet" },
-		{ EWPlutinos,							"Planet" },
-		{ EWDwarfPlanets,					"Planet" },
-		{ EWCubewanos,						"Planet" },
-		{ EWScatteredDiscObjects,				"Planet" },
-		{ EWOortCloudObjects,					"Planet" },
-		{ EWSednoids,						"Planet" },
-		{ EWPlanetaryNebulae,					"Nebula" },
-		{ EWBrightDoubleStars,				"Star" },
-		{ EWBrightVariableStars,				"Star" },
-		{ EWBrightStarsWithHighProperMotion,	"Star" },
-		{ EWSymbioticStars,					"Nebula" },
-		{ EWEmissionLineStars,				"Nebula" },
-		{ EWSupernovaeCandidates,			"Nebula" },
-		{ EWSupernovaeRemnantCandidates,	"Nebula" },
-		{ EWSupernovaeRemnants,				"Nebula" },
-		{ EWClustersOfGalaxies,				"Nebula" },
-		{ EWInterstellarObjects,				"Planet" },
-		{ EWGlobularStarClusters,				"Nebula" },
-		{ EWRegionsOfTheSky,					"Nebula" },
-		{ EWActiveGalaxies,					"Nebula" },
-		{ EWInteractingGalaxies,				"Nebula" },
-		{ EWDeepSkyObjects,					"Nebula" },
-		{ EWMessierObjects,					"Nebula" },
-		{ EWNGCICObjects,					"Nebula" },
-		{ EWCaldwellObjects,					"Nebula" },
-		{ EWHerschel400Objects,				"Nebula" },
-		{ EWAlgolTypeVariableStars,			"Star" },
-		{ EWClassicalCepheidsTypeVariableStars,	"Star" },
-		{ EWCarbonStars,						"Star" },
-		{ EWBariumStars,						"Star" },
+		{ EWPlanets,                            "Planet" },
+		{ EWBrightStars,                        "Star" },
+		{ EWBrightNebulae,                      "Nebula" },
+		{ EWDarkNebulae,                        "Nebula" },
+		{ EWGalaxies,                           "Nebula" },
+		{ EWOpenStarClusters,                   "Nebula" },
+		{ EWAsteroids,                          "Planet" },
+		{ EWComets,                             "Planet" },
+		{ EWPlutinos,                           "Planet" },
+		{ EWDwarfPlanets,                       "Planet" },
+		{ EWCubewanos,                          "Planet" },
+		{ EWScatteredDiscObjects,               "Planet" },
+		{ EWOortCloudObjects,                   "Planet" },
+		{ EWSednoids,                           "Planet" },
+		{ EWPlanetaryNebulae,                   "Nebula" },
+		{ EWBrightDoubleStars,                  "Star" },
+		{ EWBrightVariableStars,                "Star" },
+		{ EWBrightStarsWithHighProperMotion,    "Star" },
+		{ EWSymbioticStars,                     "Nebula" },
+		{ EWEmissionLineStars,                  "Nebula" },
+		{ EWSupernovaeCandidates,               "Nebula" },
+		{ EWSupernovaeRemnantCandidates,        "Nebula" },
+		{ EWSupernovaeRemnants,	                "Nebula" },
+		{ EWClustersOfGalaxies,                 "Nebula" },
+		{ EWInterstellarObjects,                "Planet" },
+		{ EWGlobularStarClusters,               "Nebula" },
+		{ EWRegionsOfTheSky,                    "Nebula" },
+		{ EWActiveGalaxies,                     "Nebula" },
+		{ EWInteractingGalaxies,                "Nebula" },
+		{ EWDeepSkyObjects,                     "Nebula" },
+		{ EWMessierObjects,                     "Nebula" },
+		{ EWNGCICObjects,                       "Nebula" },
+		{ EWCaldwellObjects,                    "Nebula" },
+		{ EWHerschel400Objects,                 "Nebula" },
+		{ EWAlgolTypeVariableStars,             "Star" },
+		{ EWClassicalCepheidsTypeVariableStars, "Star" },
+		{ EWCarbonStars,                        "Star" },
+		{ EWBariumStars,                        "Star" },
 		// plug-ins
-		{ EWBrightNovaStars,					"Nova" },
-		{ EWBrightSupernovaStars,				"Supernova" },
-		{ EWPulsars,							"Pulsar" },
-		{ EWExoplanetarySystems,				"Exoplanet" }
+		{ EWBrightNovaStars,                    "Nova" },
+		{ EWBrightSupernovaStars,               "Supernova" },
+		{ EWPulsars,                            "Pulsar" },
+		{ EWExoplanetarySystems,                "Exoplanet" }
 	};
 
 	return wutObjectTypes.value(wutCategories.value(ui->wutCategoryListWidget->currentItem()->text()), QString());
@@ -8105,6 +8267,7 @@ void AstroCalcDialog::calculateWutObjects()
 		}
 
 		initListWUT();
+		ui->wutMatchingObjectsTreeWidget->setSortingEnabled(false);
 		ui->wutMatchingObjectsTreeWidget->showColumn(WUTMagnitude);
 		ui->wutMatchingObjectsTreeWidget->showColumn(WUTAngularSize);		
 		objectsList.clear();
@@ -8693,6 +8856,8 @@ void AstroCalcDialog::calculateWutObjects()
 		enableAngularLimits(enableAngular);
 		core->setJD(JD);
 		adjustWUTColumns();
+		ui->wutMatchingObjectsTreeWidget->setSortingEnabled(true);
+		ui->wutMatchingObjectsTreeWidget->sortByColumn(WUTObjectName, Qt::AscendingOrder);
 		if (!objectsList.isEmpty())
 			ui->saveObjectsButton->setEnabled(true);
 		else

@@ -80,7 +80,7 @@ TelescopeClient *TelescopeClient::create(const QString &url)
 
 	const TelescopeControl::Equinox eq = (equinox == "JNow" ? TelescopeControl::EquinoxJNow : TelescopeControl::EquinoxJ2000);
 
-	qInfo() << "Creating telescope" << url << "; name/type/equinox/params:" << name << type << ((eq == TelescopeControl::EquinoxJNow) ? "JNow" : "J2000") << params;
+	qCInfo(Telescopes) << "Creating telescope" << url << "; name/type/equinox/params:" << name << type << ((eq == TelescopeControl::EquinoxJNow) ? "JNow" : "J2000") << params;
 
 	TelescopeClient * newTelescope = nullptr;
 	
@@ -215,7 +215,7 @@ TelescopeTCP::TelescopeTCP(const QString &name, const QString &params, Telescope
 		return;
 	}
 
-	qInfo() << "TelescopeTCP parameters host, port, time_delay:" << host << port << time_delay;
+	qCInfo(Telescopes) << "TelescopeTCP parameters host, port, time_delay:" << host << port << time_delay;
 	
 	if (time_delay <= 0 || time_delay > 10000000)
 	{
@@ -251,11 +251,11 @@ TelescopeTCP::TelescopeTCP(const QString &name, const QString &params, Telescope
 	
 	interpolatedPosition.reset();
 	
-	connect(tcpSocket, SIGNAL(connected()), this, SLOT(socketConnected()));
+	connect(tcpSocket, &QTcpSocket::connected, this, &TelescopeTCP::socketConnected);
 #if (QT_VERSION>=QT_VERSION_CHECK(5,15,0))
-	connect(tcpSocket, SIGNAL(errorOccurred(QAbstractSocket::SocketError)), this, SLOT(socketFailed(QAbstractSocket::SocketError)));
+	connect(tcpSocket, &QTcpSocket::errorOccurred, this, &TelescopeTCP::socketFailed);
 #else
-	connect(tcpSocket, SIGNAL(error(QAbstractSocket::SocketError)), this, SLOT(socketFailed(QAbstractSocket::SocketError)));
+	connect(tcpSocket, qOverload<QTcpSocket::SocketError>(&QTcpSocket::error), this, &TelescopeTCP::socketFailed);
 #endif
 }
 

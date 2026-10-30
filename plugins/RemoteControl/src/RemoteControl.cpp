@@ -153,7 +153,7 @@ void RemoteControl::init()
 	requestHandler = new RequestHandler(settings, this);
 
 	StelApp& app = StelApp::getInstance();
-	connect(StelApp::getInstance().getCore(), SIGNAL(configurationDataSaved()), this, SLOT(saveSettings()));
+	connect(StelApp::getInstance().getCore(), &StelCore::configurationDataSaved, this, &RemoteControl::saveSettings);
 
 	// Create action for enable/disable & hook up signals	
 	addAction("actionShow_Remote_Control",        N_("Remote Control"), N_("Remote control"), "enabled");
@@ -269,6 +269,28 @@ void RemoteControl::setPort(const int port)
 	}
 }
 
+void RemoteControl::setMaxRequestSize(const int size)
+{
+	if (size != maxRequestSize)
+	{
+		maxRequestSize = size;
+		if (maxRequestSize>maxMultipartSize)
+			setMaxMultipartSize(maxRequestSize);
+		emit maxRequestSizeChanged(size);
+	}
+}
+
+void RemoteControl::setMaxMultipartSize(const int size)
+{
+	if (size != maxMultipartSize)
+	{
+		maxMultipartSize = size;
+		if (maxRequestSize>maxMultipartSize)
+			setMaxRequestSize(maxMultipartSize);
+		emit maxMultipartSizeChanged(size);
+	}
+}
+
 void RemoteControl::startServer()
 {
 	Q_ASSERT(httpListener == nullptr);
@@ -282,6 +304,9 @@ void RemoteControl::startServer()
 	settings.port = port;
 	settings.minThreads = minThreads;
 	settings.maxThreads = maxThreads;
+	settings.maxRequestSize = maxRequestSize;
+	settings.maxMultipartSize = maxMultipartSize;
+	settings.readTimeout = 60000;
 	httpListener = new HttpListener(settings,requestHandler);
 }
 
@@ -316,6 +341,8 @@ void RemoteControl::loadSettings()
 	setPort(conf->value("port", 8090).toInt());
 	minThreads = conf->value("min_threads", 1).toInt();
 	maxThreads = conf->value("max_threads", 30).toInt();
+	maxRequestSize = conf->value("maxRequestSize", 16384).toInt();
+	maxMultipartSize = conf->value("maxMultipartSize", 1048576).toInt();
 	conf->endGroup();
 }
 
@@ -330,5 +357,7 @@ void RemoteControl::saveSettings()
 	conf->setValue("port", port);
 	conf->setValue("min_threads", minThreads);
 	conf->setValue("max_threads", maxThreads);
+	conf->setValue("maxRequestSize", maxRequestSize);
+	conf->setValue("maxMultipartSize", maxMultipartSize);
 	conf->endGroup();
 }

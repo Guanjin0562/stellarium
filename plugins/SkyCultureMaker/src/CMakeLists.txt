@@ -20,6 +20,8 @@ SET( SkyCultureMaker_SRCS
      ScmBoundary.cpp
      ScmBoundaryDraw.hpp
      ScmBoundaryDraw.cpp
+     ScmSCLoader.hpp
+     ScmSCLoader.cpp
      ScmSkyCulture.hpp
      ScmSkyCulture.cpp
      SkyCultureMaker.hpp

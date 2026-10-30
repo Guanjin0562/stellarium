@@ -20,6 +20,7 @@ Foundation, Inc., 51 Franklin Street, Suite 500, Boston, MA  02110-1335, USA.
 #include "Calendars.hpp"
 #include "CalendarsInfoPanel.hpp"
 #include "StelApp.hpp"
+#include "StelPropertyMgr.hpp"
 #include "SkyGui.hpp"
 
 #include <float.h>
@@ -45,7 +46,7 @@ CalendarsInfoPanel::CalendarsInfoPanel(Calendars* plugin,
 	StelApp& stelApp = StelApp::getInstance();
 
 	updatePosition();
-	connect (parentWidget, SIGNAL(geometryChanged()), this, SLOT(updatePosition()));
+	connect (parentWidget, &QGraphicsWidget::geometryChanged, this, [this]{updatePosition();});
 	// when user switches a calendar on or off, we must force a recalculation of a minimal bounding box before we can rebuild the calendar list.
 	connect (this->plugin, &Calendars::showJulianChanged             , this, [=](bool){setHtml("a"); updatePosition();});
 	connect (this->plugin, &Calendars::showGregorianChanged          , this, [=](bool){setHtml("a"); updatePosition();});
@@ -86,7 +87,7 @@ CalendarsInfoPanel::CalendarsInfoPanel(Calendars* plugin,
 	connect (this->plugin, &Calendars::showVietnameseChanged         , this, [=](bool){setHtml("a"); updatePosition();});
 
 	//Night mode
-	connect(&stelApp, SIGNAL(colorSchemeChanged(const QString&)), this, SLOT(setColorScheme(const QString&)));
+	connect(&stelApp, &StelApp::colorSchemeChanged, this, &CalendarsInfoPanel::setColorScheme);
 	setColorScheme(stelApp.getCurrentStelStyle());
 
 	QSettings* conf = StelApp::getInstance().getSettings();
@@ -105,7 +106,8 @@ CalendarsInfoPanel::CalendarsInfoPanel(Calendars* plugin,
 void CalendarsInfoPanel::updatePosition(bool resetPos)
 {
 #ifndef NO_GUI
-	qreal bottomBoundingHeight = static_cast<SkyGui*>(parentWidget)->getBottomBarHeight()+5.;
+	SkyGui* skyGui = static_cast<SkyGui*>(parentWidget);
+	qreal bottomBoundingHeight = skyGui->getBottomBarHeight()+5.;
 
 	if (sender() || resetPos)
 	{
@@ -113,8 +115,25 @@ void CalendarsInfoPanel::updatePosition(bool resetPos)
 		yPos=static_cast<qreal>(FLT_MAX);
 	}
 	qreal xPosCand = parentWidget->size().width() - boundingRect().width();
-	xPos=qMin(xPos, xPosCand);
 	qreal yPosCand = parentWidget->size().height() - boundingRect().height() - bottomBoundingHeight;
+
+	const int toolbarCorner = StelApp::getInstance()
+	                                  .getStelPropertyManager()
+	                                  ->getStelPropertyValue("StelGui.toolbarCorner")
+	                                  .toInt(); // (0=BL, 1=BR, 2=TL, 3=TR)
+	const qreal leftShift   = 12. + skyGui->getLeftBarRect().width(); // without help label
+	if (toolbarCorner == 1)
+	{
+		xPosCand -= leftShift;
+	}
+	else if (toolbarCorner == 3)
+	{
+		const QRectF barRect = skyGui->getLeftBarRect();
+		if (yPosCand < barRect.bottom() && (yPosCand + boundingRect().height()) > barRect.top())
+			xPosCand -= leftShift;
+	}
+
+	xPos=qMin(xPos, xPosCand);
 	yPos=qMin(yPos, yPosCand);
 	setPos(xPos, yPos);
 #endif

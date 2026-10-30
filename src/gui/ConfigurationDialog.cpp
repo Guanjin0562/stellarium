@@ -32,6 +32,7 @@
 #include "StelLocaleMgr.hpp"
 #include "StelProjector.hpp"
 #include "StelActionMgr.hpp"
+#include "StelSkyCultureMgr.hpp"
 #include "StelProgressController.hpp"
 
 #include "StelUtils.hpp"
@@ -130,6 +131,8 @@ void ConfigurationDialog::retranslate()
 		#endif
 
 		populateDitherList();
+
+		populateToolbarCornerComboBox();
 
 		//Plug-in information
 		populatePluginsList();
@@ -253,13 +256,13 @@ void ConfigurationDialog::createDialogContent()
 
 	bool state = (mvmgr->getFlagEnableMoveKeys() || mvmgr->getFlagEnableZoomKeys());
 	ui->enableKeysNavigationCheckBox->setChecked(state);
-	ui->editShortcutsPushButton->setEnabled(state);
+	ui->editShortcutsToolButton->setEnabled(state);
 	connect(ui->enableKeysNavigationCheckBox, &QCheckBox::toggled, this, &ConfigurationDialog::setKeyNavigationState);
 	connectBoolProperty(ui->enableMouseNavigationCheckBox, "StelMovementMgr.flagEnableMouseNavigation");
 	connectBoolProperty(ui->enableMouseZoomingCheckBox,    "StelMovementMgr.flagEnableMouseZooming");
 
 	connect(ui->fixedDateTimeCurrentButton, &QPushButton::clicked, this, &ConfigurationDialog::setFixedDateTimeToCurrent);
-	connect(ui->editShortcutsPushButton,    &QPushButton::clicked, this, &ConfigurationDialog::showShortcutsWindow);
+	connect(ui->editShortcutsToolButton,    &QToolButton::clicked, this, &ConfigurationDialog::showShortcutsWindow);
 
 	StelLocaleMgr & localeManager = StelApp::getInstance().getLocaleMgr();
 	// Display formats of date
@@ -404,11 +407,11 @@ void ConfigurationDialog::createDialogContent()
 
 	// Screenshots
 	populateScreenshotFileformatsCombo();
-	connect(ui->pushButtonConfigureScreenshotsDialog, &QPushButton::clicked, this, &ConfigurationDialog::showConfigureScreenshotsDialog);
+	connect(ui->toolButtonConfigureScreenshotsDialog, &QToolButton::clicked, this, &ConfigurationDialog::showConfigureScreenshotsDialog);
 	connectStringProperty(ui->screenshotFileFormatComboBox,  "MainView.screenShotFormat");
 	ui->screenshotDirEdit->setText(StelFileMgr::getScreenshotDir());
 	connect(ui->screenshotDirEdit, &QLineEdit::editingFinished, this, &ConfigurationDialog::selectScreenshotDir);
-	connect(ui->screenshotBrowseButton, &QPushButton::clicked, this, &ConfigurationDialog::browseForScreenshotDir);
+	connect(ui->screenshotBrowseButton, &QToolButton::clicked, this, &ConfigurationDialog::browseForScreenshotDir);
 	connectBoolProperty(ui->invertScreenShotColorsCheckBox,  "MainView.flagInvertScreenShotColors");
 	connectBoolProperty(ui->useCustomScreenshotSizeCheckBox, "MainView.flagUseCustomScreenshotSize");
 	ui->customScreenshotWidthLineEdit->setValidator(new MinMaxIntValidator(128, 16384, this));
@@ -424,6 +427,10 @@ void ConfigurationDialog::createDialogContent()
 	connect(mainView, &StelMainView::customScreenshotHeightChanged,      this, &ConfigurationDialog::updateDpiTooltip);
 	connect(mainView, &StelMainView::sizeChanged,                        this, &ConfigurationDialog::updateDpiTooltip);
 	updateDpiTooltip();
+
+	// Toolbar corner combobox (0=BL, 1=BR, 2=TL, 3=TR)
+	populateToolbarCornerComboBox();
+	connect(ui->toolbarCornerComboBox, qOverload<int>(&QComboBox::currentIndexChanged), this, &ConfigurationDialog::setToolbarCorner);
 
 	// script tab controls
 	#ifdef ENABLE_SCRIPTING
@@ -529,12 +536,35 @@ void ConfigurationDialog::updateDateTimeDisplayFormat()
 	ui->fixedDateTimeEdit->setDisplayFormat(QString("%1 %2").arg(dateFormat, timeFormat));
 }
 
+void ConfigurationDialog::populateToolbarCornerComboBox()
+{
+	QComboBox* cb = ui->toolbarCornerComboBox;
+	const int cur = cb->count() > 0 ? cb->currentIndex()
+	                                : StelApp::getInstance()
+	                                          .getStelPropertyManager()
+	                                          ->getStelPropertyValue("StelGui.toolbarCorner")
+	                                          .toInt();
+	cb->blockSignals(true);
+	cb->clear();
+	cb->addItem(qc_("Bottom-left", "GUI alignment"));
+	cb->addItem(qc_("Bottom-right", "GUI alignment"));
+	cb->addItem(qc_("Top-left", "GUI alignment"));
+	cb->addItem(qc_("Top-right", "GUI alignment"));
+	cb->setCurrentIndex(qBound(0, cur, 3));
+	cb->blockSignals(false);
+}
+
+void ConfigurationDialog::setToolbarCorner(int idx)
+{
+	StelApp::getInstance().getStelPropertyManager()->setStelPropertyValue("StelGui.toolbarCorner", idx);
+}
+
 void ConfigurationDialog::setKeyNavigationState(bool state)
 {
 	StelMovementMgr* mvmgr = GETSTELMODULE(StelMovementMgr);
 	mvmgr->setFlagEnableMoveKeys(state);
 	mvmgr->setFlagEnableZoomKeys(state);
-	ui->editShortcutsPushButton->setEnabled(state);
+	ui->editShortcutsToolButton->setEnabled(state);
 }
 
 void ConfigurationDialog::updateCurrentLanguage()
@@ -1371,8 +1401,8 @@ void ConfigurationDialog::saveAllSettings()
 	conf->setValue("landscape/temperature_C",			propMgr->getStelPropertyValue("StelSkyDrawer.atmosphereTemperature").toFloat());
 
 	// view dialog / sky culture tab
-	QObject* scmgr = reinterpret_cast<QObject*>(&StelApp::getInstance().getSkyCultureMgr());
-	scmgr->setProperty("defaultSkyCultureID", scmgr->property("currentSkyCultureID"));
+	auto& scmgr = StelApp::getInstance().getSkyCultureMgr();
+	scmgr.setProperty("defaultSkyCultureID", scmgr.property("currentSkyCultureID"));
 
 	// Save default location
 	core->setDefaultLocationID(core->getCurrentLocation().getID());
@@ -1400,6 +1430,8 @@ void ConfigurationDialog::saveAllSettings()
 	// toolbar auto-hide status
         conf->setValue("gui/auto_hide_horizontal_toolbar",              propMgr->getStelPropertyValue("StelGui.autoHideHorizontalButtonBar").toBool());
         conf->setValue("gui/auto_hide_vertical_toolbar",                propMgr->getStelPropertyValue("StelGui.autoHideVerticalButtonBar").toBool());
+        // toolbar positions
+        conf->setValue("gui/toolbar_corner",                            propMgr->getStelPropertyValue("StelGui.toolbarCorner").toInt());
         conf->setValue("gui/flag_show_quit_button",                     propMgr->getStelPropertyValue("StelGui.flagShowQuitButton").toBool());
         conf->setValue("gui/flag_show_nebulae_background_button",       propMgr->getStelPropertyValue("StelGui.flagShowNebulaBackgroundButton").toBool());
         conf->setValue("gui/flag_show_dss_button",                      propMgr->getStelPropertyValue("StelGui.flagShowDSSButton").toBool());
