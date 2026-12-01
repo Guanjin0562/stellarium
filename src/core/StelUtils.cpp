@@ -20,6 +20,7 @@
 #include "StelUtils.hpp"
 #include "VecMath.hpp"
 #include "StelLocaleMgr.hpp"
+#include "StelVersion.hpp"
 #include <QBuffer>
 #include <QString>
 #include <QStringList>
@@ -54,17 +55,21 @@ namespace StelUtils
 //! Return the full name of stellarium, e.g. "Stellarium 23.1"
 QString getApplicationName()
 {
-	return QString("Stellarium %1").arg(STELLARIUM_BUIDING_VERSION); // see lines 158-188 in CMakeLists.txt
+	return QString("Stellarium %1").arg(STELLARIUM_BUIDING_VERSION);
 }
 
 //! Return the version of stellarium, e.g. "23.1.0"
 QString getApplicationVersion()
 {
-	#ifdef GIT_REVISION
-	return QString("%1-%2 [%3]").arg(PACKAGE_VERSION, GIT_REVISION, GIT_BRANCH);
-	#else
+	if (STELLARIUM_HAS_REVISION)
+		return QString("%1-%2 [%3]").arg(PACKAGE_VERSION, GIT_REVISION, GIT_BRANCH);
 	return QString(PACKAGE_VERSION);
-	#endif
+}
+
+//! Return whether the version of stellarium contains a revision id
+bool isApplicationVersionDetailed()
+{
+	return STELLARIUM_HAS_REVISION;
 }
 
 //! Return the public version of stellarium, e.g. "23.1"

@@ -24,6 +24,7 @@
 #include "ScmSkyCultureDialog.hpp"
 #include "NebulaMgr.hpp"
 #include "ScmPolygonInfoTreeItem.hpp"
+#include "ScmSkyCulture.hpp"
 #include "StarMgr.hpp"
 #include "StelMovementMgr.hpp"
 #include "StelObjectMgr.hpp"
@@ -102,6 +103,20 @@ void ScmSkyCultureDialog::retranslate()
 	if (dialog)
 	{
 		ui->retranslateUi(dialog);
+		markRequiredFieldLabels();
+	}
+}
+
+void ScmSkyCultureDialog::markRequiredFieldLabels()
+{
+	QLabel *const labels[] = {
+		ui->currentSCNameLbl, ui->selectLicenseLbl,      ui->classificationLbl, ui->introLbl,
+		ui->regionLabel,      ui->cultureDescriptionLbl, ui->referencesLbl,     ui->authorsLbl,
+		ui->aboutLbl,         ui->cnObjectTypeLbl,       ui->cnObjectIdLbl,     ui->cnEnglishLbl,
+	};
+	for (QLabel *label : labels)
+	{
+		label->setText(label->text() + QLatin1Char('*'));
 	}
 }
 
@@ -129,6 +144,7 @@ void ScmSkyCultureDialog::createDialogContent()
 {
 	ui->setupUi(dialog);
 	dialog->installEventFilter(this);
+	markRequiredFieldLabels();
 
 	connect(&StelApp::getInstance(), &StelApp::languageChanged, this, &ScmSkyCultureDialog::retranslate);
 	connect(ui->titleBar, &TitleBar::movedTo, this, &ScmSkyCultureDialog::handleMovedTo);
@@ -139,13 +155,16 @@ void ScmSkyCultureDialog::createDialogContent()
 	        [this]()
 	        {
 			name = ui->skyCultureNameLE->text();
-			// Removed the restriction that disables export button when name is empty
-			// Default values will be auto-filled in saveSkyCulture()
+			// The export button stays enabled: missing description fields are
+			// auto-filled in saveSkyCulture(), so only an invalid ID is flagged.
 			setIdFromName(name);
+			updateSkyCultureIdValidation();
 		});
 
-	// Export button is always enabled - default values will be auto-filled if needed
+	// Export button stays enabled (compromise policy): updateSkyCultureIdValidation()
+	// only toggles the ID error label, it no longer disables this button.
 	ui->ExportSkyCultureBtn->setEnabled(true);
+	updateSkyCultureIdValidation();
 	ui->RemoveConstellationBtn->setEnabled(false);
 	ui->EditConstellationBtn->setEnabled(false);
 
@@ -344,7 +363,10 @@ void ScmSkyCultureDialog::saveSkyCulture()
 {
 	scm::Description desc = getDescriptionFromTextEdit();
 
-	// Auto-fill default values for optional fields if not provided
+	// Compromise policy: instead of blocking the export on missing description
+	// fields, fill in sensible defaults. Only the name is truly required, and it
+	// is auto-filled when left empty. An invalid sky culture ID is still rejected
+	// later by updateSkyCultureIdValidation() and by the export dialog itself.
 	if (desc.name.isEmpty())
 	{
 		desc.name = "My Sky Culture";
@@ -500,9 +522,23 @@ void ScmSkyCultureDialog::setIdFromName(QString &name)
 	maker->getCurrentSkyCulture()->setId(id);
 }
 
+void ScmSkyCultureDialog::updateSkyCultureIdValidation()
+{
+	if (!ui || !dialog) return;
+
+	const auto *currentSkyCulture = maker != nullptr ? maker->getCurrentSkyCulture() : nullptr;
+	const bool hasValidId         = currentSkyCulture != nullptr &&
+	                                scm::ScmSkyCulture::isValidId(currentSkyCulture->getId());
+	// Compromise policy: completeness of the description never blocks the export
+	// (defaults are filled in on export), so the button stays enabled here. Only an
+	// invalid sky culture ID is surfaced, and it is enforced again by the export dialog.
+	ui->ExportSkyCultureBtn->setEnabled(true);
+	ui->skyCultureIdErrorLbl->setVisible(!name.isEmpty() && !hasValidId);
+}
+
 void ScmSkyCultureDialog::updateAddConstellationButtons(bool enabled)
 {
-	if(ui && dialog)
+	if (ui && dialog)
 	{
 		ui->AddConstellationBtn->setEnabled(enabled);
 		ui->AddDarkConstellationBtn->setEnabled(enabled);
@@ -729,7 +765,7 @@ void ScmSkyCultureDialog::populateDescriptionTab(const scm::Description &desc)
 	ui->skyCultureNameLE->setText(desc.name);
 	ui->skyCultureNameLE->blockSignals(false);
 	name = desc.name;
-	ui->ExportSkyCultureBtn->setEnabled(!desc.name.isEmpty());
+	updateSkyCultureIdValidation();
 
 	// Description text fields
 	ui->introTE->setPlainText(desc.introduction);
@@ -900,6 +936,7 @@ void ScmSkyCultureDialog::resetDialog()
 
 		name.clear();
 		setIdFromName(name);
+		updateSkyCultureIdValidation();
 		resetConstellations();
 		maker->setSkyCultureDescription(getDescriptionFromTextEdit());
 

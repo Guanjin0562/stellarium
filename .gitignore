@@ -77,6 +77,8 @@ scripts/tests/QJSEngine_basictest.ssc
 skycultures/modern_her
 # Ignore unauthorized and copyright-restricted sky cultures
 skycultures/ainu
+skycultures/*.bak/
+skycultures/*.bak[0-9]*/
 *.tif
 valgrind.log
 *_old*

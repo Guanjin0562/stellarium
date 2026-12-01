@@ -90,6 +90,19 @@
            <widget class="QLineEdit" name="skyCultureNameLE"/>
           </item>
           <item>
+           <widget class="QLabel" name="skyCultureIdErrorLbl">
+            <property name="text">
+             <string>The sky culture ID must not be empty, '.', '..', or contain path separators.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="visible">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QLabel" name="constellationsLbl">
             <property name="text">
              <string>Constellations</string>
@@ -315,7 +328,7 @@
                  <item>
                   <widget class="QLabel" name="classificationLbl">
                    <property name="text">
-                    <string>Classification of the Sky Culture*</string>
+                    <string>Classification of the Sky Culture</string>
                    </property>
                   </widget>
                  </item>
@@ -325,7 +338,7 @@
                  <item>
                   <widget class="QLabel" name="introLbl">
                    <property name="text">
-                    <string>Introduction:*</string>
+                    <string>Introduction:</string>
                    </property>
                   </widget>
                  </item>
@@ -342,7 +355,7 @@
                  <item>
                   <widget class="QLabel" name="regionLabel">
                    <property name="text">
-                    <string>Region of the Sky Culture*</string>
+                    <string>Region of the Sky Culture</string>
                    </property>
                   </widget>
                  </item>
@@ -376,7 +389,7 @@
                  <item>
                   <widget class="QLabel" name="cultureDescriptionLbl">
                    <property name="text">
-                    <string>Culture Description:*</string>
+                    <string>Culture Description:</string>
                    </property>
                   </widget>
                  </item>
@@ -544,7 +557,7 @@
                  <item>
                   <widget class="QLabel" name="referencesLbl">
                    <property name="text">
-                    <string>References:*</string>
+                    <string>References:</string>
                    </property>
                   </widget>
                  </item>
@@ -616,7 +629,7 @@
                  <item>
                   <widget class="QLabel" name="authorsLbl">
                    <property name="text">
-                    <string>Authors:*</string>
+                    <string>Authors:</string>
                    </property>
                   </widget>
                  </item>
@@ -636,7 +649,7 @@
                  <item>
                   <widget class="QLabel" name="aboutLbl">
                    <property name="text">
-                    <string>About the sky culture:*</string>
+                    <string>About the sky culture:</string>
                    </property>
                   </widget>
                  </item>
@@ -771,7 +784,7 @@
              <item row="1" column="0">
               <widget class="QLabel" name="cnObjectTypeLbl">
                <property name="text">
-                <string>Type:*</string>
+                <string>Type:</string>
                </property>
               </widget>
              </item>
@@ -797,7 +810,7 @@
              <item row="2" column="0">
               <widget class="QLabel" name="cnObjectIdLbl">
                <property name="text">
-                <string>Identifier:*</string>
+                <string>Identifier:</string>
                </property>
               </widget>
              </item>
@@ -826,7 +839,7 @@
              <item row="3" column="0">
               <widget class="QLabel" name="cnEnglishLbl">
                <property name="text">
-                <string>English:*</string>
+                <string>English:</string>
                </property>
               </widget>
              </item>

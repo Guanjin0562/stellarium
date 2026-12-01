@@ -22,6 +22,7 @@
 #include "SolarSystemManagerWindow.hpp"
 
 #include "StelUtils.hpp"
+#include "StelVersion.hpp"
 #include "StelApp.hpp"
 #include "StelFileMgr.hpp"
 #include "StelIniParser.hpp"
@@ -61,7 +62,7 @@ StelPluginInfo SolarSystemEditorStelPluginInterface::getPluginInfo() const
 	info.authors = "Bogdan Marinov";
 	info.contact = STELLARIUM_URL;
 	info.description = N_("An interface for adding asteroids and comets to Stellarium. It can download object lists from the Minor Planet Center's website and perform searches in its online database.");
-	info.version = SOLARSYSTEMEDITOR_PLUGIN_VERSION;
+	info.version = PACKAGE_VERSION;
 	info.license = SOLARSYSTEMEDITOR_PLUGIN_LICENSE;
 	return info;
 }
@@ -698,7 +699,7 @@ SsoElements SolarSystemEditor::readMpcOneLineCometElements(const QString &oneLin
 						  "(\\d{2})\\s+"                                   //   20 -  21  i2     5. Month of perihelion passage
 						  "(\\d{1,2}(?:\\.\\d{1,4})?)\\s+"                 //   23 -  29  f7.4   6. Day of perihelion passage (TT)
 						  "(\\d{1,2}\\.\\d{2,6})\\s+"                      //   31 -  39  f9.6   7. Perihelion distance (AU)
-						  "(\\d\\.\\d{2,6})\\s+"                           //   42 -  49  f8.6   8. Orbital eccentricity
+						  "(\\d{1,2}\\.\\d{2,6})\\s+"                      //   42 -  49  f8.6   8. Orbital eccentricity
 						  "(\\d{1,3}(?:\\.\\d{1,4})?)\\s+"                 //   52 -  59  f8.4   9. Argument of perihelion, J2000.0 (degrees)
 						  "(\\d{1,3}(?:\\.\\d{1,4})?)\\s+"                 //   62 -  69  f8.4  10. Longitude of the ascending node, J2000.0 (degrees)
 						  "(\\d{1,3}(?:\\.\\d{1,4})?)\\s+"                 //   72 -  79  f8.4  11. Inclination in degrees, J2000.0 (degrees)
