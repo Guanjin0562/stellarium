@@ -17,8 +17,8 @@
       "lines": [[96052, 97295]]
     },
     {
-      "id": "AST chinese_initial 005",
-      "lines": [[102831, 102989], [103389, 103777]]
+      "id1": "AST chinese_initial 005",
+      "lines1": [[102831, 102989], [103389, 103777]]
     },
     {
       "id1": "AST chinese_initial 006",
@@ -29,24 +29,24 @@
       "lines": [[112948, 113246]]
     },
     {
-      "id": "AST chinese_initial 101",
+      "id1": "AST chinese_initial 101",
       "common_name": {"english": "赞府"},
-      "lines": [[104171, 104171], [102253, 102253]]
+      "lines1": [[104171, 104171], [102253, 102253]]
     },
     {
-      "id": "AST chinese_initial 102",
+      "id1": "AST chinese_initial 102",
       "common_name": {"english": "正旗"},
-      "lines": [[103967, 103967], [104229, 104229]]
+      "lines1": [[103967, 103967], [104229, 104229]]
     },
     {
       "id": "AST chinese_initial 106",
-      "common_name": {"english": "宗大夫"},
+      "common_name": {"english": "Patriarchal Clan Official", "native": "宗大夫", "pronounce": "Zōng Dà Fū", "IPA": "t͡sʊŋ˥.ta˥˩.fʋ̩˥"},
       "lines": [[89772, 89918, 91237, 91217, 89772]]
     },
     {
-      "id": "AST chinese_initial 107",
+      "id1": "AST chinese_initial 107",
       "common_name": {"english": "三老"},
-      "lines": [[62439, 62439], [62576, 62576]]
+      "lines1": [[62439, 62439], [62576, 62576]]
     }
   ],
   "constellations": [
@@ -54,371 +54,371 @@
       "id": "CON chinese_initial 001",
       "lines": [[65474, 66249]],
       "confidence_level": 5,
-      "common_name": {"english": "【角】", "native": "Jiao"}
+      "common_name": {"english": "Horn", "native": "【角】", "pronounce": "Jiǎo", "IPA": "t͡ɕjɑʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 002",
       "lines": [[70755, 69701, 69427, 69974]],
       "confidence_level": 5,
-      "common_name": {"english": "【亢】", "native": "Kang"}
+      "common_name": {"english": "Neck", "native": "【亢】", "pronounce": "Kàng", "IPA": "kʰɑŋ˥˩"}
     },
     {
       "id": "CON chinese_initial 003",
       "lines": [[72622, 74392, 76333, 74785]],
       "confidence_level": 5,
-      "common_name": {"english": "【氐】", "native": "Di"}
+      "common_name": {"english": "Root", "native": "【氐】", "pronounce": "Dī", "IPA": "ti˥"}
     },
     {
       "id": "CON chinese_initial 004",
       "lines": [[78820, 78401, 78265, 78104]],
       "confidence_level": 5,
-      "common_name": {"english": "【房】", "native": "Fang"}
+      "common_name": {"english": "Room", "native": "【房】", "pronounce": "Fáng", "IPA": "fɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial 005",
       "lines": [[80112, 80763, 81266]],
       "confidence_level": 5,
-      "common_name": {"english": "【心】", "native": "Xin"}
+      "common_name": {"english": "Heart", "native": "【心】", "pronounce": "Xīn", "IPA": "ɕin˥"}
     },
     {
       "id": "CON chinese_initial 006",
       "lines": [[82396, 82514, 82729, 84143, 86228, 87073, 86670, 85927, 85696]],
       "confidence_level": 5,
-      "common_name": {"english": "【尾】", "native": "Wei"}
+      "common_name": {"english": "Tail", "native": "【尾】", "pronounce": "Wěi", "IPA": "weɪ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 007",
       "lines": [[88635, 89931, 90185, 89642]],
       "confidence_level": 5,
-      "common_name": {"english": "【箕】"}
+      "common_name": {"english": "Winnowing Basket", "native": "【箕】", "pronounce": "Jī", "IPA": "t͡ɕi˥"}
     },
     {
       "id": "CON chinese_initial 008",
       "lines": [[89341, 90496, 92041, 92855, 93864, 93506]],
       "confidence_level": 5,
-      "common_name": {"english": "【南斗】"}
+      "common_name": {"english": "South Dipper", "native": "【南斗】", "pronounce": "Nán Dǒu", "IPA": "nan˧˥.toʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 009",
       "lines": [[100345, 100064], [100345, 100310], [100345, 100881, 101123, 101027, 100345]],
       "confidence_level": 5,
-      "common_name": {"english": "【牵牛】"}
+      "common_name": {"english": "Leading Ox", "native": "【牵牛】", "pronounce": "Qiān Niú", "IPA": "t͡ɕʰjɛn˥.njoʊ˧˥"}
     },
     {
       "id": "CON chinese_initial 010",
       "lines": [[102618, 103045, 103005, 102624]],
       "confidence_level": 5,
-      "common_name": {"english": "【须女】"}
+      "common_name": {"english": "Labor Women", "native": "【须女】", "pronounce": "Xū Nǚ", "IPA": "ɕy˥.ny˨˩˦"}
     },
     {
       "id": "CON chinese_initial 011",
       "lines": [[106278, 104987]],
       "confidence_level": 5,
-      "common_name": {"english": "【虚】"}
+      "common_name": {"english": "Emptiness", "native": "【虚】", "pronounce": "Xū", "IPA": "ɕy˥"}
     },
     {
       "id": "CON chinese_initial 012",
       "lines": [[109074, 109427, 107315]],
       "confidence_level": 5,
-      "common_name": {"english": "【危】"}
+      "common_name": {"english": "Rooftop", "native": "【危】", "pronounce": "Wēi", "IPA": "weɪ˥"}
     },
     {
       "id": "CON chinese_initial 013",
       "lines": [[113963, 113881]],
       "confidence_level": 5,
-      "common_name": {"english": "【营室】"}
+      "common_name": {"english": "Encampment", "native": "【营室】", "pronounce": "Yíng Shì", "IPA": "jiŋ˧˥.ʂɻ̍˥˩"}
     },
     {
       "id": "CON chinese_initial 014",
       "lines": [[1067, 677]],
       "confidence_level": 5,
-      "common_name": {"english": "【东壁】"}
+      "common_name": {"english": "Eastern Wall", "native": "【东壁】", "pronounce": "Dōng Bì", "IPA": "tʊŋ˥.pi˥˩"}
     },
     {
       "id": "CON chinese_initial 015",
       "lines": [[3693, 3031, 3092, 2912, 2942, 3231, "DSO:M31", 3881, 4436, 5447, 5544, 5586, 6193, 5742, 5571, 4463, 3693]],
       "confidence_level": 5,
-      "common_name": {"english": "【奎】"}
+      "common_name": {"english": "Legs", "native": "【奎】", "pronounce": "Kuí", "IPA": "kʰweɪ˧˥"}
     },
     {
       "id": "CON chinese_initial 016",
       "lines": [[9884, 8903, 8832]],
       "confidence_level": 5,
-      "common_name": {"english": "【娄】"}
+      "common_name": {"english": "Bond", "native": "【娄】", "pronounce": "Lóu", "IPA": "loʊ˧˥"}
     },
     {
       "id": "CON chinese_initial 017",
       "lines": [[12719, 13061, 13209]],
       "confidence_level": 5,
-      "common_name": {"english": "【胃】"}
+      "common_name": {"english": "Stomach", "native": "【胃】", "pronounce": "Wèi", "IPA": "weɪ˥˩"}
     },
     {
       "id": "CON chinese_initial 018",
       "lines": [[17489, 17531, 17499, 17573, 17608, 17702, 17847]],
       "confidence_level": 5,
-      "common_name": {"english": "【昴】"}
+      "common_name": {"english": "Hairy Head", "native": "【昴】", "pronounce": "Mǎo", "IPA": "mɑʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 019",
       "lines": [[20889, 20648, 20455, 20205], [21421, 20894, 20713, 20205, 18724]],
       "confidence_level": 5,
-      "common_name": {"english": "【毕】"}
+      "common_name": {"english": "Net", "native": "【毕】", "pronounce": "Bì", "IPA": "pi˥˩"}
     },
     {
       "id": "CON chinese_initial 020",
       "lines": [[26176, 26207, 26366]],
       "confidence_level": 5,
-      "common_name": {"english": "【觜觿】"}
+      "common_name": {"english": "Beak", "native": "【觜觿】", "pronounce": "Zī Xī", "IPA": "t͡sɹ̩˥.ɕi˥"}
     },
     {
       "id": "CON chinese_initial 021",
       "lines": [[25930, 26311, 26727, 27989], [25930, 25336], [26727, 27366], [25930, 24436]],
       "confidence_level": 5,
-      "common_name": {"english": "【参"}
+      "common_name": {"english": "Three Stars", "native": "【参】", "pronounce": "Shēn", "IPA": "ʂən˥"}
     },
     {
       "id": "CON chinese_initial 022",
       "lines": [[30343, 30883, 31681, 32362], [32246, 32921, 34088, 35350]],
       "confidence_level": 5,
-      "common_name": {"english": "【东井】"}
+      "common_name": {"english": "East Well", "native": "【东井】", "pronounce": "Dōng Jǐng", "IPA": "tʊŋ˥.t͡ɕiŋ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 023",
       "lines": [[41822, 41909, 42806, 42911, 41822]],
       "confidence_level": 5,
-      "common_name": {"english": "【舆鬼】"}
+      "common_name": {"english": "Cabin Ghosts", "native": "【舆鬼】", "pronounce": "Yú Guǐ", "IPA": "y˧˥.kweɪ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 024",
       "lines": [[42313, 42402], [42799, 43234, 43813, 43109, 42313], [43813, 44659, 45336]],
       "confidence_level": 5,
-      "common_name": {"english": "【柳】"}
+      "common_name": {"english": "Willow", "native": "【柳】", "pronounce": "Liǔ", "IPA": "ljoʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 025",
       "lines": [[46390, 46404, 46509, 46776, 47431], [46390, 45811, 45751]],
       "confidence_level": 5,
-      "common_name": {"english": "【七星】"}
+      "common_name": {"english": "Seven Stars", "native": "【七星】", "pronounce": "Qī Xīng", "IPA": "t͡ɕʰi˥.ɕiŋ˥"}
     },
     {
       "id": "CON chinese_initial 026",
       "lines": [[48356, 49841, 51069, 48615], [48356, 48615], [48356, 47452], [51069, 52085]],
       "confidence_level": 5,
-      "common_name": {"english": "【张】"}
+      "common_name": {"english": "Extended Net", "native": "【张】", "pronounce": "Zhāng", "IPA": "t͡ʂɑŋ˥"}
     },
     {
       "id": "CON chinese_initial 027",
       "lines": [[53740, 55282, 55705, 54682, 53740, 52943], [55705, 57283], [51933, 52948, 54029, 55687, 56633, 58576], [55687, 56802], [54204, 54477, 56280], [54204, 52407], [51172, 52407, 53502, 55588, 56922, 57936]],
       "confidence_level": 2,
       "comment": "严重存疑，现有形状有些难看。但杨伯顺版我也不太能接受，他的版本南部用星有些暗，有种刻意在军门、土司空夹缝中生存的感觉。实在难以接受历史悠久的二十八宿之一会在巫咸星之间绕着走。",
-      "common_name": {"english": "【翼】"}
+      "common_name": {"english": "Wings", "native": "【翼】", "pronounce": "Yì", "IPA": "i˥˩"}
     },
     {
       "id": "CON chinese_initial 028",
       "lines": [[59803, 59316, 61359, 60965, 59803]],
       "confidence_level": 5,
-      "common_name": {"english": "【轸】"}
+      "common_name": {"english": "Chariot", "native": "【轸】", "pronounce": "Zhěn", "IPA": "t͡ʂən˨˩˦"}
     },
     {
       "id": "CON chinese_initial 029",
       "lines": [[78933, 78990]],
       "confidence_level": 5,
-      "common_name": {"english": "钩钤(附房)"}
+      "common_name": {"english": "Lock (Vassal of Room)", "native": "钩钤(附房)", "pronounce": "Gōu Qián", "IPA": "koʊ˥.t͡ɕʰjɛn˧˥"}
     },
     {
       "id": "CON chinese_initial 030",
       "lines": [[82545, 82545]],
       "confidence_level": 5,
-      "common_name": {"english": "神宫(附尾)"}
+      "common_name": {"english": "Changing Room (Vassal of Tail)", "native": "神宫(附尾)", "pronounce": "Shén Gōng", "IPA": "ʂən˧˥.kʊŋ˥"}
     },
     {
       "id": "CON chinese_initial 031",
       "lines": [[110960, 110395], [110960, 111497], [110960, 110672]],
       "confidence_level": 5,
-      "common_name": {"english": "坟墓(附危)"}
+      "common_name": {"english": "Tomb (Vassal of Rooftop)", "native": "坟墓(附危)", "pronounce": "Fén Mù", "IPA": "fən˧˥.mu˥˩"}
     },
     {
       "id": "CON chinese_initial 032",
       "lines": [[112440, 112748], [112051, 112158], [115250, 115623]],
       "confidence_level": 5,
-      "common_name": {"english": "离宫(附营室)"}
+      "common_name": {"english": "Resting Palace (Vassal of Encampment)", "native": "离宫(附营室)", "pronounce": "Lí Gōng", "IPA": "li˧˥.kʊŋ˥"}
     },
     {
       "id": "CON chinese_initial 033",
       "lines": [[21683, 21683]],
       "confidence_level": 5,
-      "common_name": {"english": "附耳(附毕)"}
+      "common_name": {"english": "Whisper (Vassal of Net)", "native": "附耳(附毕)", "pronounce": "Fù Ěr", "IPA": "fʋ̩˥˩.ɚ˨˩˦"}
     },
     {
       "id": "CON chinese_initial 034",
       "lines": [[26237, 26221, 26241]],
       "confidence_level": 5,
-      "common_name": {"english": "伐(附参)"}
+      "common_name": {"english": "Send Armed Forces To Suppress (Vassal of Three Stars)", "native": "伐(附参)", "pronounce": "Fá", "IPA": "fa˧˥"}
     },
     {
       "id": "CON chinese_initial 035",
       "lines": [[29655, 29655]],
       "confidence_level": 5,
-      "common_name": {"english": "钺(附东井)"}
+      "common_name": {"english": "Battle Axe (Vassal of East Well)", "native": "钺(附东井)", "pronounce": "Yuè", "IPA": "ɥɛ˥˩"}
     },
     {
       "id": "CON chinese_initial 036",
       "lines": [["DSO:M44", "DSO:M44"]],
       "confidence_level": 5,
-      "common_name": {"english": "积尸(附鬼)"}
+      "common_name": {"english": "Cumulative Corpse Gas (In Ghosts Mansion)", "native": "积尸(鬼宿)", "pronounce": "Jī Shī(Guǐ Xiù)", "IPA": "t͡ɕi˥.ʂɻ̍˥(kweɪ˨˩˩.ɕjoʊ˥˩)"}
     },
     {
       "id": "CON chinese_initial 037",
       "lines": [[61174, 61174]],
       "confidence_level": 5,
-      "common_name": {"english": "左辖(附轸)"}
+      "common_name": {"english": "Left linchpin (Vassal of Chariot)", "native": "左辖(附轸)", "pronounce": "Zuǒ Xiá", "IPA": "t͡swo˨˩˩.ɕja˧˥"}
     },
     {
       "id": "CON chinese_initial 038",
       "lines": [[59199, 59199]],
       "confidence_level": 5,
-      "common_name": {"english": "右辖(附轸)"}
+      "common_name": {"english": "Right linchpin (Vassal of Chariot)", "native": "右辖(附轸)", "pronounce": "Yòu Xiá", "IPA": "joʊ˥˩.ɕja˧˥"}
     },
     {
       "id": "CON chinese_initial 039",
       "lines": [[60189, 60189]],
       "confidence_level": 5,
-      "common_name": {"english": "长沙(附轸)"}
+      "common_name": {"english": "Changsha (Vassal of Chariot)", "native": "长沙(附轸)", "pronounce": "Cháng Shā", "IPA": "t͡ʂʰɑŋ˧˥.ʂa˥"}
     },
     {
       "id": "CON chinese_initial A01",
       "lines": [[67927, 67275, 67459]],
       "confidence_level": 5,
-      "common_name": {"english": "西摄提"}
+      "common_name": {"english": "Western Conductor", "native": "西摄提", "pronounce": "Xī Shè Tí", "IPA": "ɕi˥.ʂɤ˥˩.tʰi˧˥"}
     },
     {
       "id": "CON chinese_initial A02",
       "lines": [[72125, 71762, 71795]],
       "confidence_level": 5,
-      "common_name": {"english": "东摄提"}
+      "common_name": {"english": "Eastern Conductor", "native": "东摄提", "pronounce": "Dōng Shè Tí", "IPA": "tʊŋ˥.ʂɤ˥˩.tʰi˧˥"}
     },
     {
       "id": "CON chinese_initial A03",
       "lines": [[69673, 69673]],
       "confidence_level": 5,
-      "common_name": {"english": "大角"}
+      "common_name": {"english": "Great Horn", "native": "大角", "pronounce": "Dà Jiǎo", "IPA": "ta˥˩.t͡ɕjɑʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial A04",
       "lines": [[72105, 71284, 71053]],
       "confidence_level": 5,
-      "common_name": {"english": "梗河"}
+      "common_name": {"english": "Celestial Lance", "native": "梗河", "pronounce": "Gěng Hé", "IPA": "kɤŋ˨˩˩.xɤ˧˥"}
     },
     {
       "id": "CON chinese_initial A05",
       "lines": [[71075, 71075]],
       "confidence_level": 5,
-      "common_name": {"english": "招摇"}
+      "common_name": {"english": "Twinkling Indicator", "native": "招摇", "pronounce": "Zhāo Yáo", "IPA": "t͡ʂɑʊ˥.jɑʊ˧˥"}
     },
     {
       "id": "CON chinese_initial A06",
       "lines": [[69732, 69732]],
       "confidence_level": 5,
-      "common_name": {"english": "玄戈"}
+      "common_name": {"english": "Sombre Lance", "native": "玄戈", "pronounce": "Xuán Gē", "IPA": "ɕɥæn˧˥.kɤ˥"}
     },
     {
       "id": "CON chinese_initial A07",
       "lines": [[69483, 70497, 69713]],
       "confidence_level": 5,
-      "common_name": {"english": "天枪"}
+      "common_name": {"english": "Celestial Spear", "native": "天枪", "pronounce": "Tiān Qiāng", "IPA": "tʰjɛn˥.t͡ɕʰjɑŋ˥"}
     },
     {
       "id": "CON chinese_initial A08",
       "lines": [[87585, 85819, 85670, 87833, 86414]],
       "confidence_level": 5,
-      "common_name": {"english": "天棓"}
+      "common_name": {"english": "Celestial Flail", "native": "天棓", "pronounce": "Tiān Bàng", "IPA": "tʰjɛn˥.pɑŋ˥˩"}
     },
     {
       "id": "CON chinese_initial A09",
       "lines": [[85112, 84606, 84380]],
       "confidence_level": 5,
-      "common_name": {"english": "女床"}
+      "common_name": {"english": "Woman's Bed", "native": "女床", "pronounce": "Nǚ Chuáng", "IPA": "ny˨˩˩.t͡ʂʰwɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial A10",
       "lines": [[73555, 75411, 76669, 77655, 79119, 80460, 81833]],
-      "common_name": {"english": "七公"}
+      "common_name": {"english": "Seven Excellencies", "native": "七公", "pronounce": "Qī Gōng", "IPA": "t͡ɕʰi˥.kʊŋ˥"}
     },
     {
       "id": "CON chinese_initial A11",
       "lines": [[76127, 75695, 76267, 76952, 77512, 78159, 78493, 78459, 77048, 76127]],
       "confidence_level": 4,
       "comment": "不知开口位置是θ、π之间还是π、ρ之间。另有说法暗示门为一星，而不是两星之间，按此说法该星应为π。",
-      "common_name": {"english": "贯索"}
+      "common_name": {"english": "Coiled Thong", "native": "贯索", "pronounce": "Guàn Suǒ", "IPA": "kwan˥˩.swo˨˩˦"}
     },
     {
       "id": "CON chinese_initial A12",
       "lines": [[80181, 80197, 81693, 83207, 83313, 84573, 87808, 88836, 89826]],
       "confidence_level": 2,
       "comment": "问题有些大，除了确定西星是ξ以外，一概有争议。先说东三星：可以确定唐代时东段三星为κ Lyr、HIP 88836、θ Her。列次图与此不符，为μ Lyr、κ Lyr、θ Her。我无法判断唐代之前是否有过变化，也无法判断列次图是否反映了更古老的格局。单从亮度来看，列次图的整体亮度更高，但个人认为两种复原在天空的明显度差不多。之后是中三星：主要的问题是各类星图中这三星都在女床正南，现有的复原ε、59、68位于女床西南。我之前甚至怀疑过这三星在星图中是不是上下镜像翻转了，应为68、72、HIP 85382，但亮度上说不通，所以现状仍是最优解。西三星：已知西星为ξ，不参与讨论。其余两星取决于中三星如何定位。如果中三星用到了ε，那么其西的两星依据星图必定为ζ、ν1，若中三星没用到ε，则也可能是ε、ζ。",
-      "common_name": {"english": "天纪"}
+      "common_name": {"english": "Celestial Discipline", "native": "天纪", "pronounce": "Tiān Jì", "IPA": "tʰjɛn˥.t͡ɕi˥˩"}
     },
     {
       "id": "CON chinese_initial A13",
       "lines": [[91919, 91262, 91971]],
       "confidence_level": 5,
-      "common_name": {"english": "织女"}
+      "common_name": {"english": "Weaving Girl", "native": "织女", "pronounce": "Zhī Nǚ", "IPA": "t͡ʂɻ̍˥.ny˨˩˦"}
     },
     {
       "id": "CON chinese_initial A14",
       "lines": [[84379, 85693, 86974, 88794, 92043, 93747, 92946, 89962, 88048, 86263, 84012]],
       "confidence_level": 4,
       "comment": "给5也没问题。主要是中山和齐，一些星图看起来更像是ξ、ο。",
-      "common_name": {"english": "天市东蕃"}
+      "common_name": {"english": "Heavenly Market East Wall", "native": "天市东蕃", "pronounce": "Tiān Shì Dōng Fān", "IPA": "tʰjɛn˥.ʂɻ̍˥˩.tʊŋ˥.fan˥"}
     },
     {
       "id": "CON chinese_initial A15",
       "lines": [[80816, 80170, 79043, 78072, 77233, 76276, 77070, 77622, 79593, 79882, 81377]],
       "confidence_level": 5,
-      "common_name": {"english": "天市西蕃"}
+      "common_name": {"english": "Heavenly Market West Wall", "native": "天市西蕃", "pronounce": "Tiān Shì Xī Fān", "IPA": "tʰjɛn˥.ʂɻ̍˥˩.ɕi˥.fan˥"}
     },
     {
       "id": "CON chinese_initial A16",
       "lines": [[84345, 84345]],
       "confidence_level": 5,
-      "common_name": {"english": "帝座"}
+      "common_name": {"english": "Emperor's Seat", "native": "帝座", "pronounce": "Dì Zuò", "IPA": "ti˥˩.t͡swo˥˩"}
     },
     {
       "id": "CON chinese_initial A17",
       "lines": [[86032, 86032]],
       "confidence_level": 5,
-      "common_name": {"english": "候"}
+      "common_name": {"english": "Astrologer", "native": "候", "pronounce": "Hòu", "IPA": "xoʊ˥˩"}
     },
     {
       "id": "CON chinese_initial A18",
       "lines": [[82764, 82802, 83430, 83613]],
       "confidence_level": 4,
       "comment": "本来我对这种证认是有些怀疑甚至不太能接受的，因为北侧延伸太长了，似乎没有古星图能把宦者画到天市北门。但后来看到了《天文要录》虚梁的占文提到「巫咸曰，虚梁四星如宦者」一下子就释怀了，看来没什么问题，亮度也比较高（参见我复原的虚梁形状）。",
-      "common_name": {"english": "宦者"}
+      "common_name": {"english": "Eunuch Official", "native": "宦者", "pronounce": "Huàn Zhě", "IPA": "xwan˥˩.t͡ʂɤ˨˩˦"}
     },
     {
       "id": "CON chinese_initial A19",
       "lines": [[83000, 82673, 82073, 82402, 82216]],
       "confidence_level": 5,
-      "common_name": {"english": "斗"}
+      "common_name": {"english": "Dipper for Liquids", "native": "斗", "pronounce": "Dǒu", "IPA": "toʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial A20",
       "lines": [[86742, 87108]],
       "confidence_level": 5,
-      "common_name": {"english": "宗正"}
+      "common_name": {"english": "Official for the Royal Clan", "native": "宗正", "pronounce": "Zōng Zhèng", "IPA": "t͡sʊŋ˥.t͡ʂɤŋ˥˩"}
     },
     {
       "id": "CON chinese_initial A21",
       "lines": [[88149, 88601, 88290], [88601, 88192]],
       "confidence_level": 5,
-      "common_name": {"english": "宗人"}
+      "common_name": {"english": "Official of Religious Ceremonies", "native": "宗人", "pronounce": "Zōng Rén", "IPA": "t͡sʊŋ˥.ɻən˧˥"}
     },
     {
       "id": "CON chinese_initial A22",
       "lines": [[88771, 88765]],
       "confidence_level": 5,
-      "common_name": {"english": "宗"}
+      "common_name": {"english": "Patriarchal Clan", "native": "宗", "pronounce": "Zōng", "IPA": "t͡sʊŋ˥"}
     },
     {
       "id": "CON chinese_initial A23",
@@ -426,65 +426,65 @@
       "lines1": [[81724, 80975, 80473, 80815]],
       "confidence_level": 2,
       "comment": "依据石氏星经，显然就是当前位置，与清代相同。但存在与罚星重叠的问题。依据陈卓星表，罚星原先其实并不在此，我认为是后来移到此处后与东咸冲突，才将东咸也换了位置，向东移。",
-      "common_name": {"english": "东咸"}
+      "common_name": {"english": "Eastern Door", "native": "东咸", "pronounce": "Dōng Xián", "IPA": "tʊŋ˥.ɕjɛn˧˥"}
     },
     {
       "id": "CON chinese_initial A24",
       "lines": [[79375, 78727, 78207, 77853]],
       "confidence_level": 2,
       "comment": "问题很大，与陈卓星表不符，可能的复原方案有多种。当前复原的形状是参考《通占大象历星经》。",
-      "common_name": {"english": "西咸"}
+      "common_name": {"english": "Western Door", "native": "西咸", "pronounce": "Xī Xián", "IPA": "ɕi˥.ɕjɛn˧˥"}
     },
     {
       "id": "CON chinese_initial A25",
       "lines": [[84405, 84970, 85340, 85755]],
       "confidence_level": 5,
-      "common_name": {"english": "天江"}
+      "common_name": {"english": "Celestial River", "native": "天江", "pronounce": "Tiān Jiāng", "IPA": "tʰjɛn˥.t͡ɕjɑŋ˥"}
     },
     {
       "id": "CON chinese_initial A26",
       "lines": [[93085, 93683, 94141], [94820, 95168, 95176]],
       "confidence_level": 5,
-      "common_name": {"english": "建"}
+      "common_name": {"english": "Establishment", "native": "建", "pronounce": "Jiàn", "IPA": "t͡ɕjɛn˥˩"}
     },
     {
       "id": "CON chinese_initial A27",
       "lines": [[91117, 91726, 91845, 92202, 92175, 93026, 93429, 93805, 93526]],
       "confidence_level": 4,
       "comment": "给4是因为东头一星可以为14或15 Aql，在我看来两者皆可。",
-      "common_name": {"english": "天弁"}
+      "common_name": {"english": "Market Officer", "native": "天弁", "pronounce": "Tiān Biàn", "IPA": "tʰjɛn˥.pjɛn˥˩"}
     },
     {
       "id": "CON chinese_initial A28",
       "lines": [[98036, 97649, 97278]],
       "confidence_level": 4,
-      "common_name": {"english": "河鼓"}
+      "common_name": {"english": "Drum at the River", "native": "河鼓", "pronounce": "Hé Gǔ", "IPA": "xɤ˧˥.ku˨˩˦"}
     },
     {
       "id": "CON chinese_initial A29",
       "lines": [[96229, 95501], [96665, 95501, 95585, 96468, 97804, 99473, 99631, 101101]],
       "confidence_level": 4,
       "comment": "争议点在于东南端，杨伯顺认为东南星为HIP 101345，形状上与列次图相符。但我认为这颗星与其他星距离过远，星官创造者不太可能将其编入同一星官。替换选项我一开始选择HIP 100232，但显然有些暗，不太好看。最后改为66 Aql，不过同样不能完全确信。",
-      "common_name": {"english": "鼓旗"}
+      "common_name": {"english": "Flag of the Drum", "native": "鼓旗", "pronounce": "Gǔ Qí", "IPA": "ku˨˩˩.t͡ɕʰi˧˥"}
     },
     {
       "id": "CON chinese_initial A30",
       "lines": [[102561, 101692, 101847, 101936, 102770]],
       "confidence_level": 5,
       "comment": "东侧两星有些暗，不过是唯一的可能，给到5。唯一的疑点是开口方向，列次图、敦煌图皆为向东，格子图开始改为向南。（不过杨伯顺版开口向北是怎么回事呢？）",
-      "common_name": {"english": "离珠"}
+      "common_name": {"english": "Pearls on Ladies' Wear", "native": "离珠", "pronounce": "Lí Zhū", "IPA": "li˧˥.t͡ʂu˥"}
     },
     {
       "id": "CON chinese_initial A31",
       "lines": [[101589, 101769, 101958, 102532, 102281, 101769]],
       "confidence_level": 5,
-      "common_name": {"english": "瓠瓜"}
+      "common_name": {"english": "Good Gourd", "native": "瓠瓜", "pronounce": "Hù Guā", "IPA": "xu˥˩.kwa˥"}
     },
     {
       "id": "CON chinese_initial A32",
       "lines": [[100453, 97165, 99675, 102098, 103413, 104887, 105138, 104732, 102488, 100453]],
       "confidence_level": 5,
-      "common_name": {"english": "天津"}
+      "common_name": {"english": "Celestial Ford", "native": "天津", "pronounce": "Tiān Jīn", "IPA": "tʰjɛn˥.t͡ɕin˥"}
     },
     {
       "id": "CON chinese_initial A33",
@@ -492,182 +492,176 @@
       "lines1": [[117301, 115990, 114104, 115395, 117301, 117863, 118243, 114924, 111674, 111169, 110609], [111169, 110538], [111169, 113919, 114570, 115022, 115152, 116584, 116805, 116631, 113726, 112917], [113288, 113919, 113327]],
       "confidence_level": 3,
       "comment": "列次图与杨伯顺版相同，石氏星表也支持。问题是中央北部有几颗星太暗了，我不太能接受。再加上α Lac等星似有缺位。当前是我改的另一版，将中北部向西拉，亮度没问题，也解决的α星，唯一的缺点就是形状不美观没依据。",
-      "common_name": {"english": "螣蛇"}
+      "common_name": {"english": "Flying Serpent", "native": "螣蛇", "pronounce": "Téng Shé", "IPA": "tʰɤŋ˧˥.ʂɤ˧˥"}
     },
     {
       "id": "CON chinese_initial A34",
       "lines": [[746, 2920], [746, 3179], [746, 3821], [746, 4427]],
       "confidence_level": 5,
-      "common_name": {"english": "王良"}
+      "common_name": {"english": "Wang Liang", "native": "王良", "pronounce": "Wáng Liáng", "IPA": "wɑŋ˧˥.ljɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial A35",
-      "lines": [[5542, 6242, 6686, 8886, 9312, 11569]],
+      "lines": [[5542, 6242, 6686, 7294, 8886, 11569]],
       "confidence_level": 1,
       "comment": "几乎无从下手，石氏星表南星为χ，但在此东北找到5颗明显相连的星还是太难了。严重怀疑星表中附路和阁道记反了，同时相对位置「南星」也记错了。如果没记反，那后世「附路在阁道南傍」就有问题。从石氏星表黄道度数看，阁道在附录北1.25度，将赤道结果反过来就对了。",
-      "common_name": {"english": "阁道"}
+      "common_name": {"english": "Flying Corridor", "native": "阁道", "pronounce": "Gé Dào", "IPA": "kɤ˧˥.tɑʊ˥˩"}
     },
     {
       "id": "CON chinese_initial A36",
-      "lines": [[7294, 7294]],
+      "lines": [[5336, 5336]],
       "confidence_level": 1,
       "comment": "见上「阁道」。",
-      "common_name": {"english": "附路"}
+      "common_name": {"english": "Auxiliary Road", "native": "附路", "pronounce": "Fù Lù", "IPA": "fʋ̩˥˩.lu˥˩"}
     },
     {
       "id": "CON chinese_initial A37",
       "lines": [[8068, 7607, 6813, 7513, 8814, 9640], [8814, 9021, 10064, 10644, 10670, 11784]],
       "confidence_level": 4,
       "comment": "主要是外围小星不太能确定，另外不知杨伯顺有没有注意到他的版本少了一星。",
-      "common_name": {"english": "天将军"}
+      "common_name": {"english": "General of Heaven", "native": "天将军", "pronounce": "Tiān Jiāng Jūn", "IPA": "tʰjɛn˥.t͡ɕjɑŋ˥.t͡ɕyn˥"}
     },
     {
       "id": "CON chinese_initial A38",
       "lines": [[13268, 13531, 14632, 14668, 14576, 14354, 13254, 12623]],
       "confidence_level": 5,
-      "common_name": {"english": "大陵"}
+      "common_name": {"english": "Mausoleum", "native": "大陵", "pronounce": "Dà Líng", "IPA": "ta˥˩.liŋ˧˥"}
     },
     {
       "id": "CON chinese_initial A39",
       "lines": [[14382, 14328, 15863, 16826, 17358, 19343, 19812, 20070, 19949]],
       "confidence_level": 5,
-      "common_name": {"english": "天船"}
+      "common_name": {"english": "Celestial Boat", "native": "天船", "pronounce": "Tiān Chuán", "IPA": "tʰjɛn˥.t͡ʂʰwan˧˥"}
     },
     {
       "id": "CON chinese_initial A40",
       "lines": [[17529, 18532, 18614, 18246, 17448, 17313]],
       "confidence_level": 5,
-      "common_name": {"english": "卷舌"}
+      "common_name": {"english": "Rolled Tongue", "native": "卷舌", "pronounce": "Juǎn Shé", "IPA": "t͡ɕɥæn˨˩˩.ʂɤ˧˥"}
     },
     {
       "id": "CON chinese_initial A41",
       "lines": [[23015, 24608, 28360, 28380, 25428]],
       "confidence_level": 5,
-      "common_name": {"english": "五车"}
+      "common_name": {"english": "Five Chariots", "native": "五车", "pronounce": "Wǔ Chē", "IPA": "wu˨˩˩.t͡ʂʰɤ˥"}
     },
     {
       "id": "CON chinese_initial A42",
       "lines": [[23453, 24340, 23767]],
       "confidence_level": 1,
-      "common_name": {"english": "西北柱"}
+      "common_name": {"english": "Northwestern Pillar", "native": "西北柱", "pronounce": "Xī Běi Zhù", "IPA": "ɕi˥.peɪ˨˩˩.t͡ʂu˥˩"}
     },
     {
       "id": "CON chinese_initial A43",
       "lines": [[27483, 27639, 27673]],
       "confidence_level": 5,
-      "common_name": {"english": "东北柱"}
+      "common_name": {"english": "Northeastern Pillar", "native": "东北柱", "pronounce": "Dōng Běi Zhù", "IPA": "tʊŋ˥.peɪ˨˩˩.t͡ʂu˥˩"}
     },
     {
       "id": "CON chinese_initial A44",
       "lines": [[25984, 26536, 25492]],
       "confidence_level": 1,
-      "common_name": {"english": "东南柱"}
+      "common_name": {"english": "Southeasterb Pillar", "native": "东南柱", "pronounce": "Dōng Nán Zhù", "IPA": "tʊŋ˥.nan˧˥.t͡ʂu˥˩"}
     },
     {
       "id": "CON chinese_initial A45",
       "lines": [[26451, 26451]],
       "confidence_level": 5,
-      "common_name": {"english": "天关"}
+      "common_name": {"english": "Celestial Pass", "native": "天关", "pronounce": "Tiān Guān", "IPA": "tʰjɛn˥.kwan˥"}
     },
     {
       "id": "CON chinese_initial A46",
       "lines": [[36284, 36188, 37279]],
       "confidence_level": 5,
-      "common_name": {"english": "南河"}
+      "common_name": {"english": "South River", "native": "南河", "pronounce": "Nán Hé", "IPA": "nan˧˥.xɤ˧˥"}
     },
     {
       "id": "CON chinese_initial A47",
       "lines": [[36366, 36850, 37826]],
       "confidence_level": 5,
-      "common_name": {"english": "北河"}
+      "common_name": {"english": "North River", "native": "北河", "pronounce": "Běi Hé", "IPA": "peɪ˨˩˩.xɤ˧˥"}
     },
     {
       "id": "CON chinese_initial A48",
       "lines": [[33018, 34693, 36046, 36962, 37740]],
       "confidence_level": 5,
-      "common_name": {"english": "五诸侯"}
+      "common_name": {"english": "Five Feudal Kings", "native": "五诸侯", "pronounce": "Wǔ Zhū Hóu", "IPA": "wu˨˩˩.t͡ʂu˥.xoʊ˧˥"}
     },
     {
       "id": "CON chinese_initial A49",
       "lines": [[37265, 37265]],
       "confidence_level": 5,
-      "common_name": {"english": "积水"}
+      "common_name": {"english": "Stored water", "native": "积水", "pronounce": "Jī Shuǐ", "IPA": "t͡ɕi˥.ʂweɪ˨˩˦"}
     },
     {
       "id": "CON chinese_initial A50",
       "lines": [[39424, 39424]],
       "confidence_level": 5,
-      "common_name": {"english": "积薪"}
+      "common_name": {"english": "Pile of Firewood", "native": "积薪", "pronounce": "Jī Xīn", "IPA": "t͡ɕi˥.ɕin˥"}
     },
     {
       "id": "CON chinese_initial A51",
       "lines": [[37300, 37908, 38722, 39780]],
       "confidence_level": 3,
       "comment": "石氏星表证认的问题，证认为74或68，最后的复原结果会不同。",
-      "common_name": {"english": "水位"}
+      "common_name": {"english": "Water Level", "native": "水位", "pronounce": "Shuǐ Wèi", "IPA": "ʂweɪ˨˩˩.weɪ˥˩"}
     },
     {
       "id": "CON chinese_initial A52",
       "lines": [[41075, 43531, 44248, 44700, 45688, 45860, 46146, 46750, 47908, 48455, 50335, 50583, 49583, 49669, 47508], [49669, 51624], [49669, 49637]],
       "confidence_level": 5,
-      "common_name": {"english": "轩辕"}
-    },
-    {
-      "id": "CON chinese_initial A53",
-      "lines": [[49637, 49637]],
-      "confidence_level": 5,
-      "common_name": {"english": "御女(附轩辕)"}
+      "common_name": {"english": "Xuanyuan", "native": "轩辕", "pronounce": "Xuān Yuán", "IPA": "ɕɥæn˥.ɥæn˧˥"}
     },
     {
       "id": "CON chinese_initial A54",
       "lines": [[52911, 52689, 52686, 52457]],
       "label_positions": [[10.8, 18]],
       "confidence_level": 5,
-      "common_name": {"english": "少微"}
+      "common_name": {"english": "Junior Officers", "native": "少微", "pronounce": "Shǎo Wēi", "IPA": "ʂɑʊ˨˩˩.weɪ˥"}
     },
     {
       "id": "CON chinese_initial A55",
       "lines": [[60129, 61941, 63090, 63608, 64241]],
       "confidence_level": 5,
-      "common_name": {"english": "太微东蕃"}
+      "common_name": {"english": "Supreme Palace East Wall", "native": "太微东蕃", "pronounce": "Tài Wēi Dōng Fān", "IPA": "tʰaɪ˥˩.weɪ˥.tʊŋ˥.fan˥"}
     },
     {
       "id": "CON chinese_initial A56",
       "lines": [[57757, 55434, 55642, 54879, 54872]],
       "confidence_level": 5,
-      "common_name": {"english": "太微西蕃"}
+      "common_name": {"english": "Supreme Palace West Wall", "native": "太微西蕃", "pronounce": "Tài Wēi Xī Fān", "IPA": "tʰaɪ˥˩.weɪ˥.ɕi˥.fan˥"}
     },
     {
       "id": "CON chinese_initial A57",
       "lines": [[57632, 57646], [57632, 57606], [57632, 58159], [57632, 57779]],
       "confidence_level": 5,
-      "common_name": {"english": "五帝座"}
+      "common_name": {"english": "Seats of the Five Emperors", "native": "五帝座", "pronounce": "Wǔ Dì Zuò", "IPA": "wu˨˩˩.ti˥˩.t͡swo˥˩"}
     },
     {
       "id": "CON chinese_initial A58",
       "lines": [[57328, 57380, 58590, 58948]],
       "confidence_level": 5,
-      "common_name": {"english": "内屏"}
+      "common_name": {"english": "Inner Screen", "native": "内屏", "pronounce": "Nèi Píng", "IPA": "neɪ˥˩.pʰiŋ˧˥"}
     },
     {
       "id": "CON chinese_initial A59",
       "lines": [[60742, 60197, 60170, 60066, 59847], [61071, 60904, 60746, 60697, 60742], [60697, 60514, 60197], [60746, 60525, 60514, 60351, 60170], [60904, 60941, 60525, 60599, 60351, 60327, 60066]],
       "confidence_level": 4,
       "comment": "就是这一片星群，具体取哪些星无关紧要，合理即可，古人估计也分不出来。",
-      "common_name": {"english": "郎位"}
+      "common_name": {"english": "Officers of the Imperial Guard", "native": "郎位", "pronounce": "Láng Wèi", "IPA": "lɑŋ˧˥.weɪ˥˩"}
     },
     {
       "id": "CON chinese_initial A60",
       "lines": [[63125, 63125]],
       "confidence_level": 5,
-      "common_name": {"english": "郎将"}
+      "common_name": {"english": "Captain of the Bodyguards", "native": "郎将", "pronounce": "Láng Jiàng", "IPA": "lɑŋ˧˥.t͡ɕjɑŋ˥˩"}
     },
     {
       "id": "CON chinese_initial A61",
       "lines": [[62223, 61317, 60646, 59856], [61317, 59831, 58654, 56997]],
       "confidence_level": 4,
       "comment": "和杨伯顺的有区别，我这版和列次图更接近，但他的同样也很合理。",
-      "common_name": {"english": "常陈"}
+      "common_name": {"english": "Royal Guards", "native": "常陈", "pronounce": "Cháng Chén", "IPA": "t͡ʂʰɑŋ˧˥.t͡ʂʰən˧˥"}
     },
     {
       "id": "CON chinese_initial A62",
@@ -678,1051 +672,1116 @@
       "id": "CON chinese_initial A63",
       "lines": [[44127, 44471]],
       "confidence_level": 5,
-      "common_name": {"english": "三台(上台)"}
+      "common_name": {"english": "Three Steps (Upper Step)", "native": "三台(上台)", "pronounce": "Sān Tái (Shàng Tái)", "IPA": "san˥.tʰaɪ˧˥(ʂɑŋ˥˩.tʰaɪ˧˥)"}
     },
     {
       "id": "CON chinese_initial A64",
       "lines": [[50372, 50801]],
       "confidence_level": 5,
-      "common_name": {"english": "三台(中台)"}
+      "common_name": {"english": "Three Steps (Middle Step)", "native": "三台(中台)", "pronounce": "Sān Tái (Zhōng Tái)", "IPA": "san˥.tʰaɪ˧˥(t͡ʂʊŋ˥.tʰaɪ˧˥)"}
     },
     {
       "id": "CON chinese_initial A65",
       "lines": [[55219, 55203]],
       "confidence_level": 5,
-      "common_name": {"english": "三台(下台)"}
+      "common_name": {"english": "Three Steps (Lower Step)", "native": "三台(下台)", "pronounce": "Sān Tái (Xià Tái)", "IPA": "san˥.tʰaɪ˧˥(ɕja˥˩.tʰaɪ˧˥)"}
     },
     {
       "id": "CON chinese_initial A66",
       "lines": [[57399, 57399]],
       "confidence_level": 5,
-      "common_name": {"english": "相"}
+      "common_name": {"english": "Prime Minister", "native": "相", "pronounce": "Xiàng", "IPA": "ɕjɑŋ˥˩"}
     },
     {
       "id": "CON chinese_initial A67",
       "lines": [[54539, 54539]],
       "confidence_level": 5,
-      "common_name": {"english": "太阳守"}
+      "common_name": {"english": "Guard of the Sun", "native": "太阳守", "pronounce": "Tài Yáng Shǒu", "IPA": "tʰaɪ˥˩.jɑŋ˧˥.ʂoʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial A68",
       "lines": [[51814, 51459, 52136, 53261, 53043, 52478, 51814]],
       "confidence_level": 5,
-      "common_name": {"english": "天牢"}
+      "common_name": {"english": "Celestial Prison", "native": "天牢", "pronounce": "Tiān Láo", "IPA": "tʰjɛn˥.lɑʊ˧˥"}
     },
     {
       "id": "CON chinese_initial A69",
       "lines": [[41704, 45075, 46733, 48319, 48402, 46853, 44901]],
       "confidence_level": 5,
       "comment": "拥护7星。如果是6星，我认为应剔除τ。",
-      "common_name": {"english": "文昌"}
+      "common_name": {"english": "Administrative Center", "native": "文昌", "pronounce": "Wén Chāng", "IPA": "wən˧˥.t͡ʂʰɑŋ˥"}
     },
     {
       "id": "CON chinese_initial A70",
       "lines": [[54061, 53910, 58001, 59774, 62956, 65378, 67301]],
       "confidence_level": 5,
-      "common_name": {"english": "北斗"}
+      "common_name": {"english": "Northern Dipper", "native": "北斗", "pronounce": "Běi Dǒu", "IPA": "peɪ˧˥.toʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial A71",
       "lines": [[65477, 65477]],
       "confidence_level": 5,
-      "common_name": {"english": "辅(附北斗)"}
+      "common_name": {"english": "Assistant (Vassal of Northern Dipper)", "native": "辅(附北斗)", "pronounce": "Fǔ", "IPA": "fʋ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial A72",
       "lines": [[68756, 75458, 78527, 80331, 83895, 86201, 89908, 92056]],
+      "label_positions": [[16.5, 63]],
       "confidence_level": 5,
-      "common_name": {"english": "紫微东蕃"}
+      "common_name": {"english": "Purple Forbidden East Wall", "native": "紫微东蕃", "pronounce": "Zǐ Wēi Dōng Fān", "IPA": "t͡sɹ̩˨˩˩.weɪ˥.tʊŋ˥.fan˥"}
     },
     {
       "id": "CON chinese_initial A73",
       "lines": [[61384, 56211, 52425, 47654, 40793, 33694, 25110]],
       "confidence_level": 5,
-      "common_name": {"english": "紫微西蕃"}
+      "common_name": {"english": "Purple Forbidden West Wall", "native": "紫微西蕃", "pronounce": "Zǐ Wēi Xī Fān", "IPA": "t͡sɹ̩˨˩˩.weɪ˥.ɕi˥.fan˥"}
     },
     {
       "id": "CON chinese_initial A74",
       "lines": [[75097, 72607, 70692, 69112, 65595]],
       "confidence_level": 5,
-      "common_name": {"english": "北极"}
+      "common_name": {"english": "Northern Pole", "native": "北极", "pronounce": "Běi Jí", "IPA": "peɪ˨˩˩.t͡ɕi˧˥"}
     },
     {
       "id": "CON chinese_initial A75",
       "lines": [[4283, 16489, 11767, 85822, 82080, 77055]],
       "confidence_level": 4,
-      "common_name": {"english": "钩陈"}
+      "common_name": {"english": "Curved Array", "native": "钩陈", "pronounce": "Gōu Chén", "IPA": "koʊ˥.t͡ʂʰən˧˥"}
     },
     {
       "id": "CON chinese_initial A76",
       "lines": [[61281, 61281]],
       "confidence_level": 5,
-      "common_name": {"english": "天一"}
+      "common_name": {"english": "Celestial One", "native": "天一", "pronounce": "Tiān Yī", "IPA": "tʰjɛn˥.ji˥"}
     },
     {
       "id": "CON chinese_initial A77",
       "lines": [[60998, 60998]],
       "confidence_level": 5,
-      "common_name": {"english": "太一"}
+      "common_name": {"english": "Supreme One", "native": "太一", "pronounce": "Tài Yī", "IPA": "tʰaɪ˥˩.ji˥"}
     },
     {
       "id": "CON chinese_initial B01",
       "lines": [[66657, 71860, 71352, 68933, 65109, 61932, 61084, 62434, 60718, 59747, 61084]],
       "confidence_level": 5,
-      "common_name": {"english": "库楼"}
+      "common_name": {"english": "Arsenal", "native": "库楼", "pronounce": "Kù Lóu", "IPA": "kʰu˥˩.loʊ˧˥"}
     },
     {
       "id": "CON chinese_initial B02",
       "lines": [[68523, 68002, 68282], [71121, 71536, 70931], [69996, 70576, 70104], [67669, 67457, 67153], [65936, 66656, 65535]],
       "label_positions": [[14, -46], [14.55, -50], [14.4, -45.5], [13.83, -33.5], [13.55, -39.6]],
       "confidence_level": 5,
-      "common_name": {"english": "柱"}
+      "common_name": {"english": "Pillars", "native": "柱", "pronounce": "Zhù", "IPA": "t͡ʂu˥˩"}
     },
     {
       "id": "CON chinese_initial B03",
       "lines": [[67464, 68245], [67472, 68245, 68862]],
       "confidence_level": 5,
-      "common_name": {"english": "衡"}
+      "common_name": {"english": "Railings", "native": "衡", "pronounce": "Héng", "IPA": "xɤŋ˧˥"}
     },
     {
       "id": "CON chinese_initial B04",
       "lines": [[68702, 71683]],
       "confidence_level": 5,
-      "common_name": {"english": "南门"}
+      "common_name": {"english": "Southern Gate", "native": "南门", "pronounce": "Nán Mén", "IPA": "nan˧˥.mən˧˥"}
     },
     {
       "id": "CON chinese_initial B05",
       "lines": [[64962, 68895]],
       "confidence_level": 4,
-      "common_name": {"english": "平"}
+      "common_name": {"english": "Judging", "native": "平", "pronounce": "Píng", "IPA": "pʰiŋ˧˥"}
     },
     {
       "id": "CON chinese_initial B06",
       "lines": [[71865, 72010, 72800], [73624, 73937, 74604], [75177, 75647, 75304], [76705, 77286, 76945], [73334, 73273, 72683], [74117, 74449, 75264], [73807, 74376, 74911], [75206, 75181, 75828], [76297, 75141, 76552]],
       "confidence_level": 3,
-      "common_name": {"english": "骑官"}
+      "common_name": {"english": "Imperial Guards", "native": "骑官", "pronounce": "Qí Guān", "IPA": "t͡ɕʰi˧˥.kwan˥"}
     },
     {
       "id": "CON chinese_initial B07",
       "lines": [[78918, 79320, 78384], [80911, 80337, 81304], [81972, 80945, 81122], [79653, 79963, 78914]],
       "confidence_level": 1,
-      "common_name": {"english": "积卒"}
+      "common_name": {"english": "Group of Soldiers", "native": "积卒", "pronounce": "Jī Zú", "IPA": "t͡ɕi˥.t͡su˧˥"}
     },
     {
       "id": "CON chinese_initial B08",
       "lines": [[86092, 87846, 89112, 88714, 85792, 86092]],
       "confidence_level": 5,
-      "common_name": {"english": "龟"}
+      "common_name": {"english": "Tortoise", "native": "龟", "pronounce": "Guī", "IPA": "kweɪ˥"}
     },
     {
       "id": "CON chinese_initial B09",
       "lines": [[87261, 87261]],
       "confidence_level": 5,
-      "common_name": {"english": "傅说"}
+      "common_name": {"english": "Fu Yue", "native": "傅说", "pronounce": "Fù Yuè", "IPA": "fʋ̩˥˩.ɥɛ˥˩"}
     },
     {
       "id": "CON chinese_initial B10",
       "lines": [[87616, 87616]],
       "confidence_level": 5,
-      "common_name": {"english": "鱼"}
+      "common_name": {"english": "Fish", "native": "鱼", "pronounce": "Yú", "IPA": "y˧˥"}
     },
     {
       "id": "CON chinese_initial B11",
       "lines": [[90982, 90422, 90568]],
       "confidence_level": 4,
-      "common_name": {"english": "外杵"}
+      "common_name": {"english": "Outer Pestle", "native": "外杵", "pronounce": "Wài Chǔ", "IPA": "waɪ˥˩.t͡ʂʰu˨˩˦"}
     },
     {
       "id": "CON chinese_initial B12",
       "lines": [[92953, 92608, 92226, 91989, 91875, 91901, 91918, 92989, 93174, 93825, 94114, 94160, 94005, 93542, 92953]],
       "confidence_level": 4,
       "comment": "你可以说形状奇怪，但我认为就是这样的，不然外杵北星说不通。",
-      "common_name": {"english": "鳖"}
+      "common_name": {"english": "River Turtle", "native": "鳖", "pronounce": "Biē", "IPA": "pjɛ˥"}
     },
     {
       "id": "CON chinese_initial B13",
       "lines1": [[98032, 98761, 98412], [100469, 100852, 99461], [102693, 103127, 102014]],
       "lines": [[98032, 98761, 98412], [102497, 102916, 102014], [103127, 103882, 102831]],
       "confidence_level": 2,
-      "common_name": {"english": "九坎"}
+      "common_name": {"english": "Nine Water Wells", "native": "九坎", "pronounce": "Jiǔ Kǎn", "IPA": "t͡ɕjoʊ˧˥.kʰan˨˩˦"}
     },
     {
       "id": "CON chinese_initial B14",
       "lines": [[107608, 107380, 109289, 109285]],
-      "common_name": {"english": "败臼"}
+      "common_name": {"english": "Decayed Mortar", "native": "败臼", "pronounce": "Bài Jiù", "IPA": "paɪ˥˩.t͡ɕjoʊ˥˩"}
     },
     {
       "id": "CON chinese_initial B15",
       "lines": [[112211, 112529, 113136], [112716, 113031, 113531], [114724, 114939, 115142], [114855, 115033, 115115], [114371, 115125, 115404], [114341, 114375, 114119], [115438, 115669, 116247], [116901, 117089, 117629], [116758, 116971, 116957], [116853, 117314, 117541], [116428, 117420, 117756], [118209, 145, 664], [154, 443, 840], [355, 873, 1562], [301, 1170, 910]],
-      "common_name": {"english": "羽林"}
+      "common_name": {"english": "Palace Guard", "native": "羽林", "pronounce": "Yǔ Lín", "IPA": "y˨˩˩.lin˧˥"}
     },
     {
       "id": "CON chinese_initial B16",
-      "lines": [[111123, 110602, 110000, 110009, 111123, 112961, 113686, 114822, 117375, 417, 2006, 2787, 1939, 417]],
-      "common_name": {"english": "垒壁阵"}
+      "lines": [[111123, 111086, 110778, 110602, 111123, 112961, 113686, 114822, 117375, 417, 2006, 2787, 1939, 417]],
+      "lines1": [[111123, 110602, 110000, 110009, 111123, 112961, 113686, 114822, 117375, 417, 2006, 2787, 1939, 417]],
+      "common_name": {"english": "Line of Ramparts", "native": "垒壁阵", "pronounce": "Lěi Bì Zhèn", "IPA": "leɪ˨˩˩.pi˥˩.t͡ʂən˥˩"}
     },
     {
       "id": "CON chinese_initial B17",
       "lines": [[113368, 113368]],
-      "common_name": {"english": "北落师门"}
+      "common_name": {"english": "Gate of the Northern Military Camp", "native": "北落师门", "pronounce": "Běi Luò Shī Mén", "IPA": "peɪ˨˩˩.lwo˥˩.ʂɻ̍˥.mən˧˥"}
     },
     {
       "id": "CON chinese_initial B18",
       "lines": [[3419, 3419]],
-      "common_name": {"english": "土司空"}
+      "common_name": {"english": "Master of Constructions", "native": "土司空", "pronounce": "Tǔ Sī Kōng", "IPA": "tʰu˨˩˩.sɹ̩˥.kʰʊŋ˥"}
     },
     {
       "id": "CON chinese_initial B19",
-      "lines": [[5364, 6537, 7999, 8645, 8102, 9347]],
-      "common_name": {"english": "天仓"}
+      "lines": [[3455, 5364, 6537, 8645, 8102, 9347]],
+      "common_name": {"english": "Square Celestial Granary", "native": "天仓", "pronounce": "Tiān Cāng", "IPA": "tʰjɛn˥.t͡sʰɑŋ˥"}
     },
     {
       "id": "CON chinese_initial B20",
       "lines": [[14135, 13954, 12828, 11249, 10324, 11484, 12093, 12706, 12387, 12530, 12247, 10826, 10305]],
-      "common_name": {"english": "天囷"}
+      "common_name": {"english": "Circular Celestial Granary", "native": "天囷", "pronounce": "Tiān Qūn", "IPA": "tʰjɛn˥.t͡ɕʰyn˥"}
     },
     {
       "id": "CON chinese_initial B21",
       "lines": [[16369, 16322, 16083, 15900]],
-      "common_name": {"english": "天廪"}
+      "common_name": {"english": "Celestial Foodstuff", "native": "天廪", "pronounce": "Tiān Lǐn", "IPA": "tʰjɛn˥.lin˨˩˦"}
     },
     {
       "id": "CON chinese_initial B22",
       "lines": [[19398, 18543, 17593, 17378, 16537, 15197, 13701, 12770, 12843, 13288, 14146, 15474, 16611, 17651, 18216, 18673]],
-      "common_name": {"english": "天苑"}
+      "common_name": {"english": "Celestial Meadows", "native": "天苑", "pronounce": "Tiān Yuàn", "IPA": "tʰjɛn˥.ɥæn˥˩"}
     },
     {
       "id": "CON chinese_initial B23",
       "lines": [[24010, 23607, 22957, 22833, 22845, 22509, 22449, 22549, 22797]],
-      "common_name": {"english": "参旗"}
+      "common_name": {"english": "Banner of Three Stars", "native": "参旗", "pronounce": "Shēn Qí", "IPA": "ʂən˥.t͡ɕʰi˧˥"}
     },
     {
       "id": "CON chinese_initial B24",
       "lines": [[23972, 23364, 23875, 24674]],
-      "common_name": {"english": "玉井"}
+      "common_name": {"english": "Jade Well", "native": "玉井", "pronounce": "Yù Jǐng", "IPA": "y˥˩.t͡ɕiŋ˨˩˦"}
     },
     {
       "id": "CON chinese_initial B25",
       "lines": [[24305, 23685]],
-      "common_name": {"english": "屏"}
+      "common_name": {"english": "Screen", "native": "屏", "pronounce": "Píng", "IPA": "pʰiŋ˧˥"}
     },
     {
       "id": "CON chinese_initial B26",
       "lines": [[25985, 25606, 27072, 27654]],
-      "common_name": {"english": "厕"}
+      "common_name": {"english": "Toilet", "native": "厕", "pronounce": "Cè", "IPA": "t͡sʰɤ˥˩"}
     },
     {
       "id": "CON chinese_initial B27",
       "lines": [[26460, 26460]],
-      "common_name": {"english": "天矢"}
+      "common_name": {"english": "Celestial Excrement", "native": "天矢", "pronounce": "Tiān Shǐ", "IPA": "tʰjɛn˥.ʂɻ̍˨˩˦"}
     },
     {
       "id": "CON chinese_initial B28",
       "lines": [[31592, 31700, 31827, 31084, 30457, 30214, 29735, 28910, 28816, 29048, 29150, 31125, 31416, 31592]],
-      "common_name": {"english": "军市"}
+      "common_name": {"english": "Market for Soldiers", "native": "军市", "pronounce": "Jūn Shì", "IPA": "t͡ɕyn˥.ʂɻ̍˥˩"}
     },
     {
       "id": "CON chinese_initial B29",
       "lines": [[30324, 30324]],
-      "common_name": {"english": "野鸡"}
+      "common_name": {"english": "Wild Cockerel", "native": "野鸡", "pronounce": "Yě Jī", "IPA": "jɛ˨˩˩.t͡ɕi˥"}
     },
     {
       "id": "CON chinese_initial B30",
       "lines": [[32349, 32349]],
-      "common_name": {"english": "狼"}
+      "common_name": {"english": "Wolf", "native": "狼", "pronounce": "Láng", "IPA": "lɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial B31",
       "lines": [[33977, 34444, 35904, 38170, 37173, 35415, 34444, 33856, 33579, 32759, 35904]],
-      "common_name": {"english": "弧"}
+      "common_name": {"english": "Bow", "native": "弧", "pronounce": "Hú", "IPA": "xu˧˥"}
     },
     {
       "id": "CON chinese_initial B32",
       "lines": [[30438, 30438]],
-      "common_name": {"english": "老人"}
+      "common_name": {"english": "Old Man", "native": "老人", "pronounce": "Lǎo Rén", "IPA": "lɑʊ˨˩˩.ɻən˧˥"}
     },
     {
       "id": "CON chinese_initial B33",
       "lines": [[42536, 42913, 45941, 45556, 41037, 42913]],
-      "common_name": {"english": "稷"}
+      "common_name": {"english": "Cereals", "native": "稷", "pronounce": "Jì", "IPA": "t͡ɕi˥˩"}
     },
     {
       "id": "CON chinese_initial C01",
       "lines": [[66006, 65420]],
-      "common_name": {"english": "平道"}
+      "common_name": {"english": "Flat Road", "native": "平道", "pronounce": "Píng Dào", "IPA": "pʰiŋ˧˥.tɑʊ˥˩"}
     },
     {
       "id": "CON chinese_initial C02",
       "lines": [[64238, 64238]],
-      "common_name": {"english": "进贤"}
+      "common_name": {"english": "Recommending Virtuous Men", "native": "进贤", "pronounce": "Jìn Xián", "IPA": "t͡ɕin˥˩.ɕjɛn˧˥"}
     },
     {
       "id": "CON chinese_initial C03",
       "lines": [[66200, 66936]],
-      "common_name": {"english": "天田"}
+      "common_name": {"english": "Celestial Farmland (In Horn Mansion)", "native": "天田(角宿)", "pronounce": "Tiān Tián(Jiǎo Xiù)", "IPA": "tʰjɛn˥.tʰjɛn˧˥(t͡ɕjɑʊ˨˩˩.ɕjoʊ˥˩)"}
     },
     {
       "id": "CON chinese_initial C04",
       "lines": [[67480, 66763, 66727]],
-      "common_name": {"english": "周鼎"}
+      "common_name": {"english": "Tripod of the Zhou", "native": "周鼎", "pronounce": "Zhōu Dǐng", "IPA": "t͡ʂoʊ˥.tiŋ˨˩˦"}
     },
     {
       "id": "CON chinese_initial C05",
       "lines": [[68276, 69226, 71115]],
-      "common_name": {"english": "帝席"}
+      "common_name": {"english": "Mattress of the Emperor", "native": "帝席", "pronounce": "Dì Xí", "IPA": "ti˥˩.ɕi˧˥"}
     },
     {
       "id": "CON chinese_initial C06",
-      "lines": [[69612, 70327, 70400, 69389, 68707, 68498, 69612]],
-      "common_name": {"english": "亢池"}
+      "lines": [[70027, 71832, 72220, 70012, 68520, 69612, 70027]],
+      "lines1": [[69612, 70327, 70400, 69389, 68707, 68498, 69612]],
+      "common_name": {"english": "Boats and Lake", "native": "亢池", "pronounce": "Kàng Chí", "IPA": "kʰɑŋ˥˩.t͡ʂʰɻ̍˧˥"}
     },
     {
       "id": "CON chinese_initial C07",
       "lines": [[73620, 73620]],
-      "common_name": {"english": "天乳"}
+      "common_name": {"english": "Celestial Milk", "native": "天乳", "pronounce": "Tiān Rǔ", "IPA": "tʰjɛn˥.ɻu˨˩˦"}
     },
     {
       "id": "CON chinese_initial C08",
       "lines": [[80883, 81300, 83262, 84514]],
-      "common_name": {"english": "斛"}
+      "common_name": {"english": "Dipper for Solids", "native": "斛", "pronounce": "Hú", "IPA": "xu˧˥"}
     },
     {
       "id": "CON chinese_initial C09",
       "lines": [[96757, 97365], [96837, 97365, 98337, 98738, 98438, 98819, 98754, 99742]],
-      "common_name": {"english": "左旗"}
+      "common_name": {"english": "Left Flag", "native": "左旗", "pronounce": "Zuǒ Qí", "IPA": "t͡swo˨˩˩.t͡ɕʰi˧˥"}
     },
     {
       "id": "CON chinese_initial C10",
       "lines": [[92862, 94481, 94713, 95556, 96052]],
-      "common_name": {"english": "辇道"}
+      "common_name": {"english": "Imperial Passageway", "native": "辇道", "pronounce": "Niǎn Dào", "IPA": "njɛn˨˩˩.tɑʊ˥˩"}
     },
     {
       "id": "CON chinese_initial C11",
       "lines": [[92420, 93194, 93903, 92791]],
-      "common_name": {"english": "渐台"}
+      "common_name": {"english": "Clepsydra Terrace", "native": "渐台", "pronounce": "Jiàn Tái", "IPA": "t͡ɕjɛn˥˩.tʰaɪ˧˥"}
     },
     {
       "id": "CON chinese_initial C12",
       "lines": [[101882, 101483, 101800, 101916, 101421, 101483]],
-      "common_name": {"english": "败瓜"}
+      "common_name": {"english": "Rotten Gourd", "native": "败瓜", "pronounce": "Bài Guā", "IPA": "paɪ˥˩.kwa˥"}
     },
     {
       "id": "CON chinese_initial C13",
       "lines": [[104521, 104858]],
-      "common_name": {"english": "司命"}
+      "common_name": {"english": "Deified Judge of Life", "native": "司命", "pronounce": "Sī Mìng", "IPA": "sɹ̩˥.miŋ˥˩"}
     },
     {
       "id": "CON chinese_initial C14",
       "lines": [[105502, 105860]],
-      "common_name": {"english": "司禄"}
+      "common_name": {"english": "Deified Judge of Rank", "native": "司禄", "pronounce": "Sī Lù", "IPA": "sɹ̩˥.lu˥˩"}
     },
     {
       "id": "CON chinese_initial C15",
       "lines": [[105652, 106140]],
-      "common_name": {"english": "司危"}
+      "common_name": {"english": "Deified Judge of Disaster and Good Fortune", "native": "司危", "pronounce": "Sī Wēi", "IPA": "sɹ̩˥.weɪ˥"}
     },
     {
       "id": "CON chinese_initial C16",
       "lines": [[105966, 106595]],
-      "common_name": {"english": "司非"}
+      "common_name": {"english": "Deified Judge of Right and Wrong", "native": "司非", "pronounce": "Sī Fēi", "IPA": "sɹ̩˥.feɪ˥"}
     },
     {
       "id": "CON chinese_initial C17",
       "lines": [[107763, 107975], [107763, 108022], [107763, 107354], [107763, 107310]],
-      "common_name": {"english": "人"}
+      "common_name": {"english": "Humans", "native": "人", "pronounce": "Rén", "IPA": "ɻən˧˥"}
     },
     {
       "id": "CON chinese_initial C18",
       "lines": [[106711, 105102, 105942, 106551, 106711, 109102, 110351, 111022]],
-      "common_name": {"english": "车府"}
+      "common_name": {"english": "Big Yard for Chariots", "native": "车府", "pronounce": "Chē Fǔ", "IPA": "t͡ʂʰɤ˥.fʋ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial C19",
       "lines": [[109410, 109654, 109937]],
-      "common_name": {"english": "内杵"}
+      "common_name": {"english": "Inner Pestle", "native": "内杵", "pronounce": "Nèi Chǔ", "IPA": "neɪ˥˩.t͡ʂʰu˨˩˦"}
     },
     {
       "id": "CON chinese_initial C20",
       "lines": [[109056, 109176, 109602, 110371]],
-      "common_name": {"english": "臼"}
+      "common_name": {"english": "Mortar", "native": "臼", "pronounce": "Jiù", "IPA": "t͡ɕjoʊ˥˩"}
     },
     {
       "id": "CON chinese_initial C21",
       "lines": [[112029, 112447]],
-      "common_name": {"english": "土公吏"}
+      "common_name": {"english": "Official for Materials Supply", "native": "土公吏", "pronounce": "Tǔ Gōng Lì", "IPA": "tʰu˨˩˩.kʊŋ˥.li˥˩"}
     },
     {
       "id": "CON chinese_initial C22",
       "lines": [[110991, 109857], [110991, 109492], [110991, 109556], [110991, 109592]],
-      "common_name": {"english": "造父"}
+      "common_name": {"english": "Zaofu", "native": "造父", "pronounce": "Zào Fù", "IPA": "t͡sɑʊ˥˩.fʋ̩˥˩"}
     },
     {
       "id": "CON chinese_initial C23",
       "lines": [[3810, 3632]],
-      "common_name": {"english": "土公"}
+      "common_name": {"english": "Official for Earthworks and Buildings", "native": "土公", "pronounce": "Tǔ Gōng", "IPA": "tʰu˨˩˩.kʊŋ˥"}
     },
     {
       "id": "CON chinese_initial C24",
       "lines": [[112935, 113445], [113186, 113445], [114144, 114520], [114144, 114389]],
-      "common_name": {"english": "雷电"}
+      "common_name": {"english": "Thunder and Lightning", "native": "雷电", "pronounce": "Léi Diàn", "IPA": "leɪ˧˥.tjɛn˥˩"}
     },
     {
       "id": "CON chinese_initial C25",
       "lines": [[3786, 4906, 5737, 7007, 7884, 8833, 9487]],
-      "common_name": {"english": "外屏"}
+      "common_name": {"english": "Outer Fence", "native": "外屏", "pronounce": "Wài Píng", "IPA": "waɪ˥˩.pʰiŋ˧˥"}
     },
     {
       "id": "CON chinese_initial C26",
       "lines": [[7535, 7740, 7447], [7097, 7447, 9110]],
-      "common_name": {"english": "右更"}
+      "common_name": {"english": "Official in Charge of Pasturing", "native": "右更", "pronounce": "Yòu Gēng", "IPA": "joʊ˥˩.kɤŋ˥"}
     },
     {
       "id": "CON chinese_initial C27",
       "lines": [[10328, 10732, 10306], [10155, 10306, 12332]],
-      "common_name": {"english": "左更"}
+      "common_name": {"english": "Official in Charge of the Forest", "native": "左更", "pronounce": "Zuǒ Gēng", "IPA": "t͡swo˨˩˩.kɤŋ˥"}
     },
     {
       "id": "CON chinese_initial C28",
       "lines": [[8796, 8796]],
-      "common_name": {"english": "军南门"}
+      "common_name": {"english": "Southern Military Gate", "native": "军南门", "pronounce": "Jūn Nán Mén", "IPA": "t͡ɕyn˥.nan˧˥.mən˧˥"}
     },
     {
       "id": "CON chinese_initial C29",
       "lines": [[2599, 2599]],
-      "common_name": {"english": "策"}
+      "common_name": {"english": "Whip", "native": "策", "pronounce": "Cè", "IPA": "t͡sʰɤ˥˩"}
     },
     {
       "id": "CON chinese_initial C30",
       "lines": [[13879, 13879]],
-      "common_name": {"english": "积尸"}
+      "common_name": {"english": "Heap of Corpses (In Stomach Mansion)", "native": "积尸(胃宿)", "pronounce": "Jī Shī(Wèi Xiù)", "IPA": "t͡ɕi˥.ʂɻ̍˥(weɪ˥˩.ɕjoʊ˥˩)"}
     },
     {
       "id": "CON chinese_initial C31",
       "lines": [[19167, 19167]],
-      "common_name": {"english": "积水"}
+      "common_name": {"english": "Stored water", "native": "积水", "pronounce": "Jī Shuǐ", "IPA": "t͡ɕi˥.ʂweɪ˨˩˦"}
     },
     {
       "id": "CON chinese_initial C32",
       "lines": [[17886, 17886]],
-      "common_name": {"english": "天谗"}
+      "common_name": {"english": "Celestial Slander", "native": "天谗", "pronounce": "Tiān Chán", "IPA": "tʰjɛn˥.t͡ʂʰan˧˥"}
     },
     {
       "id": "CON chinese_initial C33",
       "lines": [[21881, 21881]],
-      "common_name": {"english": "天河"}
+      "common_name": {"english": "Celestial River (Milky Way)", "native": "天河", "pronounce": "Tiān Hé", "IPA": "tʰjɛn˥.xɤ˧˥"}
     },
     {
       "id": "CON chinese_initial C34",
-      "lines": [[21589, 21273, 20732], [21273, 20901, 19799, 19860, 19719, 18907]],
-      "common_name": {"english": "天节"}
+      "lines": [[21589, 21273, 20732], [21273, 21036, 20901, 20804, 20522, 19860]],
+      "lines1": [[21589, 21273, 20732], [21273, 20901, 19799, 19860, 19719, 18907]],
+      "common_name": {"english": "Celestial Tally", "native": "天节", "pronounce": "Tiān Jié", "IPA": "tʰjɛn˥.t͡ɕjɛ˧˥"}
     },
     {
       "id": "CON chinese_initial C35",
       "lines": [[20711, 20635]],
-      "common_name": {"english": "天街"}
+      "common_name": {"english": "Celestial Street", "native": "天街", "pronounce": "Tiān Jiē", "IPA": "tʰjɛn˥.t͡ɕjɛ˥"}
     },
     {
       "id": "CON chinese_initial C36",
       "lines": [[23497, 22565, 23835, 24822, 23497]],
-      "common_name": {"english": "天高"}
+      "common_name": {"english": "Celestial High Terrace", "native": "天高", "pronounce": "Tiān Gāo", "IPA": "tʰjɛn˥.kɑʊ˥"}
     },
     {
       "id": "CON chinese_initial C37",
       "lines": [[19009, 19513, 20250, 21689, 23088, 23900]],
-      "common_name": {"english": "诸王"}
+      "common_name": {"english": "Feudal Kings", "native": "诸王", "pronounce": "Zhū Wáng", "IPA": "t͡ʂu˥.wɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial C38",
       "lines": [[23416, 23453, 23179, 22678]],
       "confidence_level": 1,
       "comment": "和瞎猜没区别。我不清楚陈卓的砺石和甘氏砺石是否相同，也无法分辨甘氏砺石和石氏西北柱是否可能重叠。砺石和柱的冲突很难解决。",
-      "common_name": {"english": "砺石"}
+      "common_name": {"english": "Whetstone", "native": "砺石", "pronounce": "Lì Shí", "IPA": "li˥˩.ʂɻ̍˧˥"}
     },
     {
       "id": "CON chinese_initial C39",
       "lines": [[19038, 19038]],
-      "common_name": {"english": "月"}
+      "common_name": {"english": "Lunar Star", "native": "月", "pronounce": "Yuè", "IPA": "ɥɛ˥˩"}
     },
     {
       "id": "CON chinese_initial C40",
       "lines": [[24813, 25292, 25541]],
       "confidence_level": 1,
       "comment": "和瞎画没区别。",
-      "common_name": {"english": "咸池"}
+      "common_name": {"english": "Pool of Harmony", "native": "咸池", "pronounce": "Xián Chí", "IPA": "ɕjɛn˧˥.t͡ʂʰɻ̍˧˥"}
     },
     {
       "id": "CON chinese_initial C41",
       "lines": [[24575, 24504], [24575, 24727], [24575, 24799], [24575, 24879]],
       "confidence_level": 3,
-      "common_name": {"english": "天潢"}
+      "common_name": {"english": "Celestial Pier", "native": "天潢", "pronounce": "Tiān Huáng", "IPA": "tʰjɛn˥.xwɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial C42",
-      "lines": [[25539, 27468, 27830, 29696, 31579, 32844, 32173, 33485, 35384]],
+      "lines": [[25539, 27468, 27629, 29696, 29451, 31579, 31832, 32844, 33485]],
       "comment": "北端…是在不知道应该是什么样的。",
-      "common_name": {"english": "座旗"}
+      "common_name": {"english": "Seat Flags", "native": "座旗", "pronounce": "Zuò Qí", "IPA": "t͡swo˥˩.t͡ɕʰi˧˥"}
     },
     {
       "id": "CON chinese_initial C43",
-      "lines": [[28237, 28734, 28716, 27913]],
-      "common_name": {"english": "司怪"}
+      "lines": [[27830, 28237, 28734, 28716]],
+      "common_name": {"english": "Deity in Charge of Monsters", "native": "司怪", "pronounce": "Sī Guài", "IPA": "sɹ̩˥.kwaɪ˥˩"}
     },
     {
       "id": "CON chinese_initial C44",
       "lines": [[29038, 29426, 29704, 29434, 29038]],
-      "common_name": {"english": "水府"}
+      "common_name": {"english": "Official for Irrigation", "native": "水府", "pronounce": "Shuǐ Fǔ", "IPA": "ʂweɪ˧˥.fʋ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial C45",
       "lines": [[33202, 31978, 31216, 30419]],
-      "common_name": {"english": "四渎"}
+      "common_name": {"english": "Four Channels", "native": "四渎", "pronounce": "Sì Dú", "IPA": "sɹ̩˥˩.tu˧˥"}
     },
     {
       "id": "CON chinese_initial C46",
       "lines": [[30827, 32311, 31434]],
-      "common_name": {"english": "天尊"}
+      "common_name": {"english": "Celestial Wine Cup", "native": "天尊", "pronounce": "Tiān Zūn", "IPA": "tʰjɛn˥.t͡swən˥"}
     },
     {
       "id": "CON chinese_initial C47",
       "lines": [[39311, 34769]],
-      "common_name": {"english": "阙丘"}
+      "common_name": {"english": "Palace Gate", "native": "阙丘", "pronounce": "Què Qiū", "IPA": "t͡ɕʰɥɛ˥˩.t͡ɕʰjoʊ˥"}
     },
     {
       "id": "CON chinese_initial C48",
-      "lines": [[47943, 47205, 47310]],
-      "common_name": {"english": "酒旗"}
+      "lines1": [[47943, 47205, 47310]],
+      "lines": [[45410, 44798, 44066, 45410]],
+      "common_name": {"english": "Banner of Wine Shop", "native": "酒旗", "pronounce": "Jiǔ Qí", "IPA": "t͡ɕjoʊ˨˩˩.t͡ɕʰi˧˥"}
     },
     {
       "id": "CON chinese_initial C49",
       "lines": [[43103, 43834, 44818, 44154, 43103]],
-      "common_name": {"english": "爟"}
+      "common_name": {"english": "Beacon Fire", "native": "爟", "pronounce": "Guàn", "IPA": "kwan˥˩"}
     },
     {
       "id": "CON chinese_initial C50",
       "lines": [[54182, 53824, 53807]],
-      "common_name": {"english": "灵台"}
+      "common_name": {"english": "Astronomical Observatory", "native": "灵台", "pronounce": "Líng Tái", "IPA": "liŋ˧˥.tʰaɪ˧˥"}
     },
     {
       "id": "CON chinese_initial C51",
       "lines": [[56647, 56127, 55084]],
-      "common_name": {"english": "明堂"}
+      "common_name": {"english": "The Hall of Glory", "native": "明堂", "pronounce": "Míng Táng", "IPA": "miŋ˧˥.tʰɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial C52",
       "lines": [[57565, 57565]],
-      "common_name": {"english": "太子"}
+      "common_name": {"english": "Crown Prince", "native": "太子", "pronounce": "Tài Zǐ", "IPA": "tʰaɪ˥˩.t͡sɹ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial C53",
       "lines": [[56975, 56975]],
-      "common_name": {"english": "从官"}
+      "common_name": {"english": "Retinue", "native": "从官", "pronounce": "Cóng Guān", "IPA": "t͡sʰʊŋ˧˥.kwan˥"}
     },
     {
       "id": "CON chinese_initial C54",
       "lines": [[58858, 58858]],
-      "common_name": {"english": "幸臣"}
+      "common_name": {"english": "Officer of Honour", "native": "幸臣", "pronounce": "Xìng Chén", "IPA": "ɕiŋ˥˩.t͡ʂʰən˧˥"}
     },
     {
       "id": "CON chinese_initial C55",
       "lines": [[53229, 51233], [53229, 51056], [53229, 52098]],
-      "common_name": {"english": "内平"}
+      "common_name": {"english": "High Judge", "native": "内平", "pronounce": "Nèi Píng", "IPA": "neɪ˥˩.pʰiŋ˧˥"}
     },
     {
       "id": "CON chinese_initial C56",
-      "lines": [[62356, 63355, 64241]],
-      "common_name": {"english": "九卿内座"}
+      "lines": [[62541, 63355, 63950]],
+      "common_name": {"english": "Inner Seats of Nine Senior Officers", "native": "九卿内座", "pronounce": "Jiǔ Qīng Nèi Zuò", "IPA": "t͡ɕjoʊ˨˩˩.t͡ɕʰiŋ˥.neɪ˥˩.t͡swo˥˩"}
     },
     {
       "id": "CON chinese_initial C57",
       "lines": [[59819, 60202, 61418, 62886, 64394]],
-      "common_name": {"english": "内五诸侯"}
+      "common_name": {"english": "Inner Five Lords", "native": "内五诸侯", "pronounce": "Nèi Wǔ Zhū Hóu", "IPA": "neɪ˥˩.wu˨˩˩.t͡ʂu˥.xoʊ˧˥"}
     },
     {
       "id": "CON chinese_initial C58",
       "lines": [[61968, 62267, 61960]],
-      "common_name": {"english": "三公内座"}
+      "common_name": {"english": "Inner Seats of Three Excellencies", "native": "三公内座", "pronounce": "Sān Gōng Nèi Zuò", "IPA": "san˥.kʊŋ˥.neɪ˥˩.t͡swo˥˩"}
     },
     {
       "id": "CON chinese_initial C59",
       "lines": [[60172, 60172]],
-      "common_name": {"english": "谒者"}
+      "common_name": {"english": "Usher to the Court", "native": "谒者", "pronounce": "Yè Zhě", "IPA": "jɛ˥˩.t͡ʂɤ˨˩˦"}
     },
     {
       "id": "CON chinese_initial D01",
       "lines": [[64407, 65639]],
-      "common_name": {"english": "天门"}
+      "common_name": {"english": "Celestial Gate", "native": "天门", "pronounce": "Tiān Mén", "IPA": "tʰjɛn˥.mən˧˥"}
     },
     {
       "id": "CON chinese_initial D02",
       "lines": [[76829, 76397, 76371, 76829]],
-      "common_name": {"english": "车骑"}
+      "common_name": {"english": "Chariots and Cavalry", "native": "车骑", "pronounce": "Chē Qí", "IPA": "t͡ʂʰɤ˥.t͡ɕʰi˧˥"}
     },
     {
       "id": "CON chinese_initial D03",
       "lines": [[78323, 78323]],
-      "common_name": {"english": "骑阵将军"}
+      "common_name": {"english": "Chariots and Cavalry General", "native": "骑阵将军", "pronounce": "Qí Zhèn Jiāng Jūn", "IPA": "t͡ɕʰi˧˥.t͡ʂən˥˩.t͡ɕjɑŋ˥.t͡ɕyn˥"}
     },
     {
       "id": "CON chinese_initial D04",
-      "lines": [[67494, 68269, 68390, 68895, 69415, 70306, 70753]],
+      "lines": [[67494, 68177, 68390, 68895, 69415, 70306, 70753]],
       "lines1": [[68940, 69269, 69658, 69792, 69929, 70518, 70469]],
-      "common_name": {"english": "折威"}
+      "common_name": {"english": "Executions", "native": "折威", "pronounce": "Zhé Wēi", "IPA": "t͡ʂɤ˧˥.weɪ˥"}
     },
     {
       "id": "CON chinese_initial D05",
       "lines": [[72571, 73714, 74857]],
-      "common_name": {"english": "阵车"}
+      "common_name": {"english": "Battle Chariots", "native": "阵车", "pronounce": "Zhèn Chē", "IPA": "t͡ʂən˥˩.t͡ʂʰɤ˥"}
     },
     {
       "id": "CON chinese_initial D06",
       "lines": [[76742, 76742]],
-      "common_name": {"english": "日"}
+      "common_name": {"english": "Solar Star", "native": "日", "pronounce": "Rì", "IPA": "ɻɻ̍˥˩"}
     },
     {
       "id": "CON chinese_initial D07",
       "lines": [[86565, 86019, 86284, 88404, 88684, 88175, 86565]],
-      "common_name": {"english": "市楼"}
+      "common_name": {"english": "Municipal Office", "native": "市楼", "pronounce": "Shì Lóu", "IPA": "ʂɻ̍˥˩.loʊ˧˥"}
     },
     {
       "id": "CON chinese_initial D08",
       "lines": [[89290, 89290]],
-      "common_name": {"english": "糠"}
+      "common_name": {"english": "Chaff", "native": "糠", "pronounce": "Kāng", "IPA": "kʰɑŋ˥"}
     },
     {
       "id": "CON chinese_initial D09",
       "lines": [[91014, 91014]],
-      "common_name": {"english": "农丈人"}
+      "common_name": {"english": "Peasant", "native": "农丈人", "pronounce": "Nóng Zhàng Rén", "IPA": "nʊŋ˧˥.t͡ʂɑŋ˥˩.ɻən˧˥"}
     },
     {
       "id": "CON chinese_initial D10",
       "lines": [[93667, 93134]],
-      "common_name": {"english": "狗"}
+      "common_name": {"english": "Dog", "native": "狗", "pronounce": "Gǒu", "IPA": "koʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial D11",
       "lines": [[101923, 102026, 101984]],
-      "common_name": {"english": "罗堰"}
+      "common_name": {"english": "Network of Dykes", "native": "罗堰", "pronounce": "Luó Yàn", "IPA": "lwo˧˥.jan˥˩"}
     },
     {
       "id": "CON chinese_initial D12",
       "lines1": [[102485, 102487, 103226, 104139, 105515, 105665, 105881, 104234, 102485], [104139, 104019, 104234]],
       "lines": [[102485, 101384, 99825, 100062, 101090, 102487, 102485, 102978, 100738, 101384, 101090], [100738, 99878, 99825]],
-      "common_name": {"english": "南天田"}
+      "common_name": {"english": "Celestial Farmland (In Ox Mansion)", "native": "天田(牛宿)", "pronounce": "Tiān Tián(Niú Xiù)", "IPA": "tʰjɛn˥.tʰjɛn˧˥(njoʊ˧˥.ɕjoʊ˥˩)"}
     },
     {
       "id": "CON chinese_initial D13",
       "lines": [[96950, 98258]],
-      "common_name": {"english": "天鸡"}
+      "common_name": {"english": "Celestial Cock", "native": "天鸡", "pronounce": "Tiān Jī", "IPA": "tʰjɛn˥.t͡ɕi˥"}
     },
     {
       "id": "CON chinese_initial D14",
       "lines": [[98066, 98353, 98688, 98162, 98066]],
-      "common_name": {"english": "狗国"}
+      "common_name": {"english": "Territory of Dog", "native": "狗国", "pronounce": "Gǒu Guó", "IPA": "koʊ˨˩˩.kwo˧˥"}
     },
     {
       "id": "CON chinese_initial D15",
       "lines": [[106985, 107556]],
-      "common_name": {"english": "哭"}
+      "common_name": {"english": "Crying", "native": "哭", "pronounce": "Kū", "IPA": "kʰu˥"}
     },
     {
       "id": "CON chinese_initial D16",
-      "lines": [[109139, 109624]],
-      "common_name": {"english": "泣"}
+      "lines": [[109139, 110000]],
+      "common_name": {"english": "Weeping", "native": "泣", "pronounce": "Qì", "IPA": "t͡ɕʰi˥˩"}
     },
     {
       "id": "CON chinese_initial D17",
       "lines": [[108874, 108991]],
-      "common_name": {"english": "盖屋"}
+      "common_name": {"english": "Roofing", "native": "盖屋", "pronounce": "Gài Wū", "IPA": "kaɪ˥˩.u˥"}
     },
     {
       "id": "CON chinese_initial D18",
       "lines": [[113889, 115227, 115830, 116771, 118268]],
-      "common_name": {"english": "霹雳"}
+      "common_name": {"english": "Thunderbolt", "native": "霹雳", "pronounce": "Pī Lì", "IPA": "pʰi˥.li˥˩"}
     },
     {
       "id": "CON chinese_initial D19",
       "lines": [[114971, 115738, 116928, 117245]],
-      "common_name": {"english": "云雨"}
+      "common_name": {"english": "Cloud and Rain", "native": "云雨", "pronounce": "Yún Yǔ", "IPA": "yn˧˥.y˨˩˦"}
     },
     {
       "id": "CON chinese_initial D20",
       "lines": [[115102, 113860, 114131, 116389, 2081, 950, 183, 116820, 115102], [116820, 116231, 116389], [113860, 116231, 950]],
-      "common_name": {"english": "八魁"}
+      "common_name": {"english": "Net for Catching Birds", "native": "八魁", "pronounce": "Bā Kuí", "IPA": "pa˥.kʰweɪ˧˥"}
     },
     {
       "id": "CON chinese_initial D21",
       "lines": [[2210, 2661, 4577, 4852, 6502]],
-      "common_name": {"english": "𫓧锧"}
+      "common_name": {"english": "Sickle", "native": "𫓧锧", "pronounce": "Fū Zhì", "IPA": "fʋ̩˥.t͡ʂɻ̍˥˩"}
     },
     {
       "id": "CON chinese_initial D22",
       "lines": [[4147, 2762, 3193, 4914, 5951, 6226, 6061, 4147]],
-      "common_name": {"english": "天溷"}
+      "common_name": {"english": "Celestial Pigsty", "native": "天溷", "pronounce": "Tiān Hùn", "IPA": "tʰjɛn˥.xwən˥˩"}
     },
     {
       "id": "CON chinese_initial D23",
       "lines": [[11029, 12444, 11345, 12390, 11783, 12562]],
-      "common_name": {"english": "刍藁"}
+      "common_name": {"english": "Hay", "native": "刍藁", "pronounce": "Chú Gǎo", "IPA": "t͡ʂʰu˧˥.kɑʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial D24",
       "lines": [[9440, 9677, 10320]],
-      "common_name": {"english": "天庾"}
+      "common_name": {"english": "Ricks of Grain", "native": "天庾", "pronounce": "Tiān Yǔ", "IPA": "tʰjɛn˥.y˨˩˦"}
     },
     {
       "id": "CON chinese_initial D25",
       "lines": [[21248, 21393, 20535, 20042, 17874, 17797, 17351, 16870, 16285, 15510, 13847, 12486, 12413]],
-      "common_name": {"english": "天园"}
+      "common_name": {"english": "Celestial Orchard", "native": "天园", "pronounce": "Tiān Yuán", "IPA": "tʰjɛn˥.ɥæn˧˥"}
     },
     {
       "id": "CON chinese_initial D26",
       "lines1": [[21743, 22086, 21763, 22028, 22263, 22479, 23203, 23231, 23221]],
       "lines2": [[21763, 22028, 22263, 22479, 23231, 23221, 23364, 22701, 22109]],
       "lines": [[21594, 21644, 21297, 21296, 21278, 21444, 21547, 21139, 20884]],
-      "common_name": {"english": "九游"}
+      "common_name": {"english": "Imperial Military Flag", "native": "九游", "pronounce": "Jiǔ Yóu", "IPA": "t͡ɕjoʊ˨˩˩.joʊ˧˥"}
     },
     {
       "id": "CON chinese_initial D27",
       "lines1": [[19587, 19777, 20922, 21644, 22701, 22109, 21444, 20507, 19849, 19587]],
       "lines2": [[19849, 19587, 19777, 20922, 21644, 22024, 22336, 21444, 20507, 19849]],
       "lines": [[19587, 19849, 20507, 20341, 18859, 18788, 18255, 18606, 19483, 19587]],
-      "common_name": {"english": "九州殊口"}
+      "common_name": {"english": "Interpreters of Nine Dialects", "native": "九州殊口", "pronounce": "Jiǔ Zhōu Shū Kǒu", "IPA": "t͡ɕjoʊ˨˩˩.t͡ʂoʊ˥.ʂu˥.kʰoʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial D28",
       "lines": [[24244, 24327, 24845, 24873]],
-      "common_name": {"english": "军井"}
+      "common_name": {"english": "Military Well", "native": "军井", "pronounce": "Jūn Jǐng", "IPA": "t͡ɕyn˥.t͡ɕiŋ˨˩˦"}
     },
     {
       "id": "CON chinese_initial D29",
       "lines": [[25859, 26634]],
-      "common_name": {"english": "丈人"}
+      "common_name": {"english": "Grandfather", "native": "丈人", "pronounce": "Zhàng Rén", "IPA": "t͡ʂɑŋ˥˩.ɻən˧˥"}
     },
     {
       "id": "CON chinese_initial D30",
       "lines": [[27628, 28199]],
-      "common_name": {"english": "子"}
+      "common_name": {"english": "Son", "native": "子", "pronounce": "Zǐ", "IPA": "t͡sɹ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial D31",
       "lines": [[29807, 30277]],
-      "common_name": {"english": "孙"}
+      "common_name": {"english": "Grandson", "native": "孙", "pronounce": "Sūn", "IPA": "swən˥"}
     },
     {
       "id": "CON chinese_initial D32",
       "lines": [[31685, 34922, 32768], [34922, 36377], [39429, 36377, 39953]],
-      "common_name": {"english": "天社"}
+      "common_name": {"english": "Celestial Earth God's Temple", "native": "天社", "pronounce": "Tiān Shè", "IPA": "tʰjɛn˥.ʂɤ˥˩"}
     },
     {
       "id": "CON chinese_initial D33",
-      "lines1": [[28413, 29651], [30093, 29651, 30867, 31121, 32064, 32558]],
-      "lines": [[39211, 39079], [39863, 39079, 38474, 37901, 37088, 36388]],
-      "common_name": {"english": "天狗"}
+      "lines": [[28413, 29651], [30093, 29651, 30867, 31121, 32064, 32558]],
+      "lines1": [[39211, 39079], [39863, 39079, 38474, 37901, 37088, 36388]],
+      "common_name": {"english": "Celestial Dog", "native": "天狗", "pronounce": "Tiān Gǒu", "IPA": "tʰjɛn˥.koʊ˨˩˦"}
     },
     {
       "id": "CON chinese_initial D34",
       "lines": [[40259, 40084, 41307, 42835, 43067, 42662]],
       "lines1": [[42835, 43305, 43142, 42028, 41307, 42146]],
-      "common_name": {"english": "外厨"}
+      "common_name": {"english": "Outer Kitchen", "native": "外厨", "pronounce": "Wài Chú", "IPA": "waɪ˥˩.t͡ʂʰu˧˥"}
     },
     {
       "id": "CON chinese_initial D35",
       "lines": [[43409, 43409]],
-      "common_name": {"english": "天记"}
+      "common_name": {"english": "Judge for Estimating the Age of Animals", "native": "天记", "pronounce": "Tiān Jì", "IPA": "tʰjɛn˥.t͡ɕi˥˩"}
     },
     {
       "id": "CON chinese_initial D36",
       "lines": [[44511, 47175, 48374, 46651, 46515, 42828, 42515, 40706, 40096, 42570, 43023, 42884, 44191, 44816, 44511]],
-      "common_name": {"english": "天庙"}
+      "common_name": {"english": "Celestial Temple", "native": "天庙", "pronounce": "Tiān Miào", "IPA": "tʰjɛn˥.mjɑʊ˥˩"}
     },
     {
       "id": "CON chinese_initial D37",
       "lines": [[52727, 51986, 51635, 51561, 50191]],
-      "common_name": {"english": "东瓯"}
+      "common_name": {"english": "Dongou", "native": "东瓯", "pronounce": "Dōng Ōu", "IPA": "tʊŋ˥.oʊ˥"}
     },
     {
       "id": "CON chinese_initial D38",
       "lines": [[53773, 54360, 56000, 57013, 58803, 60979, 61468, 62896], [63066, 61379, 59654, 57803, 57371, 55528, 54811, 53762], [61916, 59184, 57322, 56497, 54746, 54137], [61622, 60823, 59196, 55849, 54840, 53771], [60710, 59449, 56480, 55425]],
-      "common_name": {"english": "器府"}
+      "common_name": {"english": "House for Musical Instruments", "native": "器府", "pronounce": "Qì Fǔ", "IPA": "t͡ɕʰi˥˩.fʋ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial D39",
       "lines": [[61720, 62131, 62500, 64803, 63490, 62683, 62360, 61720]],
-      "common_name": {"english": "青丘"}
+      "common_name": {"english": "Green Hill", "native": "青丘", "pronounce": "Qīng Qiū", "IPA": "t͡ɕʰiŋ˥.t͡ɕʰjoʊ˥"}
     },
     {
       "id": "CON chinese_initial E01",
       "lines": [[62572, 47193, 51808, 59504]],
-      "common_name": {"english": "四辅"}
+      "common_name": {"english": "Four Advisors", "native": "四辅", "pronounce": "Sì Fǔ", "IPA": "sɹ̩˥˩.fʋ̩˨˩˦"}
     },
     {
       "id": "CON chinese_initial E02",
       "lines": [[5372, 5372]],
-      "common_name": {"english": "天皇大帝"}
+      "common_name": {"english": "Great Emperor of Heaven", "native": "天皇大帝", "pronounce": "Tiān Huáng Dà Dì", "IPA": "tʰjɛn˥.xwɑŋ˧˥.ta˥˩.ti˥˩"}
     },
     {
       "id": "CON chinese_initial E03",
       "lines": [[78893, 80650, 85805, 82860, 81660]],
-      "common_name": {"english": "天柱"}
+      "common_name": {"english": "Celestial Pillar", "native": "天柱", "pronounce": "Tiān Zhù", "IPA": "tʰjɛn˥.t͡ʂu˥˩"}
     },
     {
       "id": "CON chinese_initial E04",
       "lines": [[89937, 89937]],
-      "common_name": {"english": "女史"}
+      "common_name": {"english": "Female Protocol", "native": "女史", "pronounce": "Nǚ Shǐ", "IPA": "ny˧˥.ʂɻ̍˨˩˦"}
     },
     {
       "id": "CON chinese_initial E05",
       "lines": [[86614, 86614]],
-      "common_name": {"english": "柱下史"}
+      "common_name": {"english": "Official of Royal Archives", "native": "柱下史", "pronounce": "Zhù Shǐ", "IPA": "t͡ʂu˥˩.ʂɻ̍˨˩˦"}
     },
     {
       "id": "CON chinese_initial E06",
       "lines": [[77277, 75974], [77277, 75260], [77277, 75256], [77277, 75696]],
-      "common_name": {"english": "尚书"}
+      "common_name": {"english": "Royal Secretary", "native": "尚书", "pronounce": "Shàng Shū", "IPA": "ʂɑŋ˥˩.ʂu˥"}
     },
     {
       "id": "CON chinese_initial E07",
       "lines": [[74605, 73199]],
-      "common_name": {"english": "阴德"}
+      "common_name": {"english": "Hidden Virtue", "native": "阴德", "pronounce": "Yīn Dé", "IPA": "jin˥.tɤ˧˥"}
     },
     {
       "id": "CON chinese_initial E08",
       "lines": [[62423, 63076, 63432, 63584, 67627, 72664]],
-      "common_name": {"english": "天床"}
+      "common_name": {"english": "Celestial Bed", "native": "天床", "pronounce": "Tiān Chuáng", "IPA": "tʰjɛn˥.t͡ʂʰwɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial E09",
       "lines": [[56583, 57111]],
-      "common_name": {"english": "内厨"}
+      "common_name": {"english": "Inner Kitchen", "native": "内厨", "pronounce": "Nèi Chú", "IPA": "neɪ˥˩.t͡ʂʰu˧˥"}
     },
     {
       "id": "CON chinese_initial E10",
       "lines": [[99255, 94083], [99255, 101260], [99255, 104105], [99255, 95167]],
-      "common_name": {"english": "五帝内座"}
+      "common_name": {"english": "Interior Seats of the Five Emperors", "native": "五帝内座", "pronounce": "Wǔ Dì Nèi Zuò", "IPA": "wu˨˩˩.ti˥˩.neɪ˥˩.t͡swo˥˩"}
     },
     {
       "id": "CON chinese_initial E11",
       "lines": [[108535, 106032], [108535, 107119], [108535, 109400], [108535, 111532], [108535, 114222], [108535, 116727]],
-      "common_name": {"english": "华盖"}
+      "common_name": {"english": "Canopy of the Emperor", "native": "华盖", "pronounce": "Huá Gài", "IPA": "xwa˧˥.kaɪ˥˩"}
     },
     {
       "id": "CON chinese_initial E12",
       "lines": [[5928, 115746, 109693, 112833, 113116, 112519, 111056, 111242, 111660, 108535]],
-      "common_name": {"english": "杠(附华盖)"}
+      "common_name": {"english": "Canopy Support (Vassal of Canopy of the Emperor)", "native": "杠(附华盖)", "pronounce": "Gàng", "IPA": "kɑŋ˥˩"}
     },
     {
       "id": "CON chinese_initial E13",
       "lines": [[100965, 101082, 102599, 105727, 104756, 102208, 100965]],
-      "common_name": {"english": "六甲"}
+      "common_name": {"english": "Six Jia", "native": "六甲", "pronounce": "Liù Jiǎ", "IPA": "ljoʊ˥˩.t͡ɕja˨˩˦"}
     },
     {
       "id": "CON chinese_initial E14",
       "lines": [[101093, 102422, 105199, 108917, 112724, 115088, 9598, 12273, 17959]],
-      "common_name": {"english": "传舍"}
+      "common_name": {"english": "Guest House", "native": "传舍", "pronounce": "Chuán Shè", "IPA": "t͡ʂʰwan˧˥.ʂɤ˥˩"}
     },
     {
       "id": "CON chinese_initial E15",
       "lines": [[92782, 94648, 94376, 97433, 95081, 98702]],
-      "common_name": {"english": "天厨"}
+      "common_name": {"english": "Celestial Kitchen", "native": "天厨", "pronounce": "Tiān Chú", "IPA": "tʰjɛn˥.t͡ʂʰu˧˥"}
     },
     {
       "id": "CON chinese_initial E16",
       "lines": [[91755, 92512, 90905], [90156, 92512, 91315, 90344], [89348, 91315]],
-      "common_name": {"english": "扶筐"}
+      "common_name": {"english": "Basket for Mulberry Leaves", "native": "扶筐", "pronounce": "Fú Kuāng", "IPA": "fʋ̩˧˥.kʰwɑŋ˥"}
     },
     {
       "id": "CON chinese_initial E17",
       "lines": [[66234, 64906, 65550, 66234]],
-      "common_name": {"english": "三公"}
+      "common_name": {"english": "Three Excellencies", "native": "三公", "pronounce": "Sān Gōng", "IPA": "san˥.kʊŋ˥"}
     },
     {
       "id": "CON chinese_initial E18",
       "lines": [[56083, 57477, 58181, 56944, 56083]],
-      "common_name": {"english": "天理"}
+      "common_name": {"english": "Judge for Nobility", "native": "天理", "pronounce": "Tiān Lǐ", "IPA": "tʰjɛn˥.li˨˩˦"}
     },
     {
       "id": "CON chinese_initial E19",
       "lines": [[52469, 53781, 55086, 53706, 52469]],
-      "common_name": {"english": "势"}
+      "common_name": {"english": "Eunuch", "native": "势", "pronounce": "Shì", "IPA": "ʂɻ̍˥˩"}
     },
     {
       "id": "CON chinese_initial E20",
       "lines": [[42080, 42527, 44390, 45038, 46977, 47594]],
-      "common_name": {"english": "内阶"}
+      "common_name": {"english": "Inner Steps", "native": "内阶", "pronounce": "Nèi Jiē", "IPA": "neɪ˥˩.t͡ɕjɛ˥"}
     },
     {
       "id": "CON chinese_initial E21",
       "lines": [[37609, 33449, 30060, 29997, 22783, 23522, 23040, 28358, 30060, 23522]],
-      "common_name": {"english": "八谷"}
+      "common_name": {"english": "Eight Kinds of Crops", "native": "八谷", "pronounce": "Bā Gǔ", "IPA": "pa˥.ku˨˩˦"}
     },
     {
       "id": "CON chinese_initial F01",
       "lines": [[80463, 81008]],
-      "common_name": {"english": "列肆"}
+      "common_name": {"english": "Jewel Market", "native": "列肆", "pronounce": "Liè Sì", "IPA": "ljɛ˥˩.sɹ̩˥˩"}
     },
     {
       "id": "CON chinese_initial F02",
       "lines": [[88267, 88886]],
-      "common_name": {"english": "屠肆"}
+      "common_name": {"english": "Butcher's Shops", "native": "屠肆", "pronounce": "Tú Sì", "IPA": "tʰu˧˥.sɹ̩˥˩"}
     },
     {
       "id": "CON chinese_initial F03",
       "lines": [[88331, 88899]],
-      "common_name": {"english": "帛度"}
+      "common_name": {"english": "Textile Ruler", "native": "帛度", "pronounce": "Bó Dù", "IPA": "pwo˧˥.tu˥˩"}
     },
     {
       "id": "CON chinese_initial F04",
       "lines": [[94779, 95853, 96441], [95853, 96014]],
-      "common_name": {"english": "奚仲"}
+      "common_name": {"english": "Xi Zhong", "native": "奚仲", "pronounce": "Xī Zhòng", "IPA": "ɕi˥.t͡ʂʊŋ˥˩"}
     },
     {
       "id": "CON chinese_initial F05",
       "lines": [[841, 2225, 2900, 3414, 3504, 3300, 2497, 1921, 1415, 967, 841]],
-      "common_name": {"english": "天厩"}
+      "common_name": {"english": "Celestial Stable", "native": "天厩", "pronounce": "Tiān Jiù", "IPA": "tʰjɛn˥.t͡ɕjoʊ˥˩"}
     },
     {
       "id": "CON chinese_initial F06",
       "lines": [[18170, 19261, 19641], [18735, 19261, 19284]],
-      "common_name": {"english": "天阴"}
+      "common_name": {"english": "Celestial Yin Force", "native": "天阴", "pronounce": "Tiān Yīn", "IPA": "tʰjɛn˥.in˥"}
     },
     {
       "id": "CON chinese_initial F07",
-      "lines": [[48113, 48113]],
-      "common_name": {"english": "太尊"}
+      "lines": [[50546, 50546]],
+      "common_name": {"english": "Royals", "native": "太尊", "pronounce": "Tài Zūn", "IPA": "tʰaɪ˥˩.t͡swən˥"}
     },
     {
       "id": "CON chinese_initial F08",
       "lines": [[54951, 54951]],
-      "common_name": {"english": "虎贲"}
+      "common_name": {"english": "Emperor's Bodyguard", "native": "虎贲", "pronounce": "Hǔ Bēn", "IPA": "xu˨˩˩.pən˥"}
     },
     {
       "id": "CON chinese_initial F09",
       "lines": [[52911, 52689, 52686, 52457]],
       "label_positions": [[10.75, 15]],
-      "common_name": {"english": "长垣"}
+      "common_name": {"english": "Long Wall", "native": "长垣", "pronounce": "Cháng Yuán", "IPA": "t͡ʂʰɑŋ˧˥.ɥæn˧˥"}
     },
     {
       "id": "CON chinese_initial F10",
       "lines": [[79822, 80480, 88136, 87234, 79822]],
-      "common_name": {"english": "女御"}
+      "common_name": {"english": "Maids-in-waiting", "native": "女御", "pronounce": "Nǚ Yù", "IPA": "ny˨˩˩.y˥˩"}
     },
     {
       "id": "CON chinese_initial F11",
       "lines": [[69373, 67589]],
-      "common_name": {"english": "大理"}
+      "common_name": {"english": "Chief Judge", "native": "大理", "pronounce": "Dà Lǐ", "IPA": "ta˥˩.li˨˩˦"}
     },
     {
       "id": "CON chinese_initial F12",
       "lines": [[50933, 52353, 51448]],
-      "common_name": {"english": "三公"}
+      "common_name": {"english": "Three Excellencies", "native": "三公", "pronounce": "Sān Gōng", "IPA": "san˥.kʊŋ˥"}
     },
     {
       "id": "CON chinese_initial F13",
       "lines": [[102724, 103089, 104060, 105186, 106481, 107533, 107136, 107259, 107418]],
       "lines1": [[104194, 104060, 105186, 106481, 107533, 107136, 107259, 107418, 108317]],
-      "common_name": {"english": "钩"}
+      "common_name": {"english": "Hook", "native": "钩", "pronounce": "Gōu", "IPA": "koʊ˥"}
     },
     {
       "id": "CON chinese_initial G01",
       "lines": [[70090, 70300]],
-      "common_name": {"english": "阳门"}
+      "common_name": {"english": "Gate of Yang", "native": "阳门", "pronounce": "Yáng Mén", "IPA": "jɑŋ˧˥.mən˧˥"}
     },
     {
       "id": "CON chinese_initial G02",
       "lines": [[70306, 70753]],
-      "common_name": {"english": "顿顽"}
+      "common_name": {"english": "Trials", "native": "顿顽", "pronounce": "Dùn Wán", "IPA": "twən˥˩.wan˧˥"}
     },
     {
       "id": "CON chinese_initial G03",
       "lines": [[79374, 79374]],
-      "common_name": {"english": "键闭"}
+      "common_name": {"english": "Door Bolt", "native": "键闭", "pronounce": "Jiàn Bì", "IPA": "t͡ɕjɛn˥˩.pi˥˩"}
     },
     {
       "id": "CON chinese_initial G04",
       "lines": [[78400, 79005, 79540]],
-      "common_name": {"english": "罚"}
+      "common_name": {"english": "Punishment", "native": "罚", "pronounce": "Fá", "IPA": "fa˧˥"}
     },
     {
       "id": "CON chinese_initial G05",
       "lines": [[77635, 77840]],
-      "common_name": {"english": "天福"}
+      "common_name": {"english": "Celestial Spokes", "native": "天福", "pronounce": "Tiān Fú", "IPA": "tʰjɛn˥.fʋ̩˧˥"}
     },
     {
       "id": "CON chinese_initial G06",
       "lines": [[84880, 85365]],
-      "common_name": {"english": "车肆"}
+      "common_name": {"english": "Commodity Market", "native": "车肆", "pronounce": "Chē Sì", "IPA": "t͡ʂʰɤ˥.sɹ̩˥˩"}
     },
     {
       "id": "CON chinese_initial G07",
       "lines": [[76470, 76600]],
-      "common_name": {"english": "从官"}
+      "common_name": {"english": "Retinue", "native": "从官", "pronounce": "Cóng Guān", "IPA": "t͡sʰʊŋ˧˥.kwan˥"}
     },
     {
       "id": "CON chinese_initial G08",
       "lines": [[88116, 87706, 87836, 88012, 88839, 89678, 89980, 89153, 88116]],
-      "common_name": {"english": "天籥"}
+      "common_name": {"english": "Celestial Keyhole", "native": "天籥", "pronounce": "Tiān Yuè", "IPA": "tʰjɛn˥.ɥɛ˥˩"}
     },
     {
       "id": "CON chinese_initial G09",
       "lines": [[100541, 98823, 97938, 97675]],
-      "common_name": {"english": "天桴"}
+      "common_name": {"english": "Celestial Drumstick", "native": "天桴", "pronounce": "Tiān Fú", "IPA": "tʰjɛn˥.fʋ̩˧˥"}
     },
     {
       "id": "CON chinese_initial G10",
-      "lines": [[103226, 103226], [102487, 102487], [102485, 102978], [102989, 102989], [104019, 104139], [103389, 103389], [104148, 104148], [104963, 105515], [104234, 104234], [104750, 104750], [103738, 103738], [104174, 105140]],
-      "common_name": {"english": "十二国"}
+      "lines": [[103226, 103226], [102487, 102487], [102485, 102978], [102831, 102831], [104019, 104139], [103389, 103389], [104148, 104148], [104963, 104974], [104234, 104234], [104750, 104750], [103738, 103738], [104174, 105140]],
+      "common_name": {"english": "Twelve States", "native": "十二国", "pronounce": "Shí Èr Guó", "IPA": "ʂɻ̍˧˥.ɚ˥˩.kwo˧˥"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1001",
+      "lines": [[102831, 102831]],
+      "common_name": {"english": "Twelve States (Qi State)", "native": "齐", "pronounce": "Shi Er Guo (Qi)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1002",
+      "lines": [[102978, 102485]],
+      "common_name": {"english": "Twelve States (Zhao State)", "native": "赵", "pronounce": "Shi Er Guo (Zhao)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1003",
+      "lines": [[102487, 102487]],
+      "common_name": {"english": "Twelve States (Zheng State)", "native": "郑", "pronounce": "Shi Er Guo (Zheng)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1004",
+      "lines": [[103226, 103226]],
+      "common_name": {"english": "Twelve States (Yue State)", "native": "越", "pronounce": "Shi Er Guo (Yue)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1005",
+      "lines": [[104139, 104019]],
+      "common_name": {"english": "Twelve States (Zhou State)", "native": "周", "pronounce": "Shi Er Guo (Zhou)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1006",
+      "lines": [[104974, 104963]],
+      "common_name": {"english": "Twelve States (Qin State)", "native": "秦", "pronounce": "Shi Er Guo (Qin)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1007",
+      "lines": [[105140, 104174]],
+      "common_name": {"english": "Twelve States (Dai State)", "native": "代", "pronounce": "Shi Er Guo (Dai)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1008",
+      "lines": [[103738, 103738]],
+      "common_name": {"english": "Twelve States (Jin State)", "native": "晋", "pronounce": "Shi Er Guo (Jin)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1009",
+      "lines": [[104148, 104148]],
+      "common_name": {"english": "Twelve States (Han State)", "native": "韩", "pronounce": "Shi Er Guo (Han)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1010",
+      "lines": [[104750, 104750]],
+      "common_name": {"english": "Twelve States (Wei State)", "native": "魏", "pronounce": "Shi Er Guo (Wei)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1011",
+      "lines": [[104234, 104234]],
+      "common_name": {"english": "Twelve States (Chu State)", "native": "楚", "pronounce": "Shi Er Guo (Chu)"}
+    },
+    {
+      "id": "CON chinese_chenzhuo G1012",
+      "lines": [[103389, 103389]],
+      "common_name": {"english": "Twelve States (Yan State)", "native": "燕", "pronounce": "Shi Er Guo (Yan)"}
     },
     {
       "id": "CON chinese_initial G11",
       "lines0": [[95347, 95241, 95294, 96341, 96178, 95823, 95347], [95241, 94157], [95294, 94712], [96178, 97598], [95823, 96234]],
       "lines1": [[94986, 95347, 96234, 97749, 98461], [94712, 95241, 95294, 96178, 96341], [95241, 95347], [96178, 97749]],
       "lines": [[94986, 95347, 96234, 97749, 98412], [94712, 95241, 96178, 98032, 98512], [95347, 95241], [97749, 98032]],
-      "common_name": {"english": "天渊"}
+      "common_name": {"english": "Celestial Spring", "native": "天渊", "pronounce": "Tiān Yuān", "IPA": "tʰjɛn˥.ɥæn˥"}
     },
     {
       "id": "CON chinese_initial G12",
-      "lines": [[106723, 107188, 107901, 108784, 109332, 109786, 110018, 109737, 108661, 106654, 105881, 106039, 106559, 106723]],
-      "common_name": {"english": "天垒城"}
+      "lines": [[106723, 107188, 107901, 108784, 109332, 109786, 110018, 109737, 109667, 108661, 106654, 106039, 106559, 106723]],
+      "common_name": {"english": "Celestial Ramparts", "native": "天垒城", "pronounce": "Tiān Lěi Chéng", "IPA": "tʰjɛn˥.leɪ˨˩˩.t͡ʂʰɤŋ˧˥"}
     },
     {
       "id": "CON chinese_initial G13",
-      "lines": [[106363, 105881, 105665]],
-      "common_name": {"english": "离瑜"}
+      "lines": [[105515, 105665, 105881]],
+      "common_name": {"english": "Jade Ornament on Ladies' Wear", "native": "离瑜", "pronounce": "Lí Yú", "IPA": "li˧˥.y˧˥"}
     },
     {
       "id": "CON chinese_initial G14",
       "lines": [[111188, 111600, 111934, 112102, 111954, 111515, 110746, 110529, 109990, 109789, 111188]],
-      "common_name": {"english": "天钱"}
+      "common_name": {"english": "Celestial Money", "native": "天钱", "pronounce": "Tiān Qián", "IPA": "tʰjɛn˥.t͡ɕʰjɛn˧˥"}
     },
     {
       "id": "CON chinese_initial G15",
       "lines": [[111710, 110578, 110003, 109472]],
-      "common_name": {"english": "虚梁"}
+      "common_name": {"english": "Temple", "native": "虚梁", "pronounce": "Xū Liáng", "IPA": "ɕy˥.ljɑŋ˧˥"}
     },
     {
       "id": "CON chinese_initial G16",
       "lines": [[112948, 112948]],
-      "common_name": {"english": "天纲"}
+      "common_name": {"english": "Celestial Rope", "native": "天纲", "pronounce": "Tiān Gāng", "IPA": "tʰjɛn˥.kɑŋ˥"}
     },
     {
       "id": "CON chinese_initial G17",
       "lines": [[114341, 114375, 114119]],
-      "common_name": {"english": "𫓧钺"}
+      "common_name": {"english": "Axe", "native": "𫓧钺", "pronounce": "Fū Yuè", "IPA": "fʋ̩˥.ɥɛ˥˩"}
     },
     {
       "id": "CON chinese_initial G18",
       "lines": [[46982, 46893, 46869]],
-      "common_name": {"english": "天相"}
+      "common_name": {"english": "Celestial Premier", "native": "天相", "pronounce": "Tiān Xiàng", "IPA": "tʰjɛn˥.ɕjɑŋ˥˩"}
     },
     {
       "id": "CON chinese_initial G19",
       "lines": [[60425, 61621]],
-      "common_name": {"english": "军门"}
+      "common_name": {"english": "Military Gate", "native": "军门", "pronounce": "Jūn Mén", "IPA": "t͡ɕyn˥.mən˧˥"}
     },
     {
       "id": "CON chinese_initial G20",
       "lines": [[60735, 60449, 60855, 61789]],
-      "common_name": {"english": "土司空"}
+      "common_name": {"english": "Master of Constructions", "native": "土司空", "pronounce": "Tǔ Sī Kōng", "IPA": "tʰu˨˩˩.sɹ̩˥.kʰʊŋ˥"}
     },
     {
       "id": "CON chinese_initial H01",
@@ -2270,6 +2329,210 @@
                   { "symbol": "27", "native": "翼", "pronounce": "Yì", "english": "Wings"},
                   { "symbol": "28", "native": "軫", "pronounce": "Zhěn", "english": "Chariot"}]},
   "common_names": {
+    "HIP 746": [{"english": "Wang Liang", "native": "王良", "pronounce": "Wangliang"}],
+    "HIP 2599": [{"english": "Whip", "native": "策", "pronounce": "Ce"}],
+    "HIP 3419": [{"english": "Master of Constructions", "native": "土司空", "pronounce": "Tusikong"}],
+    "HIP 3693": [{"english": "Eye of the Celestial Pig", "native": "天豕目", "pronounce": "Tianshumu"}],
+    "HIP 5336": [{"english": "Auxiliary Road", "native": "附路", "pronounce": "Fulu"}],
+    "HIP 5372": [{"english": "Great Emperor of Heaven", "native": "天皇大帝", "pronounce": "Tianhuangdadi"}],
+    "HIP 8796": [{"english": "Southern Military Gate", "native": "军南门", "pronounce": "Junnanmen"}],
+    "HIP 13879": [{"english": "Heap of Corpses", "native": "积尸", "pronounce": "Jishi"}],
+    "HIP 17886": [{"english": "Celestial Slander", "native": "天谗", "pronounce": "Tianchan"}],
+    "HIP 19167": [{"english": "Stored Water", "native": "积水", "pronounce": "Jishui"}],
+    "HIP 19038": [{"english": "Lunar Star", "native": "月", "pronounce": "Yue"}],
+    "HIP 18724": [{"english": "Handle of the Net", "native": "毕柄", "pronounce": "Bibing"}],
+    "HIP 21421": [{"english": "Celestial High Terrace", "native": "天高", "pronounce": "Tiangao"},
+                  {"english": "Side-general", "native": "边将", "pronounce": "Bianjiang"}],
+    "HIP 21881": [{"english": "Celestial Concave", "native": "天河", "pronounce": "Tiane"}],
+    "HIP 21683": [{"english": "Whisper", "native": "附耳", "pronounce": "Fuer"}],
+    "HIP 23015": [{"english": "Village", "native": "卿", "pronounce": "Xiang"}],
+    "HIP 24436": [{"english": "Right Foot", "native": "参右足", "pronounce": "Youzu"}],
+    "HIP 24608": [{"english": "Celestial Arsenal", "native": "天库", "pronounce": "Tianku"}],
+    "HIP 25110": [{"english": "Trustworthy Turtle", "native": "信龟", "pronounce": "Xingui"}],
+    "HIP 25336": [{"english": "Right Shoulder", "native": "参右肩", "pronounce": "Youjian"}],
+    "HIP 25428": [{"english": "Minister of Works", "native": "司空", "pronounce": "Sikong"}],
+    "HIP 25930": [{"english": "Scales", "native": "衡石", "pronounce": "Hengshi"}],
+    "HIP 26311": [{"english": "Scales", "native": "衡石", "pronounce": "Hengshi"}],
+    "HIP 26451": [{"english": "Celestial Pass", "native": "天关", "pronounce": "Tianguan"}],
+    "HIP 26460": [{"english": "Excrement", "native": "天矢", "pronounce": "Tianshi"}],
+    "HIP 26727": [{"english": "Scales", "native": "衡石", "pronounce": "Hengshi"}],
+    "HIP 27366": [{"english": "Left Foot", "native": "参左足", "pronounce": "Zuozu"}],
+    "HIP 27989": [{"english": "Left Shoulder", "native": "参左肩", "pronounce": "Zuojian"}],
+    "HIP 28360": [{"english": "Prison", "native": "天狱", "pronounce": "Yü"}],
+    "HIP 28380": [{"english": "Celestial Barn", "native": "天仓", "pronounce": "Tiancang"}],
+    "HIP 29655": [{"english": "Battle Axe", "native": "钺", "pronounce": "Yue"}],
+    "HIP 30324": [{"english": "Wild Cockerel", "native": "野鸡", "pronounce": "Yeji"}],
+    "HIP 30438": [{"english": "Old Man", "native": "老人", "pronounce": "Laoren"},
+                  {"english": "The Southernmost Old Man", "native": "南极老人", "pronounce": "Nanjilaoren"}],
+    "HIP 32349": [{"english": "Wolf", "native": "狼", "pronounce": "Lang"}],
+    "HIP 33018": [{"english": "Emperor Teacher", "native": "帝师", "pronounce": "Dishi"}],
+    "HIP 33694": [{"english": "Phoenix Tree Mound", "native": "桐陵", "pronounce": "Tongling"}],
+    "HIP 33977": [{"english": "Arrow", "native": "矢", "pronounce": "Shi"}],
+    "HIP 34693": [{"english": "Emperor friend", "native": "帝友", "pronounce": "Diyou"}],
+    "HIP 36046": [{"english": "Three excellencies", "native": "三公", "pronounce": "Sangong"}],
+    "HIP 36962": [{"english": "Doctor", "native": "博士", "pronounce": "Boshi"}],
+    "HIP 37265": [{"english": "Accumulated Water", "native": "积水", "pronounce": "Jishui"}],
+    "HIP 37740": [{"english": "Court Historian", "native": "太史", "pronounce": "Taishi"}],
+    "HIP 39424": [{"english": "Pile of Firewood", "native": "积薪", "pronounce": "Jixin"}],
+    "HIP 40793": [{"english": "Purple Radiance", "native": "紫光", "pronounce": "Ziguang"}],
+    "HIP 41704": [{"english": "Great General", "native": "上将", "pronounce": "Shangjiang"}],
+    "HIP 43409": [{"english": "Judge for Estimating the Age of Animals", "native": "天记", "pronounce": "Tianji"}],
+    "HIP 44901": [{"english": "Minister of Justice", "native": "大理", "pronounce": "Dali"}],
+    "HIP 45075": [{"english": "Second General", "native": "次将", "pronounce": "Cijiang"}],
+    "HIP 46733": [{"english": "Royal Secretary", "native": "尚书", "pronounce": "Shangshu"}],
+    "HIP 46853": [{"english": "Deity in Charge of Monsters", "native": "司怪", "pronounce": "Siguai"}],
+    "HIP 47508": [{"english": "Patriarchal Clan of Empress Dowager", "native": "太民", "pronounce": "Taimin"}],
+    "HIP 47654": [{"english": "Straight Gate", "native": "直门", "pronounce": "Zhimen"}],
+    "HIP 48319": [{"english": "Deified Judge of Disaster", "native": "司中", "pronounce": "Sizhong"}],
+    "HIP 49637": [{"english": "Maids-in-waiting", "native": "御女", "pronounce": "Nüyu"}],
+    "HIP 49669": [{"english": "Empress", "native": "女主", "pronounce": "Nüzhu"}],
+    "HIP 50546": [{"english": "Royals", "native": "太尊", "pronounce": "Taizun"}],
+    "HIP 51624": [{"english": "Patriarchal Clan of Empress Consort", "native": "少民", "pronounce": "Shaomin"}],
+    "HIP 52425": [{"english": "Treacherous Star", "native": "奸星", "pronounce": "Jianxing"}],
+    "HIP 53910": [{"english": "The Celestial Rotating Jade", "native": "天璇", "pronounce": "Tianxuan"},
+                  {"english": "Giant Gate", "native": "巨门", "pronounce": "Jumen"},
+                  {"english": "Law", "native": "法", "pronounce": "Fa"}],
+    "HIP 54061": [{"english": "The Celestial Pivot", "native": "天枢", "pronounce": "Tianshu"},
+                  {"english": "Greedy Wolf", "native": "贪狼", "pronounce": "Tanlang"},
+                  {"english": "Justice", "native": "正", "pronounce": "Zheng"}],
+    "HIP 54539": [{"english": "Guard of the Sun", "native": "太阳守", "pronounce": "Taiyangshou"}],
+    "HIP 54872": [{"english": "The Great Western Premier", "native": "西上相", "pronounce": "Xishangxiang"}],
+    "HIP 54879": [{"english": "The Second Western Premier", "native": "西次相", "pronounce": "Xicixiang"}],
+    "HIP 54951": [{"english": "Emperor's Bodyguard", "native": "虎贲", "pronounce": "Huben"}],
+    "HIP 55434": [{"english": "The Great Western General", "native": "西上将", "pronounce": "Xishangjiang"}],
+    "HIP 55642": [{"english": "The Second Western General", "native": "西次将", "pronounce": "Xicijiang"}],
+    "HIP 56211": [{"english": "Catalpa Brightness", "native": "梓明", "pronounce": "Ziming"}],
+    "HIP 56975": [{"english": "Retinue", "native": "从官", "pronounce": "Congguan"}],
+    "HIP 57606": [{"english": "White Emperor", "native": "白帝座", "pronounce": "Baidi"}],
+    "HIP 57399": [{"english": "Prime Minister", "native": "相", "pronounce": "Xiang"}],
+    "HIP 57565": [{"english": "Crown Prince", "native": "太子", "pronounce": "Taizi"}],
+    "HIP 57632": [{"english": "Seat of Yellow Emperor", "native": "黄帝座座", "pronounce": "Huangdizuo"}],
+    "HIP 57646": [{"english": "Black Emperor", "native": "黑帝座", "pronounce": "Heidi"}],
+    "HIP 57757": [{"english": "Right Law Administrator", "native": "右执法", "pronounce": "Youzhifa"}],
+    "HIP 57779": [{"english": "Red Emperor", "native": "赤帝座", "pronounce": "Chidi"}],
+    "HIP 58001": [{"english": "The Celestial Shining Pearl", "native": "天玑", "pronounce": "Tianji"},
+                  {"english": "Good Fortune Star", "native": "禄存", "pronounce": "Lucun"},
+                  {"english": "Command", "native": "令", "pronounce": "Ling"}],
+    "HIP 58159": [{"english": "Azure Emperor", "native": "苍帝座", "pronounce": "Cangdi"}],
+    "HIP 58858": [{"english": "Officer of Honour", "native": "幸臣", "pronounce": "Xingchen"}],
+    "HIP 59199": [{"english": "Right linchpin", "native": "右辖", "pronounce": "Youxia"}],
+    "HIP 59774": [{"english": "The Celestial Balance", "native": "天权", "pronounce": "Tianquan"},
+                  {"english": "Literary Star", "native": "文曲", "pronounce": "Wenqu"},
+                  {"english": "Crusade", "native": "伐", "pronounce": "Fa"}],
+    "HIP 60129": [{"english": "Left Law Administrator", "native": "左执法", "pronounce": "Zuozhifa"}],
+    "HIP 60172": [{"english": "Usher to the Court", "native": "谒者", "pronounce": "Yezhe"}],
+    "HIP 60189": [{"english": "Changsha", "native": "长沙", "pronounce": "Changsha"}],
+    "HIP 60998": [{"english": "First Great One", "native": "太一", "pronounce": "Taiyi"}],
+    "HIP 61174": [{"english": "Left linchpin", "native": "左辖", "pronounce": "Zuoxia"}],
+    "HIP 61281": [{"english": "Celestial Great One", "native": "天一", "pronounce": "Tianyi"}],
+    "HIP 61384": [{"english": "Gatekeeper", "native": "守门", "pronounce": "Shoumen"}],
+    "HIP 61941": [{"english": "The Great Eastern Premier", "native": "东上相", "pronounce": "Dongshangxiang"}],
+    "HIP 62956": [{"english": "The Jade Sighting-tube", "native": "玉衡", "pronounce": "Yuheng"},
+                  {"english": "Clean and Chaste", "native": "廉贞", "pronounce": "Lianzhen"},
+                  {"english": "Killing", "native": "杀", "pronounce": "Sha"}],
+    "HIP 63090": [{"english": "The Second Eastern Premier", "native": "东次相", "pronounce": "Dongcixiang"}],
+    "HIP 63125": [{"english": "Captain of the Bodyguards", "native": "郎将", "pronounce": "Langjiang"}],
+    "HIP 63608": [{"english": "The Second Eastern General", "native": "东次将", "pronounce": "Dongcijiang"}],
+    "HIP 64238": [{"english": "Recommending Virtuous Men", "native": "进贤", "pronounce": "Jinxian"}],
+    "HIP 64241": [{"english": "The Great Eastern General", "native": "东上将", "pronounce": "Dongshangjiang"}],
+    "HIP 65378": [{"english": "The Opener of Heat", "native": "开阳", "pronounce": "Kaiyang"},
+                  {"english": "Military Star", "native": "武曲", "pronounce": "Wuqu"},
+                  {"english": "Danger", "native": "危", "pronounce": "Wei"}],
+    "HIP 65474": [{"english": "Left Horn", "native": "左角", "pronounce": "Zuojiao"}],
+    "HIP 65477": [{"english": "Assistant", "native": "辅", "pronounce": "Fu"}],
+    "HIP 65595": [{"english": "The Celestial Pivot", "native": "天枢", "pronounce": "Tianshu"},
+                  {"english": "Ancient Star", "native": "纽星", "pronounce": "Niuxing"}],
+    "HIP 66249": [{"english": "Right Horn", "native": "右角", "pronounce": "Youjiao"}],
+    "HIP 67301": [{"english": "The Twinkling Brilliance", "native": "摇光", "pronounce": "Yaoguang"},
+                  {"english": "Break the Enemy", "native": "破军", "pronounce": "Pojun"},
+                  {"english": "Army", "native": "部", "pronounce": "Bu"}],
+    "HIP 68756": [{"english": "First Observatory", "native": "头观", "pronounce": "Touguan"}],
+    "HIP 69038": [{"english": "Celestial Arsenal", "native": "天库", "pronounce": "Tianku"}],
+    "HIP 69112": [{"english": "Harem", "native": "后宫", "pronounce": "Hougong"}],
+    "HIP 69673": [{"english": "Great Horn", "native": "大角", "pronounce": "Dajiao"},
+                  {"english": "天栋", "native": "天栋", "pronounce": "Tiandong"}],
+    "HIP 69732": [{"english": "Sombre Lance", "native": "玄戈", "pronounce": "Xuange"}],
+    "HIP 71075": [{"english": "Twinkling Indicator", "native": "招摇", "pronounce": "Zhaoyao"}],
+    "HIP 70692": [{"english": "Bastard", "native": "庶子", "pronounce": "Shuzi"}],
+    "HIP 72607": [{"english": "Emperor", "native": "帝", "pronounce": "Di"}],
+    "HIP 73620": [{"english": "Celestial Milk", "native": "天乳", "pronounce": "Tianru"}],
+    "HIP 75097": [{"english": "Crown Prince", "native": "太子", "pronounce": "Taizi"}],
+    "HIP 75458": [{"english": "Celebration Gate", "native": "庆门", "pronounce": "Qingmen"}],
+    "HIP 76276": [{"english": "Qin", "native": "秦", "pronounce": "Qin"}],
+    "HIP 76742": [{"english": "Solar Star", "native": "日", "pronounce": "Ri"}],
+    "HIP 77070": [{"english": "Shu", "native": "蜀", "pronounce": "Shu"}],
+    "HIP 77233": [{"english": "Zhou", "native": "周", "pronounce": "Zhou"}],
+    "HIP 77622": [{"english": "Ba", "native": "巴", "pronounce": "Ba"}],
+    "HIP 78072": [{"english": "Zheng", "native": "郑", "pronounce": "Zheng"}],
+    "HIP 78104": [{"english": "The Great General", "native": "房上将", "pronounce": "Shangjiang"},
+                  {"english": "左骖", "native": "左骖", "pronounce": "Zuocan"}],
+    "HIP 78265": [{"english": "The Second General", "native": "房次将", "pronounce": "Cijiang"},
+                  {"english": "左服", "native": "左服", "pronounce": "Zuofu"}],
+    "HIP 78323": [{"english": "Chariots and Cavalry General", "native": "骑阵将军", "pronounce": "Qizhenjiangjun"}],
+    "HIP 78401": [{"english": "The Second Premier", "native": "房次相", "pronounce": "Cixiang"},
+                  {"english": "右服", "native": "右服", "pronounce": "Youfu"}],
+    "HIP 78527": [{"english": "Academy Star", "native": "泮星", "pronounce": "Panxing"}],
+    "HIP 78820": [{"english": "The Great Premier", "native": "房上相", "pronounce": "Shangxiang"},
+                  {"english": "右骖", "native": "右骖", "pronounce": "Youcan"}],
+    "HIP 79043": [{"english": "Jin", "native": "晋", "pronounce": "Jin"}],
+    "HIP 79374": [{"english": "Door Bolt", "native": "键闭", "pronounce": "Jianbi"}],
+    "HIP 79593": [{"english": "Liang", "native": "梁", "pronounce": "Liang"}],
+    "HIP 79882": [{"english": "Chu", "native": "楚", "pronounce": "Chu"}],
+    "HIP 80112": [{"english": "Crown Prince", "native": "太子", "pronounce": "Taizi"}],
+    "HIP 80170": [{"english": "Hejian", "native": "河间", "pronounce": "Hejian"}],
+    "HIP 80331": [{"english": "Prosperous Frontier", "native": "开蕃", "pronounce": "Kaifan"}],
+    "HIP 80763": [{"english": "Great Fire", "native": "大火", "pronounce": "Dahuo"},
+                  {"english": "Great Star", "native": "大辰", "pronounce": "Dachen"}],
+    "HIP 80816": [{"english": "Hezhong", "native": "河中", "pronounce": "Hezhong"}],
+    "HIP 81266": [{"english": "Bastard", "native": "庶子", "pronounce": "Shuzi"}],
+    "HIP 81377": [{"english": "Han", "native": "韩", "pronounce": "Han"}],
+    "HIP 83895": [{"english": "Dragon Ascendant", "native": "龙登", "pronounce": "Longdeng"}],
+    "HIP 84012": [{"english": "Song", "native": "宋", "pronounce": "Song"}],
+    "HIP 84345": [{"english": "Emperor's Seat", "native": "帝坐", "pronounce": "Dizuo"}],
+    "HIP 84379": [{"english": "Wei", "native": "魏", "pronounce": "Wei"}],
+    "HIP 85693": [{"english": "Zhao", "native": "赵", "pronounce": "Zhao"}],
+    "HIP 86032": [{"english": "Astrologer", "native": "候", "pronounce": "Hou"}],
+    "HIP 86201": [{"english": "Valiant Star", "native": "敢星", "pronounce": "Ganxing"}],
+    "HIP 86263": [{"english": "Nanhai", "native": "南海", "pronounce": "Nanhai"}],
+    "HIP 86614": [{"english": "Official of Royal Archives", "native": "柱史", "pronounce": "Zhushi"}],
+    "HIP 86974": [{"english": "Jiuhe", "native": "九河", "pronounce": "Jiuhe"}],
+    "HIP 87261": [{"english": "Fu Yue", "native": "傅说", "pronounce": "Fuyue"}],
+    "HIP 88048": [{"english": "Yan", "native": "燕", "pronounce": "Yan"}],
+    "HIP 89290": [{"english": "Chaff", "native": "糠", "pronounce": "Kang"}],
+    "HIP 88794": [{"english": "Zhongshan", "native": "中山", "pronounce": "Zhongshan"}],
+    "HIP 89341": [{"english": "Seven Assassins", "native": "七杀", "pronounce": "Qisha"},
+                  {"english": "General", "native": "将", "pronounce": "Jiang"}],
+    "HIP 89642": [{"english": "箕舌", "native": "箕舌", "pronounce": "Jishe"}],
+    "HIP 89908": [{"english": "Lord of Light", "native": "光伯", "pronounce": "Guangbo"}],
+    "HIP 89937": [{"english": "Female Protocol", "native": "女史", "pronounce": "Nüshi"}],
+    "HIP 89962": [{"english": "Donghai", "native": "东海", "pronounce": "Donghai"}],
+    "HIP 90496": [{"english": "Celestial Premier", "native": "天相", "pronounce": "Tianxiang"},
+                  {"english": "Stamp", "native": "印", "pronounce": "Yin"}],
+    "HIP 91014": [{"english": "Peasant", "native": "农丈人", "pronounce": "Nongzhangren"}],
+    "HIP 92041": [{"english": "Celestial Collaborators", "native": "天同", "pronounce": "Tiantong"},
+                  {"english": "Blessing", "native": "福", "pronounce": "Fu"}],
+    "HIP 92043": [{"english": "Qi", "native": "齐", "pronounce": "Qi"}],
+    "HIP 92056": [{"english": "Harmonious Radiance", "native": "顺光", "pronounce": "Shunguang"}],
+    "HIP 92855": [{"english": "Celestial Secret", "native": "天机", "pronounce": "Tianji"},
+                  {"english": "Kindness", "native": "善", "pronounce": "Shan"}],
+    "HIP 92946": [{"english": "Xu", "native": "徐", "pronounce": "Xu"}],
+    "HIP 93506": [{"english": "Celestial Official", "native": "天府", "pronounce": "Tianfu"},
+                  {"english": "Command", "native": "令", "pronounce": "Ling"}],
+    "HIP 93747": [{"english": "Wuyue", "native": "吴越", "pronounce": "Wuyue"}],
+    "HIP 93864": [{"english": "Celestial Beam", "native": "天梁", "pronounce": "Tianliang"},
+                  {"english": "Shade", "native": "荫", "pronounce": "Yin"}],
+    "HIP 100064": [{"english": "即路", "native": "即路", "pronounce": "Jilu"}],
+    "HIP 100310": [{"english": "聚火", "native": "聚火", "pronounce": "Juhuo"}],
+    "HIP 102487": [{"english": "Zheng", "native": "郑", "pronounce": "Zheng"}],
+    "HIP 102831": [{"english": "Qi", "native": "齐", "pronounce": "Qi"}],
+    "HIP 103226": [{"english": "Yue", "native": "越", "pronounce": "Yue"}],
+    "HIP 104234": [{"english": "Chu", "native": "楚", "pronounce": "Chu"}],
+    "HIP 103738": [{"english": "Jin", "native": "晋", "pronounce": "Jin"}],
+    "HIP 103389": [{"english": "Yan", "native": "燕", "pronounce": "Yan"}],
+    "HIP 104148": [{"english": "Han", "native": "韩", "pronounce": "Han"}],
+    "HIP 104750": [{"english": "Wei", "native": "魏", "pronounce": "Wei"}],
+    "HIP 112948": [{"english": "Materials for Making Tents", "native": "天纲", "pronounce": "Tiangang"}],
+    "HIP 113368": [{"english": "North Gate of the Military Camp", "native": "北落师门", "pronounce": "Beiluo Shimen"}],
     "M 44": [{"english": "积尸气"}],
     "M 7": [{"english": "鱼"}],
     "NAME Jupiter": [{"english": "Sui Star", "native": "岁星", "translators_comments": "Native name of Jupiter in Chinese culture"}],

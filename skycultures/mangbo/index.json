@@ -19,147 +19,147 @@
     {
       "id": "CON mangbo 001",
       "lines": [[65474, 66249]],
-      "common_name": {"english": "角宿", "native": "Коксю"}
+      "common_name": {"english": "角宿", "native": "koksyu"}
     },
     {
       "id": "CON mangbo 002",
       "lines": [[70755, 69701, 69427, 69974]],
-      "common_name": {"english": "亢宿", "native": "Кангсю"}
+      "common_name": {"english": "亢宿", "native": "kangsyu"}
     },
     {
       "id": "CON mangbo 003",
       "lines": [[72622, 74392, 76333, 74785]],
-      "common_name": {"english": "氐宿", "native": "Тэйсю"}
+      "common_name": {"english": "氐宿", "native": "têisyu"}
     },
     {
       "id": "CON mangbo 004",
       "lines": [[78820, 78401, 78265, 78104]],
-      "common_name": {"english": "房宿", "native": "Вангсю"}
+      "common_name": {"english": "房宿", "native": "Vangsyu"}
     },
     {
       "id": "CON mangbo 005",
       "lines": [[80112, 80763, 81266]],
-      "common_name": {"english": "心宿", "native": "Симсю"}
+      "common_name": {"english": "心宿", "native": "Simsyu"}
     },
     {
       "id": "CON mangbo 006",
       "lines": [[82396, 82514, 82729, 84143, 86228, 87073, 86670, 85927, 85696]],
-      "common_name": {"english": "尾宿", "native": "Муйсю"}
+      "common_name": {"english": "尾宿", "native": "Muisyu"}
     },
     {
       "id": "CON mangbo 007",
       "lines": [[88635, 89931, 90185, 89642]],
-      "common_name": {"english": "箕宿", "native": "Кысю"}
+      "common_name": {"english": "箕宿", "native": "Kesyu"}
     },
     {
       "id": "CON mangbo 008",
       "lines": [[89341, 90496, 92041, 92855, 93864, 93506]],
-      "common_name": {"english": "斗宿", "native": "Тоусю"}
+      "common_name": {"english": "斗宿", "native": "Tousyu"}
     },
     {
       "id": "CON mangbo 009",
       "lines": [[100345, 100064], [100345, 100310], [100345, 100881, 101123, 101027, 100345]],
-      "common_name": {"english": "牛宿", "native": "Нгусю"}
+      "common_name": {"english": "牛宿", "native": "Ngusyu"}
     },
     {
       "id": "CON mangbo 010",
       "lines": [[102618, 103045, 103005, 102624]],
-      "common_name": {"english": "女宿", "native": "Нёсю"}
+      "common_name": {"english": "女宿", "native": "Neesyu"}
     },
     {
       "id": "CON mangbo 011",
       "lines": [[106278, 104987]],
-      "common_name": {"english": "虚宿", "native": "Хёсю"}
+      "common_name": {"english": "虚宿", "native": "Heesyu"}
     },
     {
       "id": "CON mangbo 012",
       "lines": [[109074, 109427, 107315]],
-      "common_name": {"english": "危宿", "native": "Нгуэсю"}
+      "common_name": {"english": "危宿", "native": "Nguêsyu"}
     },
     {
       "id": "CON mangbo 013",
       "lines": [[113963, 113881]],
-      "common_name": {"english": "室宿", "native": "Сирсю"}
+      "common_name": {"english": "室宿", "native": "Sissyu"}
     },
     {
       "id": "CON mangbo 014",
       "lines": [[1067, 677]],
-      "common_name": {"english": "壁宿", "native": "Пэксю"}
+      "common_name": {"english": "壁宿", "native": "Pêksyu"}
     },
     {
       "id": "CON mangbo 015",
       "lines": [[3693, 3031, 3092, 2912, 2942, 3231, "381266587637831296", 3881, 4436, 5447, 5544, 5586, 6193, 5742, 5571, 4463, 3693]],
-      "common_name": {"english": "奎宿", "native": "Куэсю"}
+      "common_name": {"english": "奎宿", "native": "Kuêsyu"}
     },
     {
       "id": "CON mangbo 016",
       "lines": [[9884, 8903, 8832]],
-      "common_name": {"english": "娄宿", "native": "Лоусю"}
+      "common_name": {"english": "娄宿", "native": "Lousyu"}
     },
     {
       "id": "CON mangbo 017",
       "lines": [[12719, 13061, 13209]],
-      "common_name": {"english": "胃宿", "native": "Уйсю"}
+      "common_name": {"english": "胃宿", "native": "Uisyu"}
     },
     {
       "id": "CON mangbo 018",
       "lines": [[17489, 17531, 17499, 17573, 17608, 17702, 17847]],
-      "common_name": {"english": "昴宿", "native": "Маосю"}
+      "common_name": {"english": "昴宿", "native": "Moosyu"}
     },
     {
       "id": "CON mangbo 019",
       "lines": [[20889, 20648, 20455, 20205], [21421, 20894, 20713, 20205, 18724]],
-      "common_name": {"english": "毕宿", "native": "Пирсю"}
+      "common_name": {"english": "毕宿", "native": "Pissyu"}
     },
     {
       "id": "CON mangbo 020",
       "lines": [[26176, 26207, 26366]],
-      "common_name": {"english": "觜宿", "native": "Цесю"}
+      "common_name": {"english": "觜宿", "native": "Qêsyu"}
     },
     {
       "id": "CON mangbo 021",
       "lines": [[25930, 26311, 26727, 27989], [25930, 25336], [26727, 27366], [25930, 24436]],
-      "common_name": {"english": "参宿", "native": "Шимсю"}
+      "common_name": {"english": "参宿", "native": "Šemsyu (Ila usya)"}
     },
     {
       "id": "CON mangbo 022",
       "lines": [[30343, 30883, 31681, 32362], [32246, 32921, 34088, 35350]],
-      "common_name": {"english": "井宿", "native": "Ценгсю"}
+      "common_name": {"english": "井宿", "native": "Qêngsyu"}
     },
     {
       "id": "CON mangbo 023",
       "lines": [[41822, 41909, 42806, 42911, 41822]],
-      "common_name": {"english": "鬼宿", "native": "Куйсю"}
+      "common_name": {"english": "鬼宿", "native": "Kuisyu"}
     },
     {
       "id": "CON mangbo 024",
       "lines": [[42313, 42402, 42799, 43234, 43813, 43109, 42313], [43813, 44659, 45336]],
-      "common_name": {"english": "柳宿", "native": "Люсю"}
+      "common_name": {"english": "柳宿", "native": "Lyusyu (Fodo usya)"}
     },
     {
       "id": "CON mangbo 025",
       "lines": [[46390, 46404, 46509, 46776, 47431], [46390, 45811, 45751]],
-      "common_name": {"english": "星宿", "native": "Сэнгсю"}
+      "common_name": {"english": "星宿", "native": "Sêngsyu"}
     },
     {
       "id": "CON mangbo 026",
       "lines": [[48356, 49841, 51069, 48615], [48356, 48615], [48356, 47452], [51069, 52085]],
-      "common_name": {"english": "张宿", "native": "Тянгсю"}
+      "common_name": {"english": "张宿", "native": "Qangsyu"}
     },
     {
       "id": "CON mangbo 027",
       "lines": [[53740, 55282, 55705, 54682, 53740, 52943], [55705, 57283], [52009, 54029, 55687, 56633, 58576], [55874, 55687, 56802], [54204, 56280, 57613], [54204, 51172], [50456, 51172, 53502, 55588, 56922, 57936]],
-      "common_name": {"english": "翼宿", "native": "Иксю"}
+      "common_name": {"english": "翼宿", "native": "Iksyu"}
     },
     {
       "id": "CON mangbo 028",
       "lines": [[59803, 59316, 61359, 60965, 59803]],
-      "common_name": {"english": "轸宿", "native": "Тинсю"}
+      "common_name": {"english": "轸宿", "native": "Qinsyu"}
     },
     {
       "id": "CON mangbo 029",
       "lines": [[78933, 78990]],
-      "common_name": {"english": "钩钤(附房)", "native": "Коугем"}
+      "common_name": {"english": "钩钤(附房)", "native": "Kougiêm"}
     },
     {
       "id": "CON mangbo 030",
@@ -658,7 +658,8 @@
     },
     {
       "id": "CON mangbo B13",
-      "lines": [[98032, 98761, 98412], [100469, 100852, 99461], [102497, 102916, 102014]],
+      "lines1": [[98032, 98761, 98412], [100469, 100852, 99461], [102693, 103127, 102014]],
+      "lines": [[98761, 99461, 98842], [102497, 102916, 102014], [103127, 103882, 102831]],
       "common_name": {"english": "九坎"}
     },
     {
@@ -673,7 +674,7 @@
     },
     {
       "id": "CON mangbo B16",
-      "lines": [[111123, 110000, 109139, 109472, 111123, 112961, 113686, 114822, 117375, 417, 2006, 2787, 1939, 417]],
+      "lines": [[111123, 111086, 110778, 110602, 111123, 112961, 113686, 114822, 117375, 417, 2006, 2787, 1939, 417]],
       "common_name": {"english": "垒壁阵"}
     },
     {
@@ -1133,7 +1134,7 @@
     },
     {
       "id": "CON mangbo D16",
-      "lines": [[110273, 110003]],
+      "lines": [[109139, 110000]],
       "common_name": {"english": "泣"}
     },
     {
@@ -1163,7 +1164,7 @@
     },
     {
       "id": "CON mangbo D22",
-      "lines": [[4147, 2762, 3193, 4914, 5951, 6061, 5346, 4147]],
+      "lines": [[4147, 2762, 3193, 4914, 5951, 6226, 6061, 4147]],
       "common_name": {"english": "天溷"}
     },
     {
@@ -1468,7 +1469,7 @@
     },
     {
       "id": "CON mangbo G11",
-      "lines": [[95347, 95241, 95294, 96341, 96178, 95823, 95347], [95241, 94157], [95294, 94712], [96178, 97598], [95823, 96234]],
+      "lines": [[94986, 95347, 96234, 97749, 98412], [94712, 95241, 96178, 98032, 98512], [95347, 95241], [97749, 98032]],
       "common_name": {"english": "天渊"}
     },
     {
@@ -1488,7 +1489,7 @@
     },
     {
       "id": "CON mangbo G15",
-      "lines": [[111710, 111170, 110532, 110023]],
+      "lines": [[109472, 110003, 110578, 111710]],
       "common_name": {"english": "虚梁"}
     },
     {

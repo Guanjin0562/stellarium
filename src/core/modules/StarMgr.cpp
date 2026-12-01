@@ -1992,8 +1992,9 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (it.key().at(0) != objPrefix.at(0))
-			break;
+		// NOTE: do not break on first-character mismatch. sciDesignationsIndex is a
+		// QHash whose iteration order is not sorted by key, so an early exit would
+		// silently skip valid matches (e.g. "ρ Lup"). Scan the whole index instead.
 	}
 
 	it.toFront(); // reset
@@ -2025,8 +2026,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (it.key().at(0) != objPrefixUpper.at(0))
-			break;
+		// NOTE: do not break on first-character mismatch (see above).
 	}
 
 	QHashIterator<QString,StarId>ite(sciExtraDesignationsIndex);
@@ -2058,8 +2058,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (ite.key().at(0) != objPrefix.at(0))
-			break;
+		// NOTE: do not break on first-character mismatch (see above).
 	}
 
 	ite.toFront(); // reset
@@ -2091,8 +2090,7 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 				}
 			}
 		}
-		else if (ite.key().at(0) != objPrefixUpper.at(0))
-			break;
+		// NOTE: do not break on first-character mismatch (see above).
 	}
 
 	// Search for sci names for var stars

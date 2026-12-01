@@ -3248,6 +3248,62 @@ QString getGreekLetterByName(const QString& potentialGreekLetterName)
 	return potentialGreekLetterName;
 }
 
+// Reverse of getGreekLetterByName: turn a Latin/abbreviated Bayer-letter name
+// (e.g. "alpha", "alf", "Beta", "bet") into the corresponding Greek character,
+// so that searches like "alf Lup" resolve to the built-in designation "α Lup".
+QString getGreekCharByName(const QString& potentialLatinLetterName)
+{
+	static const QHash<QString, QChar> map =
+	{
+		// Full English names
+		{"alpha", QChar(0x03B1)}, {"beta", QChar(0x03B2)}, {"gamma", QChar(0x03B3)},
+		{"delta", QChar(0x03B4)}, {"epsilon", QChar(0x03B5)}, {"zeta", QChar(0x03B6)},
+		{"eta", QChar(0x03B7)}, {"theta", QChar(0x03B8)}, {"iota", QChar(0x03B9)},
+		{"kappa", QChar(0x03BA)}, {"lambda", QChar(0x03BB)}, {"mu", QChar(0x03BC)},
+		{"nu", QChar(0x03BD)}, {"xi", QChar(0x03BE)}, {"omicron", QChar(0x03BF)},
+		{"pi", QChar(0x03C0)}, {"rho", QChar(0x03C1)}, {"sigma", QChar(0x03C3)},
+		{"tau", QChar(0x03C4)}, {"upsilon", QChar(0x03C5)}, {"phi", QChar(0x03C6)},
+		{"chi", QChar(0x03C7)}, {"psi", QChar(0x03C8)}, {"omega", QChar(0x03C9)},
+		// Common short abbreviations
+		{"alf", QChar(0x03B1)}, {"bet", QChar(0x03B2)}, {"gam", QChar(0x03B3)},
+		{"del", QChar(0x03B4)}, {"eps", QChar(0x03B5)}, {"zet", QChar(0x03B6)},
+		{"the", QChar(0x03B8)}, {"iot", QChar(0x03B9)}, {"kap", QChar(0x03BA)},
+		{"lam", QChar(0x03BB)}, {"omi", QChar(0x03BF)}, {"sig", QChar(0x03C3)},
+		{"ups", QChar(0x03C5)}, {"ome", QChar(0x03C9)}
+	};
+
+	QString lower = potentialLatinLetterName.toLower();
+	// Keep a possible trailing index digit, e.g. "alf1" -> "α1".
+	QString core = lower;
+	QString suffix;
+	if (!core.isEmpty() && core.at(core.size()-1).isDigit())
+	{
+		suffix = core.at(core.size()-1);
+		core.chop(1);
+	}
+	if (map.contains(core))
+		return QString(map.value(core)) + suffix;
+	return potentialLatinLetterName;
+}
+
+// Convert the leading Bayer-letter token of a designation from its Latin/abbreviated
+// spelling to the Greek character (e.g. "alf Lup" -> "α Lup"). A single-token input
+// like "alf" is converted as well.
+QString substituteGreekReverse(const QString& keyString)
+{
+	if (!keyString.contains(' '))
+		return getGreekCharByName(keyString);
+
+	#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
+	QStringList nameComponents = keyString.split(" ", Qt::SkipEmptyParts);
+	#else
+	QStringList nameComponents = keyString.split(" ", QString::SkipEmptyParts);
+	#endif
+	if (!nameComponents.isEmpty())
+		nameComponents[0] = getGreekCharByName(nameComponents[0]);
+	return nameComponents.join(" ");
+}
+
 double circlesIntersectionArea(double R1, double R2, double d)
 {
 	using namespace std;

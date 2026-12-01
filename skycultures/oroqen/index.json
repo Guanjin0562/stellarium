@@ -7,7 +7,7 @@
     {
       "id": "CON oroqen Auran",
       "lines": [[59774, 54061, 53910, 58001, 59774, 62956, 65378, 67301]],
-      "common_name": {"english": "Storehouse", "native": "Auran Aushokta / əwuluːn burkaːn", "IPA": "əwuluːn burkaːn"}
+      "common_name": {"english": "Storehouse", "native": "Auran Aushokta / əwuluːn burkaːn / dɔlɔːn", "IPA": "əwuluːn burkaːn / dɔlɔːn"}
     },
     {
       "id": "CON oroqen Shelkan-mori",
@@ -27,7 +27,7 @@
     {
       "id": "CON oroqen Nadanuni",
       "lines": [[17702, 17573, 17531, 17489, 17499, 17608, 17702, 17847]],
-      "common_name": {"english": "Seven Maidens", "native": "Nadanuni Aushokta"}
+      "common_name": {"english": "Seven Maidens", "native": "Nadanuni Aushokta", "IPA": "nadaːn uȵiːl wɔːɕixta"}
     },
     {
       "id": "CON oroqen Anchunaida",
@@ -42,12 +42,17 @@
     {
       "id": "CON oroqen Niyd",
       "lines": [[21589, 23879]],
-      "common_name": {"english": "Arrow", "native": "Niyd Aushokta"}
+      "common_name": {"english": "Arrow", "native": "Niyd Aushokta", "IPA": "ȵyr wɔːɕixta"}
     },
     {
       "id": "CON oroqen Mangin",
       "lines": [[26727, 26311, 25930, 25336, 26207, 27989, 26727, 27366, 24436, 25930], [26237, 26221, 26241]],
-      "common_name": {"english": "Monster", "native": "Mangin Aushokta"}
+      "common_name": {"english": "Monster", "native": "Mangin Aushokta", "IPA": "maŋŋeː wɔːɕixta"}
+    },
+    {
+      "id": "CON oroqen Sukka",
+      "lines": [[26727, 26311, 25930]],
+      "common_name": {"english": "Fangs", "native": "suxka wɔːɕixta", "IPA": "suxka wɔːɕixta"}
     }
   ],
   "common_names": {

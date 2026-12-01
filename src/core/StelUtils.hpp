@@ -1205,6 +1205,11 @@ namespace StelUtils
 	QString substituteGreek(const QString& keyString);
 	//! Returns the Greek unicode character for the specified letter string (i.e. "alpha", "beta", ...)
 	QString getGreekLetterByName(const QString& potentialGreekLetterName);
+	//! Returns the Latin/abbreviated Bayer-letter name for a Greek unicode character (i.e. "α" -> "alpha")
+	QString getGreekCharByName(const QString& potentialLatinLetterName);
+	//! Replaces the leading Latin/abbreviated Bayer-letter token with the actual Greek character
+	//! (e.g. "alf Lup" -> "α Lup").
+	QString substituteGreekReverse(const QString& keyString);
 
 	//! @brief Computes the area of intersection of two circles with given parameters
 	//!

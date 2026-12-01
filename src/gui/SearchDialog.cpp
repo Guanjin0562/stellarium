@@ -987,53 +987,41 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 	}
 	else
 	{
-		if (useSimbad)
-		{
-			simbadReply = simbadSearcher->lookup(simbadServerUrl, trimmedText, 4);
-			onSimbadStatusChanged();
-			connect(simbadReply, &SimbadLookupReply::statusChanged, this, &SearchDialog::onSimbadStatusChanged);
-		}
-
-		// Get possible objects
+		// Get possible objects (search built-in/local catalogs first)
 		QVector<QPair<QString,StelObjectP>> matchesWithPointers;
 		QVector<ObjectFound> matches;
 		QVector<ObjectFound> recentMatches;
 
 		QString greekText = StelUtils::substituteGreek(trimmedText);
+		QString latinText = StelUtils::substituteGreekReverse(trimmedText);
 
-		int trimmedTextMaxNbItem = 50;
-		int greekTextMaxMbItem = 0;
-
-		if(greekText != trimmedText)
+		// Collect normalized query variants so built-in designations are found
+		// regardless of common spelling differences:
+		//  - underscores instead of spaces ("rho_Lup" -> "rho Lup")
+		//  - Latin/abbreviated Bayer-letter names ("alf Lup" -> "α Lup", "rho Lup" -> "ρ Lup")
+		//  - the original text and its Greek<->Latin transliteration
+		QStringList queryVariants;
+		auto addVariant = [&queryVariants](const QString& v)
 		{
-			trimmedTextMaxNbItem = 50;
-			greekTextMaxMbItem = 18;
+			if (!v.isEmpty() && !queryVariants.contains(v))
+				queryVariants.append(v);
+		};
+		addVariant(trimmedText);
+		if (trimmedText.contains('_'))
+			addVariant(QString(trimmedText).replace('_', ' '));
+		addVariant(greekText);
+		addVariant(latinText);
 
-			// Get recent matches
-			// trimmedText
-			recentMatches = listMatchingRecentObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
-			// greekText
-			recentMatches += listMatchingRecentObjects(greekText, (greekTextMaxMbItem - recentMatches.size()), useStartOfWords);
-
-			// Get rest of matches
-			// trimmedText
-			matchesWithPointers = objectMgr->listMatchingObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
-			// greekText
-			matchesWithPointers += objectMgr->listMatchingObjects(greekText, (greekTextMaxMbItem - matches.size()), useStartOfWords);
-		}
-		else
+		const int maxResultsPerVariant = 50;
+		for (const QString& q : std::as_const(queryVariants))
 		{
-			trimmedTextMaxNbItem = 50;
-
-			// Get recent matches
-			recentMatches = listMatchingRecentObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
-
-			// Get rest of matches
-			matchesWithPointers = objectMgr->listMatchingObjects(trimmedText, trimmedTextMaxNbItem, useStartOfWords);
+			recentMatches += listMatchingRecentObjects(q, maxResultsPerVariant, useStartOfWords);
+			matchesWithPointers += objectMgr->listMatchingObjects(q, maxResultsPerVariant, useStartOfWords);
 		}
+
 		// Check in case either number changes since they were
 		// hard coded
-		maxNbItem  = qMax(greekTextMaxMbItem, trimmedTextMaxNbItem);
+		maxNbItem = maxResultsPerVariant;
 
 		for (const auto& [name,obj] : std::as_const(matchesWithPointers))
 			matches.append({name, obj->getType(), obj->getObjectTypeI18n()});
@@ -1046,6 +1034,21 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 
 		// Update push button enabled state
 		setPushButtonGotoSearch();
+
+		// Built-in catalogs are searched first (above). Only fall back to the
+		// online SIMBAD lookup when no local match exists. This avoids
+		// unnecessary network access (e.g. in regions where SIMBAD is hard to
+		// reach) for objects that are already present in Stellarium's catalogs.
+		if (useSimbad && allMatches.isEmpty())
+		{
+			simbadReply = simbadSearcher->lookup(simbadServerUrl, trimmedText, 4);
+			onSimbadStatusChanged();
+			connect(simbadReply, &SimbadLookupReply::statusChanged, this, &SearchDialog::onSimbadStatusChanged);
+		}
+		else
+		{
+			ui->simbadStatusLabel->setText("");
+		}
 	}
 
 	// Goto object when clicking in list

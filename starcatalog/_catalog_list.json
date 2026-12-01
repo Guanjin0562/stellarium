@@ -20,7 +20,9 @@
         "灵台仪象志星表数据(赤道版汉字编号)1673.json",
         "仪象考成星表数据(汉字编号)1744.json",
         "日本天文琼统星表数据1690.json",
-        "观津星表.json",
-        "English titles/Tianwen_Huichao_(14th_century).json"
+        "#观津星表.json",
+        "#English titles/Tianwen_Huichao_(14th_century).json",
+        "Western_catalogs/Flamsteed's_Star_Catalog.json",
+        "Western_catalogs/Boss1900.json"
     ]
 }
