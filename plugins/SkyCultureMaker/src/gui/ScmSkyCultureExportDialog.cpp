@@ -402,7 +402,7 @@ void ScmSkyCultureExportDialog::viewJson()
 	if (currentSkyCulture == nullptr)
 	{
 		qWarning() << "SkyCultureMaker: current sky culture is nullptr. Cannot view JSON.";
-		maker->showUserErrorMessage(this->dialog, ui->titleBar->title(), q_("No sky culture is set."));
+		maker->showUserErrorMessage(ui->titleBar->title(), q_("No sky culture is set."));
 		return;
 	}
 
