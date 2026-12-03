@@ -32,6 +32,7 @@
 
 #include <QString>
 #include <QFile>
+#include <QHash>
 #include <QDebug>
 
 #ifdef __OpenBSD__
@@ -93,6 +94,12 @@ public:
 
 	//! Dummy method that does nothing. See subclass implementation.
 	virtual void updateHipIndex(HipIndexStruct hipIndex[]) const {Q_UNUSED(hipIndex)}
+
+	//! Dummy method that does nothing. See subclass implementation.
+	//! Fills @em index with every Hipparcos record that belongs to a non-primary
+	//! component, keyed by (hip << 5) | component id. hipIndex[] only keeps the
+	//! primary member of a multiple system, so the other members need this map.
+	virtual void updateHipComponentIndex(QHash<quint32, HipIndexStruct>& index) const {Q_UNUSED(index)}
 
 	//! Pure virtual method. See subclass implementation.
 	virtual void searchAround(const StelCore* core, int index, const Vec3d &v, const double withParallax, const Vec3d diffPos,
@@ -219,6 +226,10 @@ public:
 	//! Add Hipparcos information for all stars in this catalog into @em hipIndex.
 	//! @param hipIndex array of Hipparcos info structs
 	void updateHipIndex(HipIndexStruct hipIndex[]) const override;
+
+	//! Add every non-primary Hipparcos component into @em index, keyed by
+	//! (hip << 5) | component id.
+	void updateHipComponentIndex(QHash<quint32, HipIndexStruct>& index) const override;
 };
 
 #endif // ZONEARRAY_HPP

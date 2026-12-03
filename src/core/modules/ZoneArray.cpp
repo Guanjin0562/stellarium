@@ -304,6 +304,28 @@ void HipZoneArray::updateHipIndex(HipIndexStruct hipIndex[]) const
 	}
 }
 
+void HipZoneArray::updateHipComponentIndex(QHash<quint32, HipIndexStruct>& index) const
+{
+	for (const SpecialZoneData<Star1> *z = getZones(); z != getZones() + nr_of_zones; ++z)
+	{
+		const Star1 *const end = z->getStars() + z->size;
+		for (const Star1 *s = z->getStars(); s != end; ++s)
+		{
+			const StarId hip = s->getHip();
+			const int comp = s->getComponentIds();
+			// Component 0 is the star stored in hipIndex already; a system with a
+			// single member has nothing extra to index.
+			if (hip == 0 || comp <= 0)
+				continue;
+			HipIndexStruct ref;
+			ref.a = this;
+			ref.z = z;
+			ref.s = s;
+			index.insert(static_cast<quint32>((hip << 5) | static_cast<StarId>(comp & 0x1F)), ref);
+		}
+	}
+}
+
 template<class Star>
 SpecialZoneArray<Star>::SpecialZoneArray(QFile* file, bool byte_swap,bool use_mmap,
 					 int level, int mag_min)

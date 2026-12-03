@@ -102,8 +102,44 @@ QMap<QString, crossid> StarMgr::crossIdMap;
 QHash<int, StarId> StarMgr::saoStarsIndex;
 QHash<int, StarId> StarMgr::hdStarsIndex;
 QHash<int, StarId> StarMgr::hrStarsIndex;
+QHash<StarId, extraCrossId> StarMgr::extraCrossIdMap;
+QHash<int, StarId> StarMgr::piazziStarsIndex;
+QHash<int, StarId> StarMgr::gcStarsIndex;
+QHash<int, StarId> StarMgr::pgcStarsIndex;
+QHash<StarId, QVector<int>> StarMgr::extraCrossIdExtras;
+QVector<QPair<qint32, StarId>> StarMgr::bdStarsSorted;
 QHash<StarId, QString> StarMgr::referenceMap;
 QHash<StarId, binaryorbitstar> StarMgr::binaryOrbitStarMap;
+
+// Extra cross-identification records are keyed by a StarId *plus* a component id.
+// A bare Hipparcos number identifies a system, not one of its members, so the
+// component has to be part of the key (0 = whole system, 1 = A, 2 = B, ...).
+// Gaia source_ids are unique per source and always use component 0.
+// Hipparcos numbers are < 2^17, hence (hip << 5) | comp stays below 2^22 and can
+// never collide with a Gaia DR3 source_id (they start at ~4.29e9).
+static constexpr StarId EXTRA_CROSS_ID_MAX_HIP_KEY = (StarId(NR_OF_HIP) << 5) | 0x1F;
+
+static inline StarId extraCrossIdKey(StarId sid, int component)
+{
+	if (sid == 0 || sid > NR_OF_HIP)
+		return sid;
+	return (sid << 5) | StarId(component & 0x1F);
+}
+
+static inline StarId extraCrossIdKeyStarId(StarId key)
+{
+	return (key <= EXTRA_CROSS_ID_MAX_HIP_KEY) ? (key >> 5) : key;
+}
+
+static inline int extraCrossIdKeyComponent(StarId key)
+{
+	return (key <= EXTRA_CROSS_ID_MAX_HIP_KEY) ? int(key & 0x1F) : 0;
+}
+
+//! Every non-primary Hipparcos component, keyed by (hip << 5) | component id.
+//! hipIndex[] only keeps the primary member of a multiple system, so this map
+//! is what lets a catalogue number (or the review plugin) point at component B.
+static QHash<quint32, HipIndexStruct> hipComponentIndex;
 
 QStringList initStringListFromFile(const QString& file_name)
 {
@@ -251,6 +287,129 @@ QString StarMgr::getCrossIdentificationDesignations(const QString &hip)
 	}
 
 	return designations.join(" - ");
+}
+
+QString StarMgr::getExtraCrossIdentificationDesignations(StarId hip, StarId gaia, int component)
+{
+	QVector<int> piazziNums, gcNums, pgcNums, bdNums;
+
+	// A record may be keyed by the HIP number or by the Gaia source_id depending on
+	// which catalogue supplied it: Piazzi/GC/Boss were resolved through HD, while BD
+	// comes from SIMBAD cross-identifications and is keyed by Gaia only. Probe all.
+	// The Hipparcos key is tried with the component first, so that two components of
+	// a double star can carry different catalogue numbers, then without it, so that
+	// records written before components were supported still show up on every member.
+	QVector<StarId> keys;
+	if (hip != 0)
+	{
+		if (component > 0)
+			keys << extraCrossIdKey(hip, component);
+		keys << extraCrossIdKey(hip, 0);
+	}
+	if (gaia != 0)
+		keys << extraCrossIdKey(gaia, 0);
+
+	for (const StarId sid : std::as_const(keys))
+	{
+		const auto it = extraCrossIdMap.constFind(sid);
+		if (it != extraCrossIdMap.constEnd())
+		{
+			const extraCrossId d = it.value();
+			if (d.piazzi > 0) piazziNums << d.piazzi;
+			if (d.gc > 0) gcNums << d.gc;
+			if (d.pgc > 0) pgcNums << d.pgc;
+			if (d.bd > 0) bdNums << d.bd;
+		}
+
+		// One star may carry several numbers of the same catalogue (e.g. a double
+		// star listed twice by Piazzi). Those extra numbers are kept separately.
+		const auto extrasIt = extraCrossIdExtras.constFind(sid);
+		if (extrasIt != extraCrossIdExtras.constEnd())
+		{
+			for (int packed : extrasIt.value())
+			{
+				const int num = packed & 0x0FFFFFFF;
+				switch (packed >> 28)
+				{
+					case ExtraCrossIdPiazzi: piazziNums << num; break;
+					case ExtraCrossIdGC:     gcNums << num;     break;
+					case ExtraCrossIdPGC:    pgcNums << num;    break;
+					case ExtraCrossIdBD:     bdNums << num;     break;
+				}
+			}
+		}
+	}
+
+	if (piazziNums.isEmpty() && gcNums.isEmpty() && pgcNums.isEmpty() && bdNums.isEmpty())
+		return QString();
+
+	auto sortUnique = [](QVector<int>& v)
+	{
+		std::sort(v.begin(), v.end());
+		v.erase(std::unique(v.begin(), v.end()), v.end());
+	};
+	sortUnique(piazziNums);
+	sortUnique(gcNums);
+	sortUnique(pgcNums);
+	sortUnique(bdNums);
+
+	QStringList designations;
+	for (int n : std::as_const(piazziNums))
+		designations << QString("Piazzi %1.%2").arg(n / 1000).arg(n % 1000, 3, 10, QChar('0'));
+	for (int n : std::as_const(gcNums))
+		designations << QString("GC %1").arg(n);
+	for (int n : std::as_const(pgcNums))
+		designations << QString("Boss %1").arg(n);
+	for (int n : std::as_const(bdNums))
+	{
+		// BD has a single zero-degree zone, printed as "BD-00" (the "-00" zone
+		// lies just south of the equator); there is no "+00" zone.
+		const int zone = n / 100000 - 90;
+		designations << QString("BD%1%2 %3").arg(zone > 0 ? "+" : "-")
+					.arg(qAbs(zone)).arg(n % 100000);
+	}
+	return designations.join(" - ");
+}
+
+StarId StarMgr::findExtraCrossIdStar(quint8 type, int num, int* component)
+{
+	if (component)
+		*component = 0;
+
+	// The reverse indices store the same composite key as extraCrossIdMap, so that
+	// the component recorded for the number is not lost on the way back.
+	StarId key = 0;
+	switch (type)
+	{
+		case ExtraCrossIdPiazzi:
+			key = piazziStarsIndex.value(num, 0);
+			break;
+		case ExtraCrossIdGC:
+			key = gcStarsIndex.value(num, 0);
+			break;
+		case ExtraCrossIdPGC:
+			key = pgcStarsIndex.value(num, 0);
+			break;
+		case ExtraCrossIdBD:
+		{
+			// BD has ~3e5 entries; a sorted vector plus binary search avoids a
+			// second large hash table.
+			const auto it = std::lower_bound(bdStarsSorted.begin(), bdStarsSorted.end(), num,
+				[](const QPair<qint32, StarId>& a, int v) { return a.first < v; });
+			if (it == bdStarsSorted.end() || it->first != num)
+				return 0;
+			key = it->second;
+			break;
+		}
+		default:
+			return 0;
+	}
+
+	if (key == 0)
+		return 0;
+	if (component)
+		*component = extraCrossIdKeyComponent(key);
+	return extraCrossIdKeyStarId(key);
 }
 
 QString StarMgr::getWdsDesignation(StarId hip)
@@ -604,6 +763,11 @@ void StarMgr::loadData(const QVariantMap &starsConfig)
 	}
 	for (auto* z : std::as_const(gridLevels))
 		z->updateHipIndex(hipIndex);
+
+	hipComponentIndex.clear();
+	for (auto* z : std::as_const(gridLevels))
+		z->updateHipComponentIndex(hipComponentIndex);
+	qInfo().noquote() << "Indexed" << hipComponentIndex.size() << "non-primary Hipparcos components";
 
 	const QString cat_hip_sp_file_name = starsConfig.value("hipSpectralFile").toString();
 	if (cat_hip_sp_file_name.isEmpty())
@@ -1249,6 +1413,96 @@ void StarMgr::loadCrossIdentificationData(const QString& crossIdFile)
 	qInfo().noquote() << "Loaded" << readOk << "/" << totalRecords << "cross-identification data records for stars";
 }
 
+// Load extra cross-identification data (local addition: Piazzi/GC/Boss/BD)
+void StarMgr::loadExtraCrossIdentificationData(const QString& extraCrossIdFile)
+{
+	extraCrossIdMap.clear();
+	piazziStarsIndex.clear();
+	gcStarsIndex.clear();
+	pgcStarsIndex.clear();
+	extraCrossIdExtras.clear();
+	bdStarsSorted.clear();
+
+	qInfo().noquote() << "Loading extra cross-identification data from" << QDir::toNativeSeparators(extraCrossIdFile);
+	QFile exFile(extraCrossIdFile);
+	if (!exFile.open(QIODevice::ReadOnly))
+	{
+		qWarning().noquote() << "Could not open" << QDir::toNativeSeparators(extraCrossIdFile);
+		return;
+	}
+
+	QDataStream in(&exFile);
+	in.setByteOrder(QDataStream::LittleEndian);
+
+	int readOk = 0;
+	int totalRecords = 0;
+	while (!in.atEnd())
+	{
+		quint64 sid64 = 0;
+		quint8 type = 0;
+		quint8 component = 0;
+		quint16 reserved = 0;
+		qint32 num = 0;
+		in >> sid64 >> type >> component >> reserved >> num;
+		if (in.status() != QDataStream::Ok)
+		{
+			qWarning().noquote() << "Parse error in" << QDir::toNativeSeparators(extraCrossIdFile)
+					     << " - failed to read data";
+			break;
+		}
+		++totalRecords;
+
+		const StarId sid = static_cast<StarId>(sid64);
+		// The component id is part of the key: HIP 108917 A and HIP 108917 B are two
+		// different stars and may carry two different GC numbers.
+		const StarId key = extraCrossIdKey(sid, component);
+		auto it = extraCrossIdMap.find(key);
+		if (it == extraCrossIdMap.end())
+		{
+			const extraCrossId empty = {0, 0, 0, 0};
+			it = extraCrossIdMap.insert(key, empty);
+		}
+		extraCrossId &e = it.value();
+		// A star can carry more than one number in the same catalogue. Keep the
+		// first in the fixed fields, the rest in the sparse extras list.
+		auto addNumber = [key, type](int &slot, int num)
+		{
+			if (slot == 0)
+				slot = num;
+			else if (slot != num)
+				extraCrossIdExtras[key].append((type << 28) | (num & 0x0FFFFFFF));
+		};
+		switch (type)
+		{
+			case ExtraCrossIdPiazzi:
+				addNumber(e.piazzi, num);
+				piazziStarsIndex.insert(num, key);
+				break;
+			case ExtraCrossIdGC:
+				addNumber(e.gc, num);
+				gcStarsIndex.insert(num, key);
+				break;
+			case ExtraCrossIdPGC:
+				addNumber(e.pgc, num);
+				pgcStarsIndex.insert(num, key);
+				break;
+			case ExtraCrossIdBD:
+				addNumber(e.bd, num);
+				bdStarsSorted.append({num, key});
+				break;
+			default:
+				qWarning() << "Unknown extra cross-id type" << type << "for StarId" << sid;
+				continue;
+		}
+		++readOk;
+	}
+
+	exFile.close();
+	std::sort(bdStarsSorted.begin(), bdStarsSorted.end(),
+		  [](const QPair<qint32, StarId>& a, const QPair<qint32, StarId>& b) { return a.first < b.first; });
+	qInfo().noquote() << "Loaded" << readOk << "/" << totalRecords << "extra cross-identification data records for stars";
+}
+
 // load binary system orbital parameters data
 void StarMgr::loadBinaryOrbitalData(const QString& orbitalParamFile)
 {
@@ -1671,6 +1925,25 @@ StelObjectP StarMgr::searchHP(int hp) const
 	return StelObjectP();
 }
 
+// Search a specific component of a multiple system by HIP number
+StelObjectP StarMgr::searchHPComponent(int hp, int component) const
+{
+	if (hp <= 0 || hp > NR_OF_HIP)
+		return StelObjectP();
+	if (component <= 0)
+		return searchHP(hp);
+
+	const auto it = hipComponentIndex.constFind(
+		static_cast<quint32>((StarId(hp) << 5) | static_cast<StarId>(component & 0x1F)));
+	if (it != hipComponentIndex.constEnd())
+		return it.value().s->createStelObject(it.value().a, it.value().z);
+
+	// That component is not in the catalogue (many Hipparcos systems are listed
+	// once, as a single blended record): fall back to the primary so the caller
+	// still gets a usable object instead of nothing.
+	return searchHP(hp);
+}
+
 // Search the star by Gaia source_id
 StelObjectP StarMgr::searchGaia(StarId source_id) const
 {
@@ -1724,11 +1997,18 @@ StelObjectP StarMgr::searchByName(const QString& name) const
 	QString nameUpper = name.toUpper();
 	StarId sid;
 
-	// Search by HP number if it's an HP formatted number. The final part (A/B/...) is ignored
-	static const QRegularExpression rx("^\\s*(HP|HIP)\\s*(\\d+)\\s*.*$", QRegularExpression::CaseInsensitiveOption);
+	// Search by HP number if it's an HP formatted number. An optional component
+	// letter picks one member of a multiple system ("HIP 108917 B"); without it the
+	// primary component is returned.
+	static const QRegularExpression rx("^\\s*(HP|HIP)\\s*(\\d+)\\s*([A-Z])?.*$", QRegularExpression::CaseInsensitiveOption);
 	QRegularExpressionMatch match=rx.match(nameUpper);
 	if (match.hasMatch())
-		return searchHP(match.captured(2).toInt());
+	{
+		int comp = 0;
+		if (match.capturedLength(3) > 0)
+			comp = match.captured(3).at(0).unicode() - QLatin1Char('A').unicode() + 1;
+		return searchHPComponent(match.captured(2).toInt(), comp);
+	}
 
 	// Search by SAO number if it's an SAO formatted number
 	static const QRegularExpression rx2("^\\s*(SAO)\\s*(\\d+)\\s*$", QRegularExpression::CaseInsensitiveOption);
@@ -1767,6 +2047,54 @@ StelObjectP StarMgr::searchByName(const QString& name) const
 			sid = hrStarsIndex.value(hrIndex);
 			return (sid <= NR_OF_HIP) ? searchHP(sid) : searchGaia(sid);
 		}
+	}
+
+	// Search by Piazzi number. The prefix is optional so that a bare "0.009"
+	// (the way the number is usually quoted) works as well.
+	static const QRegularExpression rxPiazzi("^\\s*(PIAZZI[\\s_]*)?(\\d+)\\.(\\d+)\\s*$", QRegularExpression::CaseInsensitiveOption);
+	match=rxPiazzi.match(nameUpper);
+	if (match.hasMatch())
+	{
+		const int piazziIndex = match.captured(2).toInt()*1000 + match.captured(3).toInt();
+		int comp = 0;
+		const StarId pzId = findExtraCrossIdStar(ExtraCrossIdPiazzi, piazziIndex, &comp);
+		if (pzId != 0)
+			return (pzId <= NR_OF_HIP) ? searchHPComponent(int(pzId), comp) : searchGaia(pzId);
+	}
+
+	// Search by GC number (Boss General Catalogue) if it's a GC formatted number
+	static const QRegularExpression rxGC("^\\s*(GC)\\s*(\\d+)\\s*$", QRegularExpression::CaseInsensitiveOption);
+	match=rxGC.match(nameUpper);
+	if (match.hasMatch())
+	{
+		int comp = 0;
+		const StarId gcId = findExtraCrossIdStar(ExtraCrossIdGC, match.captured(2).toInt(), &comp);
+		if (gcId != 0)
+			return (gcId <= NR_OF_HIP) ? searchHPComponent(int(gcId), comp) : searchGaia(gcId);
+	}
+
+	// Search by Boss number (PGC) if it's a Boss/PGC formatted number
+	static const QRegularExpression rxBoss("^\\s*(BOSS|PGC)[\\s_]*?(\\d+)\\s*$", QRegularExpression::CaseInsensitiveOption);
+	match=rxBoss.match(nameUpper);
+	if (match.hasMatch())
+	{
+		int comp = 0;
+		const StarId pgcId = findExtraCrossIdStar(ExtraCrossIdPGC, match.captured(2).toInt(), &comp);
+		if (pgcId != 0)
+			return (pgcId <= NR_OF_HIP) ? searchHPComponent(int(pgcId), comp) : searchGaia(pgcId);
+	}
+
+	// Search by Bonner Durchmusterung number ("BD+38 3238", "BD+38_3238")
+	static const QRegularExpression rxBD("^\\s*BD\\s*([+-])\\s*(\\d+)[\\s_]+(\\d+)\\s*$", QRegularExpression::CaseInsensitiveOption);
+	match=rxBD.match(nameUpper);
+	if (match.hasMatch())
+	{
+		const int zone = (match.captured(1) == "-") ? -match.captured(2).toInt() : match.captured(2).toInt();
+		const int bdNum = (zone + 90) * 100000 + match.captured(3).toInt();
+		int comp = 0;
+		const StarId bdId = findExtraCrossIdStar(ExtraCrossIdBD, bdNum, &comp);
+		if (bdId != 0)
+			return (bdId <= NR_OF_HIP) ? searchHPComponent(int(bdId), comp) : searchGaia(bdId);
 	}
 
 	// Search by Gaia number if it's an Gaia formatted number.
@@ -2188,6 +2516,69 @@ QVector<QPair<QString,StelObjectP>> StarMgr::listMatchingObjects(const QString& 
 		}
 	}
 
+	// Add exact extra catalogue numbers (Piazzi/GC/Boss/BD) from extra-cross-id.cat
+	quint8 extraType = 0;
+	int extraNum = 0;
+	QString extraLabel;
+	static const QRegularExpression pzRx("^(PIAZZI[\\s_]*)?(\\d+)\\.(\\d+)$", QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression gcRx("^(GC)[\\s_]*?(\\d+)$", QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression bossRx("^(BOSS|PGC)[\\s_]*?(\\d+)$", QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression bdRx("^BD\\s*([+-])\\s*(\\d+)[\\s_]+(\\d+)$", QRegularExpression::CaseInsensitiveOption);
+	match=pzRx.match(objPrefixUpper);
+	if (match.hasMatch())
+	{
+		extraType = ExtraCrossIdPiazzi;
+		extraNum = match.captured(2).toInt()*1000 + match.captured(3).toInt();
+		extraLabel = QString("Piazzi %1.%2").arg(match.captured(2).toInt())
+				.arg(match.captured(3).toInt(), 3, 10, QChar('0'));
+	}
+	else
+	{
+		match=gcRx.match(objPrefixUpper);
+		if (match.hasMatch())
+		{
+			extraType = ExtraCrossIdGC;
+			extraNum = match.captured(2).toInt();
+			extraLabel = QString("GC %1").arg(extraNum);
+		}
+		else
+		{
+			match=bossRx.match(objPrefixUpper);
+			if (match.hasMatch())
+			{
+				extraType = ExtraCrossIdPGC;
+				extraNum = match.captured(2).toInt();
+				extraLabel = QString("Boss %1").arg(extraNum);
+			}
+			else
+			{
+				match=bdRx.match(objPrefixUpper);
+				if (match.hasMatch())
+				{
+					const int zone = (match.captured(1) == "-") ? -match.captured(2).toInt() : match.captured(2).toInt();
+					extraType = ExtraCrossIdBD;
+					extraNum = (zone + 90) * 100000 + match.captured(3).toInt();
+					extraLabel = QString("BD%1%2 %3").arg(zone >= 0 ? "+" : "-")
+							.arg(qAbs(zone)).arg(match.captured(3).toInt());
+				}
+			}
+		}
+	}
+	if (extraType != 0)
+	{
+		int comp = 0;
+		const StarId extraId = findExtraCrossIdStar(extraType, extraNum, &comp);
+		if (extraId != 0)
+		{
+			StelObjectP s = (extraId <= NR_OF_HIP) ? searchHPComponent(int(extraId), comp) : searchGaia(extraId);
+			if (s && maxNbItem>0)
+			{
+				result.append({extraLabel, s});
+				maxNbItem--;
+			}
+		}
+	}
+
 	// Add exact WDS catalogue numbers
 	static const QRegularExpression wdsRx("^(WDS)\\s*(\\S+)\\s*$", QRegularExpression::CaseInsensitiveOption);
 	if (wdsRx.match(objPrefixUpper).hasMatch())
@@ -2420,27 +2811,42 @@ void StarMgr::copyStarHipToClipboard()
 	StelApp& app = StelApp::getInstance();
 	StelObjectMgr& objMgr = app.getStelObjectMgr();
 	const QList<StelObjectP> selectedObjects = objMgr.getSelectedObject();
-	
-	if (!selectedObjects.isEmpty())
+
+	if (selectedObjects.isEmpty())
+		return;
+
+	StelObjectP obj = selectedObjects.first();
+	if (obj->getType() != "Star")
+		return;
+
+	// StarWrapper1::getID() 可能返回三种形式：
+	//   "HIP 12345"              —— 普通 Hipparcos 星
+	//   "HIP 12345 A" / "A,B"    —— 多星系统的分量（旧代码 toInt() 会失败）
+	//   "Gaia DR3 3231928981..." —— 没有 HIP 号的星（旧代码根本不匹配前缀）
+	// 这里只取主键数字：有 HIP 用 HIP，否则用 Gaia，直接可粘到 extra-cross-id 的 StarId 列。
+	QString id = obj->getID();
+	QString key;
+	if (id.startsWith(QLatin1String("HIP ")))
 	{
-		StelObjectP obj = selectedObjects.first();
-		if (obj->getType() == "Star")
-		{
-			// Get HIP number from object's ID
-			QString id = obj->getID();
-			// The ID format is typically "HIP XXXXX"
-			if (id.startsWith("HIP "))
-			{
-				QString hipStr = id.mid(4); // Get number after "HIP "
-				bool ok;
-				int hip = hipStr.toInt(&ok);
-				if (ok && hip > 0)
-				{
-					QClipboard* clipboard = QApplication::clipboard();
-					clipboard->setText(QString::number(hip));
-				}
-			}
-		}
+		const QString num = id.mid(4).trimmed().section(QLatin1Char(' '), 0, 0);
+		bool ok = false;
+		const qlonglong hip = num.toLongLong(&ok);
+		if (ok && hip > 0)
+			key = QString::number(hip);
+	}
+	else if (id.startsWith(QLatin1String("Gaia DR3 ")))
+	{
+		const QString num = id.mid(9).trimmed().section(QLatin1Char(' '), 0, 0);
+		bool ok = false;
+		const qulonglong gaia = num.toULongLong(&ok);
+		if (ok && gaia > 0)
+			key = QString::number(gaia);
+	}
+
+	if (!key.isEmpty())
+	{
+		QClipboard* clipboard = QApplication::clipboard();
+		clipboard->setText(key);
 	}
 }
 
@@ -2476,6 +2882,12 @@ void StarMgr::populateStarsDesignations()
 		qWarning() << "Could not load cross-identification data file: stars/hip_gaia3/cross-id.cat";
 	else
 		loadCrossIdentificationData(filePath);
+
+	filePath = StelFileMgr::findFile("stars/hip_gaia3/extra-cross-id.cat");
+	if (filePath.isEmpty())
+		qInfo() << "No extra cross-identification data file found: stars/hip_gaia3/extra-cross-id.cat";
+	else
+		loadExtraCrossIdentificationData(filePath);
 	
 	filePath = StelFileMgr::findFile("stars/hip_gaia3/binary_orbitparam.dat");
 	if (filePath.isEmpty())

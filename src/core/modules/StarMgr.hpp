@@ -70,6 +70,23 @@ typedef struct
 	int hr;                 //!< HR Harvard Revised Photometry Catalogue, now Yale Bright Star Catalogue
 } crossid;
 
+typedef struct
+{
+	int piazzi;             //!< Piazzi catalogue: zone*1000 + sequence (e.g. 0.009 -> 9)
+	int gc;                 //!< Boss General Catalogue (1937, 33342 stars)
+	int pgc;                //!< Preliminary General Catalogue (Boss 1910, 6188 stars)
+	int bd;                 //!< Bonner Durchmusterung: (zone+90)*100000 + number
+} extraCrossId;
+
+//! Category codes used in extra-cross-id.cat
+enum ExtraCrossIdType : quint8
+{
+	ExtraCrossIdPiazzi = 1,
+	ExtraCrossIdGC    = 2,
+	ExtraCrossIdPGC   = 3,
+	ExtraCrossIdBD    = 4
+};
+
 typedef QPair<StelObjectP, float> StelACStarData;
 typedef uint64_t StarId;
 
@@ -306,6 +323,14 @@ public:
 	//! one was not found.
 	StelObjectP searchHP(int hip) const;
 
+	//! Search a specific component of a multiple system by Hipparcos number.
+	//! The bare Hipparcos number only identifies the system; the component id
+	//! (0 = unspecified, 1 = A, 2 = B, ...) selects one of its members.
+	//! @param hip the Hipparcos catalogue number of the system
+	//! @param component component id, 0 to fall back to searchHP()
+	//! @return the requested StelObjectP or an empty object if not found
+	StelObjectP searchHPComponent(int hip, int component) const;
+
 	//! Search by Gaia source id.
 	//! @param source_id the Gaia source id of the star which is required.
 	//! @return the requested StelObjectP or an empty objecy if the requested
@@ -382,6 +407,26 @@ public:
 	//! @param hip The Hipparcos/Gaia number of star, including HIP component letters
 	//! @return cross-identification data
 	static QString getCrossIdentificationDesignations(const QString &hip);
+
+	//! Get the extra cross-identification designations (Piazzi/GC/Boss/BD) for a star.
+	//! Records in extra-cross-id.cat are keyed by a StarId plus a component id: the
+	//! Hipparcos number where available, the Gaia DR3 source_id otherwise. A bare
+	//! Hipparcos number cannot tell the components of a double star apart, so the
+	//! component id recorded in the file is part of the key (0 = whole system).
+	//! Some catalogues (BD in particular) are keyed by Gaia only, so all keys are probed.
+	//! @param hip Hipparcos number of the star, or 0 when unknown
+	//! @param gaia Gaia DR3 source_id of the star, or 0 when unknown
+	//! @param component component id of this star (0 = unspecified/primary, 1 = A, ...)
+	//! @return cross-identification designations, separated by " - "
+	static QString getExtraCrossIdentificationDesignations(StarId hip, StarId gaia, int component = 0);
+
+	//! Resolve a number of an extra catalogue (Piazzi/GC/Boss/BD) to a star.
+	//! @param type One of the ExtraCrossIdType values
+	//! @param num Catalogue number in the encoded form used by extra-cross-id.cat
+	//! @param component when not null, receives the component id stored with the
+	//!        record (0 = whole system / unspecified)
+	//! @return StarId, or 0 when the number is unknown
+	static StarId findExtraCrossIdStar(quint8 type, int num, int* component = nullptr);
 
 	//! Get the type of variability for a variable star with a specified
 	//! Hipparcos or Gaia catalogue number.
@@ -551,6 +596,10 @@ private:
 	//! @param the path to a file containing the cross-identification data.
 	void loadCrossIdentificationData(const QString& crossIdFile);
 
+	//! Loads extra cross-identification data (Piazzi/GC/Boss/BD) from a file.
+	//! @param the path to a file containing the extra cross-identification data.
+	void loadExtraCrossIdentificationData(const QString& extraCrossIdFile);
+
 	//! Loads orbital parameters data for binary systems data from a file.
 	//! @param the path to a file containing the orbital parameters data for binary systems.
 	void loadBinaryOrbitalData(const QString& orbitalParamFile);
@@ -641,6 +690,19 @@ private:
 	static QHash<int, StarId> saoStarsIndex;
 	static QHash<int, StarId> hdStarsIndex;
 	static QHash<int, StarId> hrStarsIndex;
+
+	//! Extra cross index Piazzi/GC/Boss/BD (local addition, not from upstream)
+	static QHash<StarId, extraCrossId> extraCrossIdMap;
+	static QHash<int, StarId> piazziStarsIndex;
+	static QHash<int, StarId> gcStarsIndex;
+	static QHash<int, StarId> pgcStarsIndex;
+	//! Additional numbers for stars carrying more than one number of the same
+	//! catalogue (e.g. a double star listed twice by Piazzi). Packed as
+	//! (type << 28) | number, only populated for the 2nd and later entries.
+	static QHash<StarId, QVector<int>> extraCrossIdExtras;
+	//! BD numbers sorted by encoded number (zone+90)*100000+num, so that BD
+	//! lookups need no extra hash (BD has ~3e5 entries).
+	static QVector<QPair<qint32, StarId>> bdStarsSorted;
 
 	static QHash<StarId, QString> referenceMap;
 

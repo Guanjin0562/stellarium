@@ -165,6 +165,9 @@ QString StarWrapper1::getInfoString(const StelCore *core, const InfoStringGroup&
 	if (!crossIndexData.isEmpty())
 		designations.append(crossIndexData);
 
+	// Local addition: Piazzi/GC/Boss/BD designations are rendered on a separate line
+	const QString extraCrossIndexData = StarMgr::getExtraCrossIdentificationDesignations(s->getHip(), s->getGaia(), s->getComponentIds());
+
 	if (s->getGaia())
 		designations.append(QString("Gaia DR3 %1").arg(s->getGaia()));
 
@@ -208,7 +211,11 @@ QString StarWrapper1::getInfoString(const StelCore *core, const InfoStringGroup&
 	}
 
 	if (flags&CatalogNumber)
+	{
 		oss << designationsList;
+		if (!extraCrossIndexData.isEmpty())
+			oss << "<br />" << extraCrossIndexData;
+	}
 
 	if ((flags&Name) || (flags&CatalogNumber))
 		oss << "</h2>";
@@ -529,6 +536,9 @@ QString StarWrapper2::getInfoString(const StelCore *core, const InfoStringGroup&
 	if (!crossIndexData.isEmpty())
 		designations.append(crossIndexData);
 
+	// Local addition: Piazzi/GC/Boss/BD designations are rendered on a separate line
+	const QString extraCrossIndexData = StarMgr::getExtraCrossIdentificationDesignations(s->getHip(), s->getGaia());
+
 	designations.append(QString("Gaia DR3 %1").arg(s->getGaia()));
 
 	QString designationsList = designations.join(" - ");
@@ -570,7 +580,11 @@ QString StarWrapper2::getInfoString(const StelCore *core, const InfoStringGroup&
 	}
 
 	if (flags&CatalogNumber)
+	{
 		oss << designationsList;
+		if (!extraCrossIndexData.isEmpty())
+			oss << "<br />" << extraCrossIndexData;
+	}
 
 	if ((flags&Name) || (flags&CatalogNumber))
 		oss << "</h2>";

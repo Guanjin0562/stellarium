@@ -574,6 +574,7 @@ ENDMACRO()
 #### demo plugins ####
 ADD_PLUGIN(HelloStelModule 0)
 ADD_PLUGIN(SimpleDrawLine 0)
+ADD_PLUGIN(CrossIdReview 1)
 #### work plugins ####
 ADD_PLUGIN(AngleMeasure 1)
 ADD_PLUGIN(ArchaeoLines 1)

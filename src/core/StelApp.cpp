@@ -120,6 +120,10 @@ Q_IMPORT_PLUGIN(HelloStelModuleStelPluginInterface)
 Q_IMPORT_PLUGIN(SimpleDrawLineStelPluginInterface)
 #endif
 
+#ifdef USE_STATIC_PLUGIN_CROSSIDREVIEW
+Q_IMPORT_PLUGIN(CrossIdReviewStelPluginInterface)
+#endif
+
 #ifdef USE_STATIC_PLUGIN_ANGLEMEASURE
 Q_IMPORT_PLUGIN(AngleMeasureStelPluginInterface)
 #endif
