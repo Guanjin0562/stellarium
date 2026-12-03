@@ -37,6 +37,8 @@
 #include "StelGui.hpp"
 #include "StelUtils.hpp"
 
+#include <cmath>
+
 #include "StelFileMgr.hpp"
 #include "StelJsonParser.hpp"
 
@@ -1484,6 +1486,17 @@ void SearchDialog::gotoObject(const ObjectFound& obj)
 		}
 		else
 		{
+			// A SIMBAD entry may carry no position (e.g. a recent search restored
+			// without coordinates). Creating a custom object at (0,0,0) would send
+			// the view to a meaningless "0h00m00s / NaN" coordinate, so refuse it.
+			const Vec3d& pos = obj.position;
+			if (!std::isfinite(pos[0]) || !std::isfinite(pos[1]) || !std::isfinite(pos[2]) ||
+			    pos.dot(pos) <= 0.)
+			{
+				ui->simbadStatusLabel->setText(q_("No position available for this SIMBAD object."));
+				return;
+			}
+
                         if (useAutoClosing)
                                 close();
 			GETSTELMODULE(CustomObjectMgr)->addPersistentObject(obj.name, obj.position, QString("SIMBAD; %1").arg(qc_(obj.userVisibleType, "SIMBAD object type")));
