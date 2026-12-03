@@ -57,11 +57,31 @@ float CustomObject::getSelectPriority(const StelCore* core) const
 	return selectPriority;
 }
 
+// 形如 "GC 25466 (6.02)"、"HIP 91262"、"Boss 4722" 的星表编号：ASCII 字母开头，
+// 紧跟空格与数字。这类串必须原样显示，不能按空格切成两段（会丢掉末尾的星等），
+// 也不能送 q_() 翻译——"GC" 在 zh_CN 里是 Galactic Centre 的缩写，会被译成"银心"。
+static bool isCatalogDesignation(const QString& s)
+{
+	int i = 0;
+	const int n = s.size();
+	while (i < n && s.at(i).unicode() < 128 && s.at(i).isLetter())
+		++i;
+	if (i == 0)
+		return false;
+	int j = i;
+	while (j < n && s.at(j) == QLatin1Char(' '))
+		++j;
+	return j > i && j < n && s.at(j).isDigit();
+}
+
 QString CustomObject::getNameI18n() const
 {
 	QString r = designation;
 	if (isMarker)
 	{
+		if (isCatalogDesignation(designation))
+			return r;
+
 		QStringList cod = designation.split(" ");
 		if (cod.count()>1)
 			r = QString("%1 %2").arg(q_(cod.at(0)), cod.at(1));
