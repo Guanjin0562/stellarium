@@ -13,6 +13,7 @@
 #include "StelObjectMgr.hpp"
 #include "StelMovementMgr.hpp"
 #include "StelTranslator.hpp"
+#include "StelUtils.hpp"
 
 #include <QApplication>
 #include <QClipboard>
@@ -22,11 +23,15 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QKeyEvent>
 #include <QMessageBox>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QTextStream>
+#include <QValidator>
 
 StelModule* CrossIdReviewStelPluginInterface::getStelModule() const
 {
@@ -43,6 +48,131 @@ StelPluginInfo CrossIdReviewStelPluginInterface::getPluginInfo() const
 	info.description = "Import a HIP/Gaia to catalogue-number mapping, step through it, centre each star, "
 	                   "overwrite wrong ids from the selected star and save the file.";
 	return info;
+}
+
+// ---------------------------------------------------------------------------
+// 坐标星表相关的小工具
+//
+// 下面两个函数是 SearchDialog::stringToDouble / SearchDialog::loadEpoch 的
+// 逐行复刻（那边是 StelDialog 的成员，插件拿不到）。必须保持一致，否则插件
+// 算出来的位置会和「导入星表」画出来的点位对不上。
+// ---------------------------------------------------------------------------
+
+//! 目标名归一化：去空白 + 大写，让 "Boss 1153"、"boss1153"、"Boss  1153" 都能命中。
+static QString crossIdNormKey(const QString& s)
+{
+	QString k;
+	k.reserve(s.size());
+	for (const QChar c : s)
+	{
+		if (!c.isSpace())
+			k.append(c.toUpper());
+	}
+	return k;
+}
+
+//! 把 "00h08m05.127s" / "+14°37'39.16\"" / "14.5" 这类串转成弧度（球面 lon/lat）。
+static double crossIdStringToDouble(QString input, QValidator::State* state)
+{
+	int sign = 1;
+	if (input.startsWith("-", Qt::CaseInsensitive))
+	{
+		sign = -1;
+		input = input.mid(1);
+	}
+	else if (input.startsWith("+", Qt::CaseInsensitive))
+	{
+		sign = 1;
+		input = input.mid(1);
+	}
+
+	static const QRegularExpression dmsRx(u8"^\\s*(\\d+)\\s*[d°](\\s*(\\d+(\\.\\d*)?)\\s*[m'](\\s*(\\d+(\\.\\d*)?)\\s*[s\"]\\s*)?)?$",
+		QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression hmsRx(u8"^\\s*(\\d+)\\s*h(\\s*(\\d+(\\.\\d*)?)\\s*[m'](\\s*(\\d+(\\.\\d*)?)\\s*[s\"]\\s*)?)?$",
+		QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression decRx(u8"^(\\d+(\\.\\d*)?)(\\s*°\\s*)?$");
+	static const QRegularExpression badRx(u8"[^hdms0-9 °'\"\\.]", QRegularExpression::CaseInsensitiveOption);
+
+	const QRegularExpressionMatch dmsMatch = dmsRx.match(input);
+	const QRegularExpressionMatch hmsMatch = hmsRx.match(input);
+	const QRegularExpressionMatch decMatch = decRx.match(input);
+
+	QValidator::State dummy;
+	if (state == Q_NULLPTR)
+		state = &dummy;
+
+	if (dmsMatch.hasMatch())
+	{
+		const double degree = dmsMatch.captured(1).toDouble();
+		const double minute = dmsMatch.captured(3).toDouble();
+		const double second = dmsMatch.captured(6).toDouble();
+		if (degree > 360.0 || minute > 60.0 || minute < 0.0 || second > 60.0 || second < 0.0)
+		{
+			*state = QValidator::Invalid;
+			return 0.0;
+		}
+		*state = QValidator::Acceptable;
+		return (sign * (degree + (minute / 60.0) + (second / 3600.0))) * M_PI / 180.0;
+	}
+	if (hmsMatch.hasMatch())
+	{
+		const double hour = hmsMatch.captured(1).toDouble();
+		const double minute = hmsMatch.captured(3).toDouble();
+		const double second = hmsMatch.captured(6).toDouble();
+		if (hour >= 24.0 || minute > 60.0 || minute < 0.0 || second > 60.0 || second < 0.0)
+		{
+			*state = QValidator::Invalid;
+			return 0.0;
+		}
+		*state = QValidator::Acceptable;
+		return sign * ((360.0 * hour / 24.0) + (minute * 15 / 60.0) + (second * 15 / 3600.0)) * M_PI / 180.0;
+	}
+	if (decMatch.hasMatch())
+	{
+		const double dec = decMatch.captured(1).toDouble();
+		if (dec < 0.0 || dec > 360.0)
+		{
+			*state = QValidator::Invalid;
+			return 0.0;
+		}
+		*state = QValidator::Acceptable;
+		return sign * (dec * M_PI / 180.0);
+	}
+	if (input.contains(badRx))
+	{
+		*state = QValidator::Invalid;
+		return 0.0;
+	}
+	*state = QValidator::Intermediate;
+	return 0.0;
+}
+
+//! "J1900.0" / "B1950.0" / "JD2415020.3135" / 纯数字（当 JD）-> 儒略日。
+static double crossIdEpochToJD(const QString& epoch)
+{
+	bool ok = false;
+	double res = StelUtils::J2000;
+	if (epoch.startsWith("JD", Qt::CaseInsensitive))
+	{
+		res = epoch.mid(2).toDouble(&ok);
+	}
+	else if (epoch.startsWith("B", Qt::CaseInsensitive))
+	{
+		const double y = epoch.mid(1).toDouble(&ok);
+		if (ok)
+			res = StelUtils::getJDFromBesselianEpoch(y);
+	}
+	else if (epoch.startsWith("J", Qt::CaseInsensitive))
+	{
+		const double y = epoch.mid(1).toDouble(&ok);
+		if (ok)
+			res = StelUtils::getJDFromJulianEpoch(y);
+	}
+	else if (!epoch.isEmpty())
+	{
+		res = epoch.toDouble(&ok);
+	}
+	return res;
 }
 
 CrossIdReview::CrossIdReview()
@@ -68,6 +198,8 @@ void CrossIdReview::init()
 	targetPrefix = settings->value("CrossIdReview/target_prefix", "GC").toString();
 	overrideHotkeys = settings->value("CrossIdReview/override_hotkeys", true).toBool();
 	writeComponent = settings->value("CrossIdReview/write_component", true).toBool();
+	// 坐标星表：只记路径，真正索引推迟到第一次需要时（init 阶段 core 可能还没热好）
+	fallbackPath = settings->value("CrossIdReview/fallback_catalog", "").toString();
 
 	addAction("actionShow_CrossIdReview", N_("Cross-ID Review"), N_("Show/hide review window"),
 	          this, [this]() { toggleDialog(); }, "Ctrl+Shift+K");
@@ -774,11 +906,27 @@ void CrossIdReview::applyCurrent(bool recenter)
 	if (currentIndex < 0 || currentIndex >= entries.size())
 		return;
 	const CrossIdReviewEntry& e = entries.at(currentIndex);
+
+	// 坐标星表按需载入（只有设置了路径才会真的读文件）
+	ensureFallback();
+
 	if (!e.hasStarId)
 	{
-		// Third category: keep the current view and selection untouched so the
-		// user can locate the star manually and press M to fill the id.
-		setMessage(QString("%1 无映射：请手动选中恒星后按 R 填入").arg(e.target));
+		// 没有主键：如果挂了坐标星表，就按目标名查坐标直接标定过去，
+		// 这样也能看着星空找那颗星，而不是"视角不动"。
+		Vec3d pos;
+		if (currentFallbackPosition(pos))
+		{
+			if (recenter)
+				centerOnJ2000(pos);
+			setMessage(QString("%1 无映射 → 已按坐标星表定位（%2）；选中该星后按 R 填入")
+			           .arg(e.target, fallbackPosText(pos)));
+		}
+		else
+		{
+			// 既没主键、坐标星表里也没有：保持原来行为，视角不动。
+			setMessage(QString("%1 无映射：请手动选中恒星后按 R 填入").arg(e.target));
+		}
 		emit currentChanged();
 		return;
 	}
@@ -825,10 +973,273 @@ void CrossIdReview::applyCurrent(bool recenter)
 			warning = QStringLiteral("（该分量不在星表，已落到主星）");
 	}
 	if (found)
+	{
 		setMessage(QString("%1 -> %2%3").arg(e.target).arg(mapping).arg(warning));
+	}
 	else
-		setMessage(QString("%1 -> %2 未找到").arg(e.target, mapping));
+	{
+		// 主键在本地星表里查不到（例如只有 Gaia 号的暗星没进 hip_gaia3）：
+		// 退一步用坐标星表定位，至少让视角落到该编号该在的地方。
+		Vec3d pos;
+		if (currentFallbackPosition(pos))
+		{
+			if (recenter)
+				centerOnJ2000(pos);
+			setMessage(QString("%1 -> %2 未找到；已按坐标星表定位（%3）")
+			           .arg(e.target, mapping, fallbackPosText(pos)));
+		}
+		else
+		{
+			setMessage(QString("%1 -> %2 未找到").arg(e.target, mapping));
+		}
+	}
 	emit currentChanged();
+}
+
+// ---------------------------------------------------------------------------
+// 坐标星表：给没有 HIP/Gaia 主键（或主键在本地星表里查不到）的条目标位置。
+// 位置按 SearchDialog::importCoordinate 的同一套逻辑折算成 J2000 方向：
+//   x/y 先按 SearchDialog::stringToDouble 解析成弧度，
+//   再在「星表自带历元」下用 core->equinoxEquToJ2000() 转到 J2000。
+// ---------------------------------------------------------------------------
+bool CrossIdReview::setFallbackCatalog(const QString& path)
+{
+	fallbackPath = path;
+	fallbackLoaded = false;
+	fallbackValid = false;
+	fallbackPos.clear();
+	fallbackText.clear();
+	fallbackEpoch.clear();
+
+	StelApp::getInstance().getSettings()->setValue("CrossIdReview/fallback_catalog", path);
+	if (path.isEmpty())
+	{
+		setMessage("已清除坐标星表");
+		return true;
+	}
+	const bool ok = ensureFallback();
+	if (ok)
+		setMessage(QString("坐标星表已载入：%1 个目标%2")
+		           .arg(fallbackPos.size())
+		           .arg(fallbackEpoch.isEmpty() ? QString() : QString("（历元 %1）").arg(fallbackEpoch)));
+	else
+		setMessage("坐标星表载入失败：" + path);
+	return ok;
+}
+
+void CrossIdReview::clearFallbackCatalog()
+{
+	fallbackPath.clear();
+	fallbackLoaded = false;
+	fallbackValid = false;
+	fallbackPos.clear();
+	fallbackText.clear();
+	fallbackEpoch.clear();
+	StelApp::getInstance().getSettings()->setValue("CrossIdReview/fallback_catalog", QString());
+}
+
+bool CrossIdReview::ensureFallback()
+{
+	if (fallbackLoaded)
+		return fallbackValid;
+	fallbackLoaded = true;
+	fallbackValid = false;
+	if (fallbackPath.isEmpty())
+		return false;
+
+	QFile f(fallbackPath);
+	if (!f.open(QIODevice::ReadOnly))
+	{
+		qWarning() << "[CrossIdReview] 打不开坐标星表:" << fallbackPath;
+		return false;
+	}
+	const QByteArray raw = f.readAll();
+	f.close();
+
+	QJsonParseError err{};
+	const QJsonDocument doc = QJsonDocument::fromJson(raw, &err);
+	if (err.error != QJsonParseError::NoError || !doc.isArray())
+	{
+		qWarning() << "[CrossIdReview] 坐标星表不是合法的 JSON 数组:" << fallbackPath
+		           << err.errorString();
+		return false;
+	}
+
+	StelCore* core = StelApp::getInstance().getCore();
+	const double savedJD = core->getJD();
+	bool needRestore = false;
+
+	const QJsonArray arr = doc.array();
+	for (const QJsonValue& cv : arr)
+	{
+		if (!cv.isObject())
+			continue;
+		const QJsonObject co = cv.toObject();
+		if (!co.value("data").isArray())
+			continue;
+
+		// 历元：与 importCoordinate 一致，只有 use_epoch 为真才认 epoch 字段
+		const bool useEpoch = co.value("use_epoch").toBool(false);
+		const QString epochStr = useEpoch ? co.value("epoch").toString("J2000.0") : QString();
+		const double epochJD = useEpoch ? crossIdEpochToJD(epochStr) : StelUtils::J2000;
+
+		// 坐标系：equatorialJ2000 直接当 J2000；其余按「历元当日赤道系」处理
+		const QString cs = co.value("coordinate_system").toString();
+		const bool alreadyJ2000 = (cs.compare("equatorialJ2000", Qt::CaseInsensitive) == 0);
+
+		if (!alreadyJ2000)
+		{
+			// equinoxEquToJ2000() 用的是 core 当前 JD 对应的岁差矩阵，
+			// 所以先把日期临时拨到星表历元，算完再拨回来。
+			core->setJD(epochJD);
+			core->update(0);
+			needRestore = true;
+		}
+
+		const QJsonArray data = co.value("data").toArray();
+		for (const QJsonValue& sv : data)
+		{
+			if (!sv.isObject())
+				continue;
+			const QJsonObject so = sv.toObject();
+			const QString name = so.value("name").toString();
+			if (name.isEmpty())
+				continue;
+			// 只支持字符串坐标（equatorial 系）；equatorial_cn 那种数字分度不支持
+			if (!so.value("x").isString() || !so.value("y").isString())
+				continue;
+			const QString xs = so.value("x").toString();
+			const QString ys = so.value("y").toString();
+			if (xs.isEmpty() || ys.isEmpty())
+				continue;
+
+			QValidator::State st;
+			const double lon = crossIdStringToDouble(xs, &st);
+			if (st != QValidator::Acceptable)
+				continue;
+			const double lat = crossIdStringToDouble(ys, &st);
+			if (st != QValidator::Acceptable)
+				continue;
+
+			Vec3d p;
+			StelUtils::spheToRect(lon, lat, p);
+			if (!alreadyJ2000)
+				p = core->equinoxEquToJ2000(p, StelCore::RefractionOff);
+			const QString key = crossIdNormKey(name);
+			fallbackPos.insert(key, p);
+			fallbackText.insert(key, xs + QStringLiteral("  ") + ys);
+		}
+		if (!fallbackEpoch.isEmpty() && !epochStr.isEmpty() && fallbackEpoch != epochStr)
+			fallbackEpoch += QLatin1Char('/') + epochStr;
+		else if (fallbackEpoch.isEmpty() && !epochStr.isEmpty())
+			fallbackEpoch = epochStr;
+	}
+
+	if (needRestore)
+	{
+		core->setJD(savedJD);
+		core->update(0);
+	}
+
+	fallbackValid = !fallbackPos.isEmpty();
+	qInfo() << "[CrossIdReview] 坐标星表" << fallbackPath << "载入" << fallbackPos.size() << "个目标";
+	return fallbackValid;
+}
+
+int CrossIdReview::fallbackCatalogCount()
+{
+	ensureFallback();
+	return fallbackPos.size();
+}
+
+QString CrossIdReview::fallbackCatalogEpoch()
+{
+	ensureFallback();
+	return fallbackEpoch;
+}
+
+bool CrossIdReview::currentHasFallbackPosition()
+{
+	ensureFallback();
+	Vec3d pos;
+	return currentFallbackPosition(pos);
+}
+
+bool CrossIdReview::currentFallbackPosition(Vec3d& pos) const
+{
+	if (currentIndex < 0 || currentIndex >= entries.size())
+		return false;
+	// ensureFallback() 非 const，这里直接查表；真正触发载入在 applyCurrent 之前
+	const QString key = crossIdNormKey(entries.at(currentIndex).target);
+	const auto it = fallbackPos.constFind(key);
+	if (it == fallbackPos.constEnd())
+		return false;
+	pos = it.value();
+	return true;
+}
+
+QString CrossIdReview::fallbackPosText(const Vec3d& pos) const
+{
+	// 优先用星表里的原始文本（就是书上印的那个值，方便对照）
+	if (currentIndex >= 0 && currentIndex < entries.size())
+	{
+		const QString key = crossIdNormKey(entries.at(currentIndex).target);
+		const auto it = fallbackText.constFind(key);
+		if (it != fallbackText.constEnd())
+			return it.value();
+	}
+	// 兜底：把它按书上的格式折算回赤道坐标
+	double ra, dec;
+	StelUtils::rectToSphe(&ra, &dec, pos);
+	ra *= 12 / M_PI;
+	if (ra < 0)
+		ra += 24;
+	while (dec > M_PI)
+		dec -= 2 * M_PI;
+	while (dec < -M_PI)
+		dec += 2 * M_PI;
+	const int h = int(ra);
+	const int m = int((ra - h) * 60);
+	const double s = (ra - h - m / 60.0) * 3600.0;
+	const double dd = dec * 180 / M_PI;
+	const int d = int(qAbs(dd));
+	const int dm = int((qAbs(dd) - d) * 60);
+	const double ds = (qAbs(dd) - d - dm / 60.0) * 3600.0;
+	return QString("%1h%2m%3s %4%5°%6'%7\"")
+		.arg(h, 2, 10, QLatin1Char('0'))
+		.arg(m, 2, 10, QLatin1Char('0'))
+		.arg(s, 6, 'f', 3, QLatin1Char('0'))
+		.arg(dd < 0 ? QLatin1Char('-') : QLatin1Char('+'))
+		.arg(d, 2, 10, QLatin1Char('0'))
+		.arg(dm, 2, 10, QLatin1Char('0'))
+		.arg(ds, 5, 'f', 2, QLatin1Char('0'));
+}
+
+void CrossIdReview::centerOnJ2000(const Vec3d& pos)
+{
+	StelMovementMgr* mvmgr = StelApp::getInstance().getCore()->getMovementMgr();
+	if (!mvmgr)
+		return;
+	// 先取消选中，免得「当前星名」还显示上一颗星
+	StelApp::getInstance().getStelObjectMgr().unSelect();
+	mvmgr->setViewUpVector(Vec3d(0., 0., 1.));
+	// 0.001s：一帧到位，不做可见的滑动
+	mvmgr->moveToJ2000(pos, mvmgr->mountFrameToJ2000(Vec3d(0., 0., 1.)), 0.001f);
+}
+
+void CrossIdReview::gotoCatalogPosition()
+{
+	Vec3d pos;
+	if (currentIndex < 0 || currentIndex >= entries.size())
+		return;
+	ensureFallback();
+	if (!currentFallbackPosition(pos))
+	{
+		setMessage(QString("%1 不在坐标星表里").arg(entries.at(currentIndex).target));
+		return;
+	}
+	centerOnJ2000(pos);
+	setMessage(QString("%1 星表坐标 %2").arg(entries.at(currentIndex).target, fallbackPosText(pos)));
 }
 
 void CrossIdReview::gotoCurrent()
@@ -1033,6 +1444,10 @@ bool CrossIdReview::eventFilter(QObject* obj, QEvent* ev)
 				handled = true; break;
 			case Qt::Key_R:
 				if (!isOverride) assignSelectedStar();
+				handled = true; break;
+			case Qt::Key_X:
+				// 不管有没有主键，直接跳到「坐标星表」里该编号的位置。
+				if (!isOverride) gotoCatalogPosition();
 				handled = true; break;
 			case Qt::Key_G:
 				// 一次性写入、不带分量：同一条目里想改成"整颗显示"时用。

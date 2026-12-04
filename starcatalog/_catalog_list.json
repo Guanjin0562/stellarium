@@ -23,7 +23,7 @@
         "#观津星表.json",
         "#English titles/Tianwen_Huichao_(14th_century).json",
         "Western_catalogs/Flamsteed's_Star_Catalog.json",
-        "Western_catalogs/Boss1900.json",
+        "Western_catalogs/Boss1900_calibrated.json",
         "Western_catalogs/GC1937.json"
     ]
 }

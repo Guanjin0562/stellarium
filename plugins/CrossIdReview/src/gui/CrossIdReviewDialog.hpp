@@ -63,15 +63,21 @@ private slots:
 	void onReload();
 	void onHotkeysToggled(bool enabled);
 	void onComponentToggled(bool enabled);
+	void onPickCatalog();
+	void onClearCatalog();
+	void onGotoCatalog();
 
 private:
 	CrossIdReview* plugin;
 	QLineEdit* fileEdit;
+	QLineEdit* catalogEdit;
+	QLabel* catalogInfo;
 	QLabel* progressLabel;
 	QLabel* targetLabel;
 	QLabel* mappingLabel;
 	QLabel* nameLabel;
 	QLabel* noteLabel;
+	QLabel* messageLabel;
 	QLabel* statusLabel;
 	QCheckBox* hotkeysBox;
 	QCheckBox* componentBox;

@@ -5,6 +5,8 @@
     python rebuild_extra_cross_id.py                 # 正常重建并备份旧 cat
     python rebuild_extra_cross_id.py --dry-run       # 只校验，不写文件
     python rebuild_extra_cross_id.py --no-backup     # 不备份旧 cat
+    python rebuild_extra_cross_id.py --sort          # 打包前按 (type, num) 稳定排序
+                                                     # 这样 TSV 顺序怎么变，cat 字节都不漂
 
 格式：16 字节/条，小端 <QBBHI = StarId(8) + type(1) + comp(1) + pad(2) + num(4)
 """
@@ -25,10 +27,11 @@ MAX_U32 = (1 << 32) - 1
 def parse_args(argv):
     dry = "--dry-run" in argv
     backup = "--no-backup" not in argv
+    do_sort = "--sort" in argv
     rest = [a for a in argv if not a.startswith("--")]
     tsv = rest[0] if len(rest) > 0 else TSV
     cat = rest[1] if len(rest) > 1 else CAT
-    return dry, backup, tsv, cat
+    return dry, backup, do_sort, tsv, cat
 
 
 def read_tsv(path):
@@ -74,8 +77,12 @@ def read_tsv(path):
 
 
 def main():
-    dry, backup, tsv, cat = parse_args(sys.argv[1:])
+    dry, backup, do_sort, tsv, cat = parse_args(sys.argv[1:])
     records = read_tsv(tsv)
+    if do_sort:
+        # (type, num, StarId, comp)：与 reorder_extra_cross_id.py 同一套序
+        records.sort(key=lambda r: (r[1], r[3], r[0], r[2]))
+        print("已按 (type, num, StarId, comp) 排序")
 
     by_type = collections.Counter(r[1] for r in records)
     dup = [k for k, v in collections.Counter(records).items() if v > 1]

@@ -4,6 +4,7 @@
 #include "Dialog.hpp"
 
 #include <QCheckBox>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -20,11 +21,14 @@ CrossIdReviewDialog::CrossIdReviewDialog(CrossIdReview* plugin)
 	: StelDialog("CrossIdReviewDialog")
 	, plugin(plugin)
 	, fileEdit(nullptr)
+	, catalogEdit(nullptr)
+	, catalogInfo(nullptr)
 	, progressLabel(nullptr)
 	, targetLabel(nullptr)
 	, mappingLabel(nullptr)
 	, nameLabel(nullptr)
 	, noteLabel(nullptr)
+	, messageLabel(nullptr)
 	, statusLabel(nullptr)
 	, hotkeysBox(nullptr)
 	, componentBox(nullptr)
@@ -90,6 +94,23 @@ void CrossIdReviewDialog::createDialogContent()
 	fileLayout->addWidget(importButton);
 	mainLayout->addLayout(fileLayout);
 
+	// 坐标星表：没有 HIP/Gaia 主键的条目靠它定位
+	QHBoxLayout* catLayout = new QHBoxLayout();
+	catLayout->addWidget(new QLabel("坐标星表:"));
+	catalogEdit = new QLineEdit();
+	catalogEdit->setReadOnly(true);
+	catalogEdit->setPlaceholderText("（未设置）没有主键的条目将保持视角不动");
+	catLayout->addWidget(catalogEdit, 1);
+	QPushButton* pickCatalogButton = new QPushButton("浏览…");
+	QPushButton* clearCatalogButton = new QPushButton("清除");
+	catLayout->addWidget(pickCatalogButton);
+	catLayout->addWidget(clearCatalogButton);
+	mainLayout->addLayout(catLayout);
+
+	catalogInfo = new QLabel();
+	catalogInfo->setWordWrap(true);
+	mainLayout->addWidget(catalogInfo);
+
 	progressLabel = new QLabel();
 	mainLayout->addWidget(progressLabel);
 
@@ -121,6 +142,11 @@ void CrossIdReviewDialog::createDialogContent()
 	statusLabel = new QLabel();
 	statusLabel->setWordWrap(true);
 	info->addWidget(statusLabel, 4, 1);
+	info->addWidget(new QLabel("定位:"), 5, 0);
+	messageLabel = new QLabel();
+	messageLabel->setWordWrap(true);
+	messageLabel->setStyleSheet(QStringLiteral("color:#9fd2ff;"));
+	info->addWidget(messageLabel, 5, 1);
 	mainLayout->addLayout(info);
 
 	// Actions
@@ -128,9 +154,11 @@ void CrossIdReviewDialog::createDialogContent()
 	QPushButton* prevButton = new QPushButton("上一条 (W/A)");
 	QPushButton* nextButton = new QPushButton("下一条 (S/D)");
 	QPushButton* gotoButton = new QPushButton("居中 (F)");
+	QPushButton* gotoCatButton = new QPushButton("星表坐标 (X)");
 	navLayout->addWidget(prevButton);
 	navLayout->addWidget(nextButton);
 	navLayout->addWidget(gotoButton);
+	navLayout->addWidget(gotoCatButton);
 	mainLayout->addLayout(navLayout);
 
 	QHBoxLayout* editLayout = new QHBoxLayout();
@@ -161,15 +189,23 @@ void CrossIdReviewDialog::createDialogContent()
 		"  · 开关勾选「写入分量」→ 写成 HIP 482 B，只挂在该分量上（Gaia 键自动忽略分量）；\n"
 		"  · 开关取消 → 只写 HIP 482，整颗恒星的每个分量都会显示这个编号；\n"
 		"  · 临时想不带分量：按 G，只对当前条目生效，不改开关。T 键切换开关。\n"
-		"主键为空的条目视角不动，手动找到星并选中后按 R 即可填入。最后按 Ctrl+S 保存。\n"
+		"主键为空的条目：若已设「坐标星表」，自动跳到该编号的书上位置；否则视角不动，"
+		"手动找到星并选中后按 R 即可填入。最后按 Ctrl+S 保存。\n"
+		"若在主键为空（或主键在本地星表里查不到）时也想先跳到该编号该在的位置，"
+		"用上面的「坐标星表」选一份 starcatalog JSON（如 Western_catalogs/Boss1900_calibrated.json）："
+		"插件按 SearchDialog 导入星表的同一套规则解析 x/y 与 epoch，把视角标定到该坐标；"
+		"随时按 X 可退回该编号的星表坐标。\n"
 		"单键定义：W/A 上一条，S/D 下一条，F 重新居中当前条，C 复制当前条目主键，"
-		"R 按开关覆盖/填入，G 不带分量填入，T 切换带不带分量，L 重载文件，O 显示/隐藏本窗口。\n"
+		"R 按开关覆盖/填入，G 不带分量填入，T 切换带不带分量，X 跳到星表坐标，L 重载文件，O 显示/隐藏本窗口。\n"
 		"关闭窗口会自动释放这些单键；重新打开请用 Ctrl+Shift+K 或工具栏按钮。\n"
 		"每次保存都会把你改过的条目追加到文件末尾的「修改存档」区（# 开头，读取时忽略），便于回溯。");
 	hint->setWordWrap(true);
 	mainLayout->addWidget(hint);
 
 	connect(importButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onImport);
+	connect(pickCatalogButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onPickCatalog);
+	connect(clearCatalogButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onClearCatalog);
+	connect(gotoCatButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onGotoCatalog);
 	connect(saveButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onSave);
 	connect(reloadButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onReload);
 	connect(prevButton, &QPushButton::clicked, plugin, &CrossIdReview::prevEntry);
@@ -190,19 +226,38 @@ void CrossIdReviewDialog::refresh()
 
 	const QString path = plugin->filePath();
 	fileEdit->setText(path);
+
+	if (catalogEdit && catalogInfo)
+	{
+		const QString cat = plugin->fallbackCatalogPath();
+		catalogEdit->setText(cat);
+		const int n = plugin->fallbackCatalogCount();
+		const QString ep = plugin->fallbackCatalogEpoch();
+		if (cat.isEmpty())
+			catalogInfo->setText("坐标星表未设置：没有主键的条目视角不动（按 X 无反应）。");
+		else if (n <= 0)
+			catalogInfo->setText(QString("坐标星表读取失败或为空：%1").arg(cat));
+		else
+			catalogInfo->setText(QString("已索引 %1 个目标%2；当前条目%3。")
+				.arg(n)
+				.arg(ep.isEmpty() ? QString() : QString("，历元 %1").arg(ep))
+				.arg(plugin->currentHasFallbackPosition() ? "在星表中有坐标" : "不在星表中"));
+	}
 	progressLabel->setText(QString("进度: %1 / %2")
 	                       .arg(plugin->currentIndexValue() + 1)
 	                       .arg(plugin->entryCount()));
 	targetLabel->setText(plugin->currentTarget());
 	const QString mapping = plugin->currentMapping();
 	mappingLabel->setText(mapping.isEmpty()
-	                      ? QString("(空) — 请手动选中恒星后按 R 填入")
+	                      ? QString("(空) — 已跳到星表坐标；选中该星后按 R 填入")
 	                      : QString("%1 %2").arg(plugin->currentKeyType(), mapping));
 	nameLabel->setText(plugin->currentStarName());
 	noteLabel->setText(plugin->currentNote());
 	statusLabel->setText(QString("%1 · 写入模式：%2")
 		.arg(plugin->hasUnsavedChanges() ? "有未保存的修改，按 Ctrl+S 保存" : "无未保存修改",
 		     plugin->writeComponentEnabled() ? "带分量（T 切换）" : "不带分量（T 切换）"));
+	if (messageLabel)
+		messageLabel->setText(plugin->lastStatusMessage());
 	if (hotkeysBox)
 		hotkeysBox->setChecked(plugin->hotkeysOverridden());
 	if (componentBox)
@@ -248,4 +303,50 @@ void CrossIdReviewDialog::onHotkeysToggled(bool enabled)
 void CrossIdReviewDialog::onComponentToggled(bool enabled)
 {
 	plugin->setWriteComponent(enabled);
+}
+
+void CrossIdReviewDialog::onPickCatalog()
+{
+	QString startDir = plugin->fallbackCatalogPath();
+	if (!startDir.isEmpty())
+		startDir = QFileInfo(startDir).absolutePath();
+	if (startDir.isEmpty() || !QDir(startDir).exists())
+	{
+		// 默认落到 starcatalog 目录：正式版与 exe 同级，调试版在源码树里
+		const QString appPath = QCoreApplication::applicationDirPath();
+		const QStringList cands = {appPath + "/starcatalog",
+		                           appPath + "/../../../../starcatalog"};
+		for (const QString& c : cands)
+		{
+			if (QDir(c).exists())
+			{
+				startDir = c;
+				break;
+			}
+		}
+	}
+	if (startDir.isEmpty() || !QDir(startDir).exists())
+		startDir = QDir::homePath();
+
+	const QString path = QFileDialog::getOpenFileName(
+		dialog, "选择坐标星表（starcatalog JSON）", startDir,
+		"星表 JSON (*.json);;所有文件 (*)");
+	if (path.isEmpty())
+		return;
+	plugin->setFallbackCatalog(path);
+	// 设好之后立刻把当前条目标定过去，省得再按一次 X
+	plugin->gotoCatalogPosition();
+	refresh();
+}
+
+void CrossIdReviewDialog::onClearCatalog()
+{
+	plugin->clearFallbackCatalog();
+	refresh();
+}
+
+void CrossIdReviewDialog::onGotoCatalog()
+{
+	plugin->gotoCatalogPosition();
+	refresh();
 }

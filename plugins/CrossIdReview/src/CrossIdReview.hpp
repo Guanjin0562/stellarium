@@ -12,7 +12,9 @@
 #define CROSSIDREVIEW_HPP
 
 #include "StelModule.hpp"
+#include "VecMath.hpp"
 #include <QEvent>
+#include <QHash>
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -57,11 +59,23 @@ public:
 	QString currentKeyType() const;
 	QString currentNote() const;
 	QString currentStarName() const;
+	//! 最近一次操作的结果说明（定位成功/未找到等），给窗口显示用。
+	QString lastStatusMessage() const { return lastMessage; }
 	QString filePath() const { return listPath; }
 	bool hasUnsavedChanges() const;
 	bool hotkeysOverridden() const { return overrideHotkeys; }
 	//! True when pressing R writes the component letter as well (HIP 482 B).
 	bool writeComponentEnabled() const { return writeComponent; }
+
+	// ---- 坐标星表（用于没有 HIP/Gaia 主键的条目标定位置） ----
+	//! 路径显示用；空串表示未设置。
+	QString fallbackCatalogPath() const { return fallbackPath; }
+	//! 已索引的目标个数（首次调用会触发载入）。
+	int fallbackCatalogCount();
+	//! 星表历元标签，例如 "J1900.0"；无历元时为空。
+	QString fallbackCatalogEpoch();
+	//! 当前条目能否在坐标星表里找到位置。
+	bool currentHasFallbackPosition();
 
 public slots:
 	void showDialog();
@@ -81,6 +95,11 @@ public slots:
 	void importFile(const QString& path);
 	void setHotkeysOverridden(bool enabled);
 	void onDialogVisibility(bool visible);
+	//! 设置并立即索引一份坐标星表（starcatalog 那种 JSON）。
+	bool setFallbackCatalog(const QString& path);
+	void clearFallbackCatalog();
+	//! 把视角移到当前条目的星表坐标（X 键 / 按钮），不看有没有主键。
+	void gotoCatalogPosition();
 
 signals:
 	void entriesChanged();
@@ -98,6 +117,13 @@ private:
 	QString starIdToString(const CrossIdReviewEntry& e) const;
 	QString starIdWithComponent(const CrossIdReviewEntry& e) const;
 	bool selectedStarKey(qlonglong& id, QString& type, int& comp) const;
+	//! 第一次需要时按 fallbackPath 载入索引。
+	bool ensureFallback();
+	//! 当前条目在坐标星表里的位置（J2000 单位向量），找不到返回 false。
+	bool currentFallbackPosition(Vec3d& pos) const;
+	//! 把视角瞬间挪到 J2000 方向 @p pos。
+	void centerOnJ2000(const Vec3d& pos);
+	QString fallbackPosText(const Vec3d& pos) const;
 
 	QVector<CrossIdReviewEntry> entries;
 	QStringList headerLines;   // 数据行之前的注释/空行，保存时写回开头
@@ -111,6 +137,15 @@ private:
 	QString targetPrefix;
 	QString lastMessage;
 	qint64 lastMessageTime = 0;
+
+	// ---- 坐标星表 ----
+	QHash<QString, Vec3d> fallbackPos;   // 归一化目标名 -> J2000 单位向量
+	QHash<QString, QString> fallbackText; // 归一化目标名 -> 星表原始 "RA Dec" 文本
+	QString fallbackPath;                // 用户选的 JSON 路径
+	QString fallbackEpoch;               // 星表历元标签，如 "J1900.0"
+	bool fallbackLoaded = false;
+	bool fallbackValid = false;
+
 	CrossIdReviewDialog* dialog = nullptr;
 	StelButton* toolbarButton = nullptr;
 };
