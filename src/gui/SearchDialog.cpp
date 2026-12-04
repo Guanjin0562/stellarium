@@ -75,6 +75,27 @@ enum ModelRole
 	UserVisibleTypeRole,
 	ObjectRole,
 };
+
+// SIMBAD error messages embed the full query URL, i.e. one very long token without
+// any space. A word-wrapped QLabel can only break such a token if it is allowed to
+// break words, and some styles nevertheless report a huge size hint for it, which
+// stretches the whole search dialog horizontally. Insert zero-width spaces so the
+// token can be wrapped anywhere.
+QString makeLabelWrappable(const QString& text)
+{
+	QString out;
+	out.reserve(text.size() + text.size() / 24);
+	int run = 0;
+	for (const QChar& c : text)
+	{
+		if (c.isSpace())
+			run = 0;
+		else if (++run % 24 == 0)
+			out.append(QChar(0x200B)); // zero width space
+		out.append(c);
+	}
+	return out;
+}
 }
 
 // Added by Kwantsin
@@ -984,7 +1005,9 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 		resetSearchResultDisplay(recentMatches, recentMatches);
 
 		ui->simbadStatusLabel->setText("");
+		ui->simbadStatusLabel->setToolTip("");
 		ui->simbadCooStatusLabel->setText("");
+		ui->simbadCooStatusLabel->setToolTip("");
 		setPushButtonGotoSearch();
 	}
 	else
@@ -1001,6 +1024,7 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 		// regardless of common spelling differences:
 		//  - underscores instead of spaces ("rho_Lup" -> "rho Lup")
 		//  - Latin/abbreviated Bayer-letter names ("alf Lup" -> "α Lup", "rho Lup" -> "ρ Lup")
+		//  - zero-padded indices ("alf01 And" -> "α1 And", "b04 Hya" -> "b4 Hya")
 		//  - the original text and its Greek<->Latin transliteration
 		QStringList queryVariants;
 		auto addVariant = [&queryVariants](const QString& v)
@@ -1013,6 +1037,14 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 			addVariant(QString(trimmedText).replace('_', ' '));
 		addVariant(greekText);
 		addVariant(latinText);
+
+		// Some catalogs zero-pad the star index ("alf01 And", "b04 Hya") while the
+		// built-in designations store it unpadded ("α1 And", "b4 Hya").
+		QString unpaddedText = QString(trimmedText).replace('_', ' ');
+		unpaddedText = StelUtils::unpadDesignationIndex(unpaddedText);
+		addVariant(unpaddedText);
+		addVariant(StelUtils::substituteGreek(unpaddedText));
+		addVariant(StelUtils::substituteGreekReverse(unpaddedText));
 
 		const int maxResultsPerVariant = 50;
 		for (const QString& q : std::as_const(queryVariants))
@@ -1037,11 +1069,11 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 		// Update push button enabled state
 		setPushButtonGotoSearch();
 
-		// Built-in catalogs are searched first (above). Only fall back to the
-		// online SIMBAD lookup when no local match exists. This avoids
-		// unnecessary network access (e.g. in regions where SIMBAD is hard to
-		// reach) for objects that are already present in Stellarium's catalogs.
-		if (useSimbad && allMatches.isEmpty())
+		// Built-in catalogs are searched synchronously above and their results are
+		// already displayed, so the online SIMBAD lookup never blocks the local
+		// search. It is started unconditionally: local and online results are both
+		// listed (appended, not merged) so that neither source hides the other.
+		if (useSimbad)
 		{
 			simbadReply = simbadSearcher->lookup(simbadServerUrl, trimmedText, 4);
 			onSimbadStatusChanged();
@@ -1050,6 +1082,7 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 		else
 		{
 			ui->simbadStatusLabel->setText("");
+			ui->simbadStatusLabel->setToolTip("");
 		}
 	}
 
@@ -1350,17 +1383,29 @@ void SearchDialog::onSimbadStatusChanged()
 	Q_ASSERT(simbadReply);
 	int index = ui->tabWidget->currentIndex();
 	QString info;
+
+	// Status/error strings (notably the SIMBAD error, which contains the whole
+	// query URL) may be far wider than the dialog. Keep them wrapped inside the
+	// label and expose the untruncated text as tooltip instead of letting the
+	// label stretch the layout.
+	const auto setStatusText = [this, index](const QString& text)
+	{
+		QLabel* label = (index==1) ? ui->simbadCooStatusLabel : ui->simbadStatusLabel;
+		label->setText(makeLabelWrappable(text));
+		label->setToolTip(text);
+	};
+
 	if (simbadReply->getCurrentStatus()==SimbadLookupReply::SimbadLookupErrorOccured)
 	{
 		info = QString("%1: %2").arg(q_("Simbad Lookup Error"), simbadReply->getErrorString());
-		index==1 ? ui->simbadCooStatusLabel->setText(info) : ui->simbadStatusLabel->setText(info);
+		setStatusText(info);
 		setPushButtonGotoSearch();
 		ui->simbadCooResultsTextBrowser->clear();
 	}
 	else
 	{
 		info = QString("%1: %2").arg(q_("Simbad Lookup"), simbadReply->getCurrentStatusString());
-		index==1 ? ui->simbadCooStatusLabel->setText(info) : ui->simbadStatusLabel->setText(info);
+		setStatusText(info);
 		// Query not over, don't disable button
 		ui->pushButtonGotoSearchSkyObject->setEnabled(true);
 	}

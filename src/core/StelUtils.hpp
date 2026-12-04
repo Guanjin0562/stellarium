@@ -1219,6 +1219,9 @@ namespace StelUtils
 	//! Replaces the leading Latin/abbreviated Bayer-letter token with the actual Greek character
 	//! (e.g. "alf Lup" -> "α Lup").
 	QString substituteGreekReverse(const QString& keyString);
+	//! Removes zero padding of the leading designation index (e.g. "alf01 And" -> "alf1 And",
+	//! "b04 Hya" -> "b4 Hya"), so that zero-padded catalog spellings can be matched.
+	QString unpadDesignationIndex(const QString& keyString);
 
 	//! @brief Computes the area of intersection of two circles with given parameters
 	//!
