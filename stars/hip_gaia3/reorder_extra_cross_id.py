@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
-"""把 extra-cross-id.tsv 按「Piazzi → GC → Boss → BD，组内按号升序」重排。
+"""Reorder extra-cross-id.tsv as Piazzi -> GC -> Boss -> BD, then by catalog number ascending.
 
-为什么这样排：
-  · 人工核查时同一颗星的四类编号挨在一起（旧表是按 StarId 排的），
-    但这与"按目录号升序"是两种视图，各有用途；
-  · Stellarium 加载不看顺序（QHash 平铺读入），同星同类多号时
-    "第一个进固定字段、其余进 extras"（StarMgr.cpp addNumber），
-    排序后这一步变成确定性的：同类多个号里最小的那个进固定字段。
+Why this order:
+  * For manual checking, the four catalog numbers of one star sit together
+    (the original table is sorted by StarId), but this is a different view
+    from "ascending by catalog number"; both have their uses.
+  * Stellarium ignores the order when loading (flat QHash). When one star has
+    several numbers of the same type, "the first goes into the fixed field and
+    the rest into extras" (StarMgr.cpp addNumber). Sorting makes this
+    deterministic: the smallest number of the group lands in the fixed field.
 
-用法：
-    python reorder_extra_cross_id.py --dry-run   只看统计，不写
-    python reorder_extra_cross_id.py             备份并重排
-    python reorder_extra_cross_id.py --by-star   同时导出按星分组视图
+Usage:
+    python reorder_extra_cross_id.py --dry-run    statistics only, write nothing
+    python reorder_extra_cross_id.py              back up and reorder
+    python reorder_extra_cross_id.py --by-star    also export a by-star view
 """
 import collections
 import os
@@ -27,7 +29,7 @@ TYPE_NAMES = {1: 'Piazzi', 2: 'GC', 3: 'Boss', 4: 'BD'}
 
 
 def load(path):
-    """返回 (注释块, 列头行, [(key, 原始行, 字段)])"""
+    """Return (comment block, header line, [(key, raw line, fields)])"""
     comments, header, rows = [], None, []
     with open(path, encoding='utf-8-sig') as f:
         for line in f:
@@ -42,7 +44,7 @@ def load(path):
                 continue
             c = line.split('\t')
             if len(c) < 4:
-                raise SystemExit('列数不足：%r' % line)
+                raise SystemExit('fewer than 4 columns: %r' % line)
             sid, typ, comp, num = (int(c[0]), int(c[1]), int(c[2]), int(c[3]))
             rows.append(((TYPE_ORDER[typ], num, sid, comp), line,
                          (sid, typ, comp, num)))
@@ -56,33 +58,33 @@ def main():
     comments, header, rows = load(TSV)
     lines_before = collections.Counter(r[1] for r in rows)
     before = collections.Counter(r[2][1] for r in rows)
-    print('读入 %d 条（%s）' % (len(rows), ' '.join(
+    print('Read %d records (%s)' % (len(rows), ' '.join(
         '%s=%d' % (TYPE_NAMES[t], before[t]) for t in sorted(before))))
 
     rows.sort(key=lambda r: r[0])
     after = collections.Counter(r[2][1] for r in rows)
     if before != after:
-        raise SystemExit('行内容集合不一致，拒绝写出')
+        raise SystemExit('row content set changed; refusing to write')
     if collections.Counter(r[1] for r in rows) != lines_before:
-        raise SystemExit('逐行内容有增删，拒绝写出')
+        raise SystemExit('row-by-row content changed; refusing to write')
 
-    # 单调性（同类型内 num 非降）
+    # Monotonic check (num non-decreasing within a type)
     mono = True
     for t in sorted(TYPE_NAMES):
         nums = [r[2][3] for r in rows if r[2][1] == t]
         if any(nums[i] > nums[i + 1] for i in range(len(nums) - 1)):
             mono = False
-            print('!! 类型 %s 未单调' % TYPE_NAMES[t])
-        print('  %-6s %6d 条  %d → %d' % (TYPE_NAMES[t], len(nums), nums[0], nums[-1]))
-    print('组内按号升序:', mono)
+            print('!! type %s is not monotonic' % TYPE_NAMES[t])
+        print('  %-6s %6d rows  %d -> %d' % (TYPE_NAMES[t], len(nums), nums[0], nums[-1]))
+    print('ascending within group:', mono)
 
     if dry:
-        print('dry-run，未写盘')
+        print('dry-run, nothing written')
         return
 
     stamp = time.strftime('%Y%m%d_%H%M%S')
     shutil.copy2(TSV, TSV + '.bak_sort_' + stamp)
-    print('备份', os.path.basename(TSV + '.bak_sort_' + stamp))
+    print('backup', os.path.basename(TSV + '.bak_sort_' + stamp))
 
     out = list(comments)
     if header:
@@ -90,14 +92,14 @@ def main():
     out += [r[1] for r in rows]
     with open(TSV, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
-    print('已写出', TSV)
+    print('wrote', TSV)
 
     if by_star:
         s2 = sorted(rows, key=lambda r: (r[2][0], TYPE_ORDER[r[2][1]], r[2][3], r[2][2]))
         out2 = list(comments) + ([header] if header else []) + [r[1] for r in s2]
         with open(BY_STAR, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(out2) + '\n')
-        print('已写出按星视图', BY_STAR)
+        print('wrote by-star view', BY_STAR)
 
 
 if __name__ == '__main__':

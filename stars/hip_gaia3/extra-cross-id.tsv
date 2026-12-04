@@ -1,13 +1,14 @@
-# extra-cross-id.cat 的可编辑文本版（UTF-8）
-# 列：StarId  type  comp  num  note
-#   StarId : <=120416 时是 HIP 号，否则是 Gaia DR3 source_id
+# Editable text form of extra-cross-id.cat (UTF-8)
+# Columns: StarId  type  comp  num  note
+#   StarId : HIP number when <=120416, otherwise a Gaia DR3 source_id
 #   type   : 1=Piazzi(zone*1000+seq)  2=GC  3=Boss/PGC  4=BD((zone+90)*100000+num)
-#   comp   : 分量号，0 表示主星；1=A, 2=B ...
-#   pad    : 二进制里的保留 2 字节，重建时固定写 0，不必编辑
-#   note   : 备注，随便写，不参与生成
-# 行首 # 为注释，空行忽略。改完后运行 rebuild_extra_cross_id.bat（或 python rebuild_extra_cross_id.py）
-# 每条记录 16 字节：<QBBHI  = StarId(8) + type(1) + comp(1) + pad(2) + num(4)，LittleEndian
-# ===== 修改存档（人工/脚本主键修正记录，程序读取时忽略）=====
+#   comp   : component number, 0 = primary; 1=A, 2=B ...
+#   pad    : 2 reserved bytes in the binary file, always written as 0 on rebuild
+#   note   : free-form comment, ignored when rebuilding
+# Lines starting with # are comments; blank lines are ignored. After editing, run
+# rebuild_extra_cross_id.bat (or python rebuild_extra_cross_id.py).
+# Each record is 16 bytes: <QBBHI  = StarId(8) + type(1) + comp(1) + pad(2) + num(4), little-endian
+# ===== Change log (manual / script key-correction records, ignored by the scripts) =====
 # [2026-12-02 19:54:12] GC 9327: 34217 (HIP) -> 981452464393171200 (Gaia)  用户确认
 # [2026-12-02 19:54:12] GC 3814: 15636842053872512 (Gaia) -> 14843 (HIP)  自动:3"内唯一HIP sep=2.95"
 # [2026-12-02 19:54:12] GC 5025: 45179452477688320 (Gaia) -> 19499 (HIP)  自动:3"内唯一HIP sep=0.43"

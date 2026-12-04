@@ -1,0 +1,10 @@
+# Python interpreter for the cross-id conversion scripts.
+# The first line that points to an existing python.exe wins.
+# Leave everything commented out to auto-detect Python from the environment,
+# PATH, common install locations, or the py launcher.
+#
+# To configure manually, uncomment one line below and edit the path.
+#
+# C:\Users\<you>\AppData\Local\Programs\Python\Python312\python.exe
+# D:\Users\<you>\anaconda3\python.exe
+# C:\Users\<you>\.workbuddy\binaries\python\versions\3.13.12\python.exe
