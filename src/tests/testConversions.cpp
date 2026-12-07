@@ -468,6 +468,17 @@ void TestConversions::testRadToDMSPStr()
 	data << -M_PI			<< "-180d00'00.000\""	<< 3	<< true;
 	data << -10*M_PI/648		<< "-2d46'40.000\""	<< 3	<< true;
 
+	// seconds that round up at the shown precision carry over, and are not cut off before that
+	data << (10.+59./60.+59.7/3600.)*M_PI/180.	<< "+11°00'00\""	<< 0	<< false;
+	data << (10.+59./60.+59.95/3600.)*M_PI/180.	<< "+10°59'59.95\""	<< 2	<< false;
+	data << -(10.+59./60.+59.7/3600.)*M_PI/180.	<< "-11°00'00\""	<< 0	<< false;
+	data << (10.+59./60.+59.96/3600.)*M_PI/180.	<< "+11°00'00.0\""	<< 1	<< false;
+	data << (10.+59./60.+59.94/3600.)*M_PI/180.	<< "+10°59'59.9\""	<< 1	<< false;
+	data << -(10.+59./60.+59.96/3600.)*M_PI/180.	<< "-11°00'00.0\""	<< 1	<< false;
+	data << (10.+59./60.+59.9996/3600.)*M_PI/180.	<< "+11°00'00.000\""	<< 3	<< false;
+	data << (10.+59./60.+59.9994/3600.)*M_PI/180.	<< "+10°59'59.999\""	<< 3	<< false;
+	data << -(10.+59./60.+59.9996/3600.)*M_PI/180.	<< "-11°00'00.000\""	<< 3	<< false;
+
 	while (data.count()>=4)
 	{
 		double rad	= data.takeFirst().toDouble();
@@ -864,6 +875,10 @@ void TestConversions::testHoursToHMSStr()
 	data << "0h00m59.0s"	<< 0.016389;
 	data << "0h59m59.0s"	<< 0.999722;
 	data << "3h59m59.0s"	<< 3.999722;
+	data << "0h59m59.9s"	<< 0.999978;
+	data << "-0h30m00.0s"	<< -0.5;
+	data << "-0h00m30.0s"	<< -0.008333;
+	data << "-1h30m00.0s"	<< -1.5;
 
 	while (data.count() >= 2)
 	{
@@ -892,6 +907,8 @@ void TestConversions::testHoursToHMSStrLowPrecision()
 	data << "4h00m"	<< 3.999722;
 	data << "13h00m"	<< 12.9997;
 	data << "24h00m"	<< 23.999736;
+	data << "-0h30m"	<< -0.5;
+	data << "-1h00m"	<< -0.9999;
 
 	while (data.count() >= 2)
 	{

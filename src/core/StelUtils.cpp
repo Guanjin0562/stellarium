@@ -197,7 +197,7 @@ void radToHms(double angle, unsigned int& h, unsigned int& m, double& s)
 /*************************************************************************
  Convert an angle in radian to dms
 *************************************************************************/
-void radToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double& s)
+void radToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double& s, int precision)
 {
 	angle = std::fmod(angle,2.0*M_PI);
 	sign=true;
@@ -207,6 +207,18 @@ void radToDms(double angle, bool& sign, unsigned int& d, unsigned int& m, double
 		sign = false;
 	}
 	angle *= M_180_PI;
+
+	if (precision >= 0)
+	{
+		// Round once at the requested precision and then split, so a carry always reaches
+		// the minutes and degrees.
+		const qint64 scale = static_cast<qint64>(std::pow(10., precision));
+		const qint64 units = std::llround(angle * 3600. * static_cast<double>(scale));
+		d = static_cast<unsigned int>(units / (3600 * scale));
+		m = static_cast<unsigned int>((units / (60 * scale)) % 60);
+		s = static_cast<double>(units % (60 * scale)) / static_cast<double>(scale);
+		return;
+	}
 
 	d = static_cast<unsigned int>(angle);
 	m = static_cast<unsigned int>((angle - d)*60);
@@ -416,7 +428,8 @@ QString radToDmsPStr(const double angle, const int precision, const bool useD)
 	bool sign;
 	unsigned int d,m;
 	double s;
-	StelUtils::radToDms(angle, sign, d, m, s);
+	// Round at the shown precision, so that e.g. 59.7 seconds at precision 0 carries over instead of showing 60
+	StelUtils::radToDms(angle, sign, d, m, s, qMax(precision, 0));
 	QString str;
 	QTextStream os(&str);
 	os << (sign?'+':'-') << d << degsign;
@@ -1549,35 +1562,21 @@ QString getHoursMinutesFromJulianDay(const double julianDay)
 
 QString hoursToHmsStr(const double hours, const bool minutesOnly, const bool colonFormat)
 {
-	int h = static_cast<int>(hours);
-	double minutes = (qAbs(hours)-qAbs(double(h)))*60.;
+	// Round once at the shown precision and then split, so a carry always reaches the
+	// minutes and hours, and keep the sign of values between -1h and 0.
 	if (minutesOnly)
 	{
-		int m = qRound(minutes);
-		if (m==60)
-		{
-			h += 1;
-			m = 0;
-		}
-		QString format=colonFormat ? "%1:%2" : "%1h%2m";
-		return QString(format).arg(h).arg(m, 2, 10, QChar('0'));
+		const qint64 minutes = std::llround(qAbs(hours)*60.);
+		const QString sign = (hours<0. && minutes>0) ? "-" : "";
+		QString format=colonFormat ? "%1%2:%3" : "%1%2h%3m";
+		return QString(format).arg(sign).arg(minutes/60).arg(minutes%60, 2, 10, QChar('0'));
 	}
 	else
 	{
-		int m = static_cast<int>(minutes);
-		float s = static_cast<float>((((qAbs(hours)-qAbs(double(h)))*60.)-m)*60.);
-		if (s>59.9f)
-		{
-			m += 1;
-			s = 0.f;
-		}
-		if (m==60)
-		{
-			h += 1;
-			m = 0;
-		}
-		QString format=colonFormat ? "%1:%2:%3" : "%1h%2m%3s";
-		return QString(format).arg(h).arg(m, 2, 10, QChar('0')).arg(s, 4, 'f', 1, QChar('0'));
+		const qint64 tenths = std::llround(qAbs(hours)*36000.);
+		const QString sign = (hours<0. && tenths>0) ? "-" : "";
+		QString format=colonFormat ? "%1%2:%3:%4" : "%1%2h%3m%4s";
+		return QString(format).arg(sign).arg(tenths/36000).arg(tenths/600%60, 2, 10, QChar('0')).arg(static_cast<double>(tenths%600)/10., 4, 'f', 1, QChar('0'));
 	}
 }
 
