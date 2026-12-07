@@ -5,7 +5,7 @@
 		"epoch": "J1690.0",
 		"epoch_note": "1690/1/1",
 		"use_epoch": true,
-		"source": {"author": "Pierre Barbier", "url": "https://pbarbier.com/flamsteed/flamsteed.html#toc"},
+		"source": {"author": "Pierre Barbier", "url": "https://pbarbier.com/flamsteed/flamsteed.html"},
 		"json_author": {"name": "观津邀月_Kwantsin", "url": "https://www.zhihu.com/people/zhan-shi-ying-lu-78"},
 		"update_search_lists": false,
 		"show_names": true,
