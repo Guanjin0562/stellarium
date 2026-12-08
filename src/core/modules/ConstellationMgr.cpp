@@ -697,17 +697,15 @@ void ConstellationMgr::draw(StelCore* core)
 
 	const StelProjectorP prj = core->getProjection(StelCore::FrameJ2000);
 	StelPainter sPainter(prj);
-	//sPainter.setFont(asterFont);
-	QFont font=QGuiApplication::font();
-	font.setPixelSize(fontSize);
-	sPainter.setFont(font);
-	drawLines(sPainter, core);
 	Vec3d vel(0.);
 	if (core->getUseAberration())
 	{
 		vel = core->getAberrationVec(core->getJDE());
 	}
-	drawNames(sPainter, vel);
+	// Keep the original relative order of these layers. Constellation lines and
+	// labels are drawn later from AsterismMgr::draw() so that the final bottom-to-top
+	// order is boundaries, asterism lines, constellation lines, asterism labels,
+	// constellation labels.
 	drawArt(sPainter, vel);
 	drawBoundaries(sPainter, vel);
 	drawHulls(sPainter, vel);
@@ -716,6 +714,21 @@ void ConstellationMgr::draw(StelCore* core)
 		drawZodiac(sPainter, vel);
 		drawLunarSystem(sPainter, vel);
 	}
+}
+
+void ConstellationMgr::drawLinesLayer(StelPainter& sPainter, const StelCore* core)
+{
+	drawLines(sPainter, core);
+}
+
+void ConstellationMgr::drawNamesLayer(StelPainter& sPainter, const Vec3d& obsVelocity)
+{
+	// Asterism and constellation labels use different font sizes: restore the
+	// constellation font on the shared painter before drawing this layer.
+	QFont font=QGuiApplication::font();
+	font.setPixelSize(fontSize);
+	sPainter.setFont(font);
+	drawNames(sPainter, obsVelocity);
 }
 
 // Draw constellations art textures

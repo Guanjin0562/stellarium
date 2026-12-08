@@ -92,7 +92,8 @@ public:
 	//! as constellation objects are loaded for the required sky culture.
 	void init() override;
 
-	//! Draw constellation lines, art, names and boundaries.
+	//! Draw constellation art, boundaries, hulls and optional sky partitions.
+	//! Lines and labels are drawn from AsterismMgr::draw() to enforce the layer order.
 	void draw(StelCore* core) override;
 
 	//! Updates time-varying state for each Constellation.
@@ -102,6 +103,11 @@ public:
 	//! @param actionName the name of the action for which we want the call order
 	//! @return the value defining the order. The closer to 0 the earlier the module's action will be called
 	double getCallOrder(StelModuleActionName actionName) const override;
+
+	//! Layer entry points used by AsterismMgr::draw() to interleave constellation
+	//! lines and labels with asterism lines and labels.
+	void drawLinesLayer(StelPainter& sPainter, const StelCore* core);
+	void drawNamesLayer(StelPainter& sPainter, const Vec3d& obsVelocity);
 
 	///////////////////////////////////////////////////////////////////////////
 	// Methods defined in StelObjectModule class

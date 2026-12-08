@@ -20,6 +20,7 @@
 
 #include "AsterismMgr.hpp"
 #include "Asterism.hpp"
+#include "ConstellationMgr.hpp"
 #include "StarMgr.hpp"
 #include "StelApp.hpp"
 #include "StelProjector.hpp"
@@ -291,14 +292,26 @@ void AsterismMgr::draw(StelCore* core)
 	QFont font=QGuiApplication::font();
 	font.setPixelSize(fontSize);
 	sPainter.setFont(font);
+
+	// Bottom-to-top layer order: constellation boundaries (already drawn by
+	// ConstellationMgr::draw()), asterism lines, constellation lines,
+	// asterism labels, constellation labels.
 	drawLines(sPainter, core);
 	drawRayHelpers(sPainter, core);
+
+	ConstellationMgr* constellations = GETSTELMODULE(ConstellationMgr);
+	if (constellations)
+		constellations->drawLinesLayer(sPainter, core);
+
 	Vec3d vel(0.);
 	if (core->getUseAberration())
 	{
 		vel = core->getAberrationVec(core->getJDE());
 	}
 	drawNames(sPainter, vel);
+
+	if (constellations)
+		constellations->drawNamesLayer(sPainter, vel);
 }
 
 // Draw asterisms lines
