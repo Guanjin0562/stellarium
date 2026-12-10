@@ -93,7 +93,7 @@
 			{"name": "张宿南星", "mansion": "张", "x": 3.4, "y": 106.9, "io_degree": -15.59, "id_star": "", "HIP": [49321]},
 			{"name": "张宿东北星", "mansion": "张", "x": 4.6, "y": 100.9, "io_degree": -9.59, "id_star": "λ_Hya", "HIP": [49841]},
 			{"name": "张宿东北二星", "mansion": "张", "x": 8.5, "y": 105.3, "io_degree": -13.99, "id_star": "μ_Hya", "HIP": [51069]},
-			{"name": "张宿东星", "mansion": "张", "x": 11.6, "y": 105.1, "io_degree": -13.79, "id_star": "φ_Hya", "HIP": [52085]},
+			{"name": "张宿东星", "mansion": "张", "x": 11.6, "y": 105.1, "io_degree": -13.79, "id_star": "φ3_Hya", "HIP": [52085]},
 			{"name": "太尊", "mansion": "翼", "x": 1.2, "y": 42.9, "io_degree": 48.41, "id_star": "ψ_UMa", "HIP": [54539]},
 			{"name": "翼宿中央西星", "mansion": "翼", "x": 0, "y": 106, "io_degree": -14.69, "id_star": "α_Crt", "HIP": [53740]},
 			{"name": "轸宿西北星", "mansion": "轸", "x": 0, "y": 105.6, "io_degree": 13.69, "id_star": "γ_Crv", "HIP": [59803], "note": "赤道内外度与去极度不符，应为-14.29。"},
