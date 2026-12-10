@@ -57,21 +57,21 @@ float CustomObject::getSelectPriority(const StelCore* core) const
 	return selectPriority;
 }
 
-// 形如 "GC 25466 (6.02)"、"HIP 91262"、"Boss 4722" 的星表编号：ASCII 字母开头，
-// 紧跟空格与数字。这类串必须原样显示，不能按空格切成两段（会丢掉末尾的星等），
-// 也不能送 q_() 翻译——"GC" 在 zh_CN 里是 Galactic Centre 的缩写，会被译成"银心"。
-static bool isCatalogDesignation(const QString& s)
+// 形如 "HIP 91262"、"GC 25466 (6.02)" 的星表编号：首段是全大写缩写、紧跟数字段。
+// 这类串必须原样显示——"GC" 在 zh_CN 里是 Galactic Centre，会被译成"银心"。
+// 手工标识（"Marker 1"）首段是普通单词，不满足此条件，仍按常规路径翻译首词。
+// 注意：星表可视化的 name 由 CustomDataObject 直接原样输出，根本不经过这里。
+static bool isCapsCatalogDesignation(const QStringList& cod)
 {
-	int i = 0;
-	const int n = s.size();
-	while (i < n && s.at(i).unicode() < 128 && s.at(i).isLetter())
-		++i;
-	if (i == 0)
+	if (cod.size() < 2 || cod.at(0).size() < 2 || cod.at(1).isEmpty())
 		return false;
-	int j = i;
-	while (j < n && s.at(j) == QLatin1Char(' '))
-		++j;
-	return j > i && j < n && s.at(j).isDigit();
+
+	for (const QChar& ch : cod.at(0))
+	{
+		if (ch < QLatin1Char('A') || ch > QLatin1Char('Z'))
+			return false;
+	}
+	return cod.at(1).at(0).isDigit();
 }
 
 QString CustomObject::getNameI18n() const
@@ -79,12 +79,16 @@ QString CustomObject::getNameI18n() const
 	QString r = designation;
 	if (isMarker)
 	{
-		if (isCatalogDesignation(designation))
-			return r;
-
 		QStringList cod = designation.split(" ");
 		if (cod.count()>1)
-			r = QString("%1 %2").arg(q_(cod.at(0)), cod.at(1));
+		{
+			if (isCapsCatalogDesignation(cod))
+				return r;
+
+			// 普通标识（如 "Marker 1"）：只翻译首词，其余各段原样保留。
+			// 不能只取 cod.at(1)，否则三段以上的名字会被截断。
+			r = QString("%1 %2").arg(q_(cod.at(0)), cod.mid(1).join(" "));
+		}
 		else
 			r = q_(r);
 	}
