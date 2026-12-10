@@ -12,6 +12,7 @@ class CrossIdReview;
 class QCheckBox;
 class QLineEdit;
 class QPushButton;
+class QSpinBox;
 
 //! Dedicated title bar for the review window (larger, colour-coded).
 class CrossIdReviewTitleBar : public TitleBar
@@ -59,6 +60,7 @@ protected:
 
 private slots:
 	void onImport();
+	void onClearMapping();
 	void onSave();
 	void onReload();
 	void onHotkeysToggled(bool enabled);
@@ -66,6 +68,8 @@ private slots:
 	void onPickCatalog();
 	void onClearCatalog();
 	void onGotoCatalog();
+	void onJumpToEntry();
+	void onHelpToggled(bool checked);
 
 private:
 	CrossIdReview* plugin;
@@ -73,12 +77,16 @@ private:
 	QLineEdit* catalogEdit;
 	QLabel* catalogInfo;
 	QLabel* progressLabel;
+	QSpinBox* jumpSpin;
 	QLabel* targetLabel;
 	QLabel* mappingLabel;
 	QLabel* nameLabel;
 	QLabel* noteLabel;
 	QLabel* messageLabel;
 	QLabel* statusLabel;
+	QLabel* hintLabel;
+	QPushButton* assignButton;
+	QPushButton* saveButton;
 	QCheckBox* hotkeysBox;
 	QCheckBox* componentBox;
 };

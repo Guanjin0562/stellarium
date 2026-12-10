@@ -201,8 +201,10 @@ void CrossIdReview::init()
 	// 坐标星表：只记路径，真正索引推迟到第一次需要时（init 阶段 core 可能还没热好）
 	fallbackPath = settings->value("CrossIdReview/fallback_catalog", "").toString();
 
+	// 绑定到 bool 属性，StelAction 变成可勾选；工具栏按钮据此跟随窗口状态，
+	// 而不是每次点击自行翻转（那样窗口关着图标却可能亮着）。
 	addAction("actionShow_CrossIdReview", N_("Cross-ID Review"), N_("Show/hide review window"),
-	          this, [this]() { toggleDialog(); }, "Ctrl+Shift+K");
+	          "dialogVisible", "Ctrl+Shift+K");
 
 	// Obvious on/off control: a toolbar button in the plugins group.
 	StelGui* gui = dynamic_cast<StelGui*>(StelApp::getInstance().getGui());
@@ -225,9 +227,9 @@ void CrossIdReview::init()
 	connect(this, &CrossIdReview::entriesChanged, dialog, [this]() { dialog->refresh(); });
 	connect(this, &CrossIdReview::currentChanged, dialog, [this]() { dialog->refresh(); });
 
+	// 启动时只把数据准备好：不 findAndSelect、不移动视角。
+	// 第一次打开核查窗口时才调用 applyCurrent()，开始核查。
 	loadList();
-	if (!entries.isEmpty())
-		applyCurrent(false);
 
 	updateEventFilter();
 }
@@ -267,22 +269,45 @@ bool CrossIdReview::configureGui(bool show)
 	return true;
 }
 
+bool CrossIdReview::isDialogVisible() const
+{
+	return dialog && dialog->visible();
+}
+
 void CrossIdReview::showDialog()
 {
 	if (!dialog)
 		return;
+	const bool wasVisible = dialog->visible();
 	dialog->setVisible(true);
+	if (!wasVisible)
+	{
+		if (!reviewStarted)
+		{
+			reviewStarted = true;
+			// 首次真正打开窗口时才选中/定位当前条目。recenter=false：
+			// 只建立核查起点，视角由 F / S / D 再移动。
+			applyCurrent(false);
+		}
+		if (toolbarButton)
+			toolbarButton->setChecked(true);
+	}
 	dialog->refresh();
+}
+
+void CrossIdReview::setDialogVisible(bool visible)
+{
+	if (visible == isDialogVisible())
+		return;
+	if (visible)
+		showDialog();
+	else if (dialog)
+		dialog->close();
 }
 
 void CrossIdReview::toggleDialog()
 {
-	if (!dialog)
-		return;
-	if (dialog->visible())
-		dialog->close();
-	else
-		showDialog();
+	setDialogVisible(!isDialogVisible());
 }
 
 void CrossIdReview::setMessage(const QString& msg)
@@ -358,7 +383,25 @@ QString CrossIdReview::currentMapping() const
 {
 	if (currentIndex < 0 || currentIndex >= entries.size())
 		return QString();
-	return starIdWithComponent(entries.at(currentIndex));
+	const CrossIdReviewEntry& e = entries.at(currentIndex);
+	// 仅坐标星表模式：一个条目可能对应多个 HIP，全部显示，不改写星表。
+	if (e.catalogEntry && !e.hipIds.isEmpty())
+		return e.hipIds.join(QStringLiteral(", "));
+	return starIdWithComponent(e);
+}
+
+QString CrossIdReview::catalogModeInfo() const
+{
+	if (!catalogOnly)
+		return QString();
+	int withHip = 0;
+	for (const CrossIdReviewEntry& e : entries)
+	{
+		if (e.hasStarId)
+			++withHip;
+	}
+	return QStringLiteral("仅坐标星表模式（只读）：共 %1 条，其中 %2 条有 HIP。")
+		.arg(entries.size()).arg(withHip);
 }
 
 QString CrossIdReview::currentKeyType() const
@@ -406,6 +449,10 @@ void CrossIdReview::setHotkeysOverridden(bool enabled)
 void CrossIdReview::onDialogVisibility(bool visible)
 {
 	updateEventFilter();
+	// 窗口是唯一的真相来源：关闭后无论之前点过几次按钮，图标都必须灭掉。
+	if (toolbarButton)
+		toolbarButton->setChecked(visible);
+	emit dialogVisibleChanged(visible);
 	if (visible && dialog)
 		dialog->refresh();
 }
@@ -552,15 +599,29 @@ void CrossIdReview::loadList()
 	pendingChanges.clear();
 	archiveHeaderFound = false;
 	currentIndex = -1;
+	catalogOnly = false;
+	reviewStarted = false;
 
 	QString path = listPath;
-	if (QDir::isRelativePath(path))
+	if (!path.isEmpty() && QDir::isRelativePath(path))
 		path = StelFileMgr::findFile(path, StelFileMgr::Flags(StelFileMgr::File | StelFileMgr::Writable));
 	if (path.isEmpty() || !QFile::exists(path))
 	{
-		setMessage("映射文件未找到: " + listPath);
-		emit entriesChanged();
-		emit currentChanged();
+		// 映射文件为空 → 直接进入「仅坐标星表」模式；没有星表才报错。
+		if (!fallbackPath.isEmpty())
+		{
+			loadCatalogEntries();
+			if (catalogOnly)
+				setMessage(QStringLiteral("映射文件为空：已进入仅坐标星表模式（%1 条）").arg(entries.size()));
+			else
+				setMessage(QStringLiteral("映射文件为空，坐标星表也没有可核查条目: %1").arg(fallbackPath));
+		}
+		else
+		{
+			setMessage(path.isEmpty() ? QStringLiteral("映射文件为空：请导入映射文件或设置坐标星表")
+			                          : QStringLiteral("映射文件未找到: ") + listPath);
+		}
+		finishLoad();
 		return;
 	}
 
@@ -734,10 +795,167 @@ void CrossIdReview::loadList()
 	}
 	f.close();
 
-	currentIndex = entries.isEmpty() ? -1 : 0;
+	// 映射文件存在但没有任何数据行，也按「映射文件为空」处理。
+	if (entries.isEmpty() && !fallbackPath.isEmpty())
+	{
+		loadCatalogEntries();
+		if (catalogOnly)
+			setMessage(QStringLiteral("映射文件无数据：已进入仅坐标星表模式（%1 条）").arg(entries.size()));
+	}
 	qInfo() << "[CrossIdReview] loaded" << entries.size() << "entries from" << path;
+	finishLoad();
+}
+
+// ---------------------------------------------------------------------------
+// 仅坐标星表模式：映射文件为空时的只读核查。
+// 遍历 JSON 里所有数据表的所有条目；目标 = name + id_star（可空），
+// 当前映射 = 该条目的全部 HIP；居中只取列表里的第一个 HIP。
+// ---------------------------------------------------------------------------
+void CrossIdReview::loadCatalogEntries()
+{
+	entries.clear();
+	headerLines.clear();
+	archiveLines.clear();
+	pendingChanges.clear();
+	archiveHeaderFound = false;
+	currentIndex = -1;
+	catalogOnly = false;
+
+	if (fallbackPath.isEmpty())
+		return;
+	QFile f(fallbackPath);
+	if (!f.open(QIODevice::ReadOnly))
+	{
+		setMessage(QStringLiteral("坐标星表打不开: %1").arg(fallbackPath));
+		return;
+	}
+	const QByteArray raw = f.readAll();
+	f.close();
+	QJsonParseError err{};
+	const QJsonDocument doc = QJsonDocument::fromJson(raw, &err);
+	if (err.error != QJsonParseError::NoError || !doc.isArray())
+	{
+		setMessage(QStringLiteral("坐标星表不是合法的 JSON 数组: %1").arg(fallbackPath));
+		return;
+	}
+
+	static const QRegularExpression hipRx(QStringLiteral("(\\d+)"));
+	const QJsonArray tables = doc.array();
+	for (const QJsonValue& tv : tables)
+	{
+		if (!tv.isObject())
+			continue;
+		const QJsonObject table = tv.toObject();
+		if (!table.value(QStringLiteral("data")).isArray())
+			continue;
+		const QString tableId = table.value(QStringLiteral("id")).toString().trimmed();
+		const QJsonArray rows = table.value(QStringLiteral("data")).toArray();
+		for (const QJsonValue& rv : rows)
+		{
+			if (!rv.isObject())
+				continue;
+			const QJsonObject row = rv.toObject();
+			const QString name = row.value(QStringLiteral("name")).toString().trimmed();
+			if (name.isEmpty())
+				continue;
+			const QString idStar = row.value(QStringLiteral("id_star")).toString().trimmed();
+
+			CrossIdReviewEntry e;
+			e.catalogEntry = true;
+			e.catalogTable = tableId;
+			e.targetRaw = name;
+			e.target = idStar.isEmpty() ? name : (name + QLatin1Char(' ') + idStar);
+			e.keyType = QStringLiteral("HIP");
+			e.separator = QLatin1String("|");
+
+			// HIP 通常是数组，也可能是单个数字/字符串；全部留着显示，只用第一个居中。
+			const QJsonValue hipValue = row.value(QStringLiteral("HIP"));
+			auto addHip = [&e](const QString& text) {
+				const QRegularExpressionMatch m = hipRx.match(text);
+				if (!m.hasMatch())
+					return;
+				bool ok = false;
+				const qlonglong id = m.captured(1).toLongLong(&ok);
+				if (!ok || id <= 0)
+					return;
+				const QString s = QString::number(id);
+				if (!e.hipIds.contains(s))
+					e.hipIds.append(s);
+			};
+			if (hipValue.isArray())
+			{
+				const QJsonArray hips = hipValue.toArray();
+				for (const QJsonValue& hv : hips)
+				{
+					if (hv.isString())
+						addHip(hv.toString());
+					else if (hv.isDouble())
+						addHip(QString::number(hv.toDouble(), 'f', 0));
+				}
+			}
+			else if (hipValue.isString())
+				addHip(hipValue.toString());
+			else if (hipValue.isDouble())
+				addHip(QString::number(hipValue.toDouble(), 'f', 0));
+			if (!e.hipIds.isEmpty())
+			{
+				e.starId = e.hipIds.first().toLongLong();
+				e.hasStarId = true;
+			}
+
+			// 备注放表格来源 + 宿名/坐标，便于核对原始记录。
+			QStringList noteBits;
+			if (!tableId.isEmpty())
+				noteBits.append(QStringLiteral("表: ") + tableId);
+			const QString mansion = row.value(QStringLiteral("mansion")).toString().trimmed();
+			if (!mansion.isEmpty())
+				noteBits.append(QStringLiteral("宿: ") + mansion);
+			const QJsonValue xv = row.value(QStringLiteral("x"));
+			const QJsonValue yv = row.value(QStringLiteral("y"));
+			if (!xv.isNull() && !yv.isNull())
+			{
+				noteBits.append(QStringLiteral("坐标: ") + xv.toVariant().toString() +
+				                QLatin1String(", ") + yv.toVariant().toString());
+			}
+			e.note = noteBits.join(QStringLiteral("；"));
+			entries.append(e);
+		}
+	}
+	catalogOnly = !entries.isEmpty();
+	qInfo() << "[CrossIdReview] catalog-only mode:" << entries.size() << "entries from" << fallbackPath;
+}
+
+void CrossIdReview::finishLoad()
+{
+	currentIndex = entries.isEmpty() ? -1 : restoreCurrentIndex();
+	reviewStarted = false;
 	emit entriesChanged();
 	emit currentChanged();
+}
+
+void CrossIdReview::persistCurrentIndex()
+{
+	if (currentIndex < 0 || currentIndex >= entries.size())
+		return;
+	QSettings* settings = StelApp::getInstance().getSettings();
+	settings->setValue(QStringLiteral("CrossIdReview/last_index_path"),
+	                   catalogOnly ? fallbackPath : listPath);
+	settings->setValue(QStringLiteral("CrossIdReview/last_index"), currentIndex);
+}
+
+int CrossIdReview::restoreCurrentIndex() const
+{
+	QSettings* settings = StelApp::getInstance().getSettings();
+	const QString savedPath = settings->value(QStringLiteral("CrossIdReview/last_index_path")).toString();
+	const QString thisPath = catalogOnly ? fallbackPath : listPath;
+	if (savedPath != thisPath)
+		return 0;
+	int idx = settings->value(QStringLiteral("CrossIdReview/last_index"), 0).toInt();
+	if (idx < 0)
+		idx = 0;
+	if (idx >= entries.size())
+		idx = entries.size() - 1;
+	return idx;
 }
 
 void CrossIdReview::reloadFile()
@@ -749,7 +967,9 @@ void CrossIdReview::reloadFile()
 	loadList();
 	if (!entries.isEmpty())
 		applyCurrent(false);
-	setMessage(QString("已重新载入 %1 条映射").arg(entries.size()));
+	setMessage(catalogOnly
+		? QStringLiteral("已重新载入坐标星表 %1 条（仅坐标星表模式）").arg(entries.size())
+		: QStringLiteral("已重新载入 %1 条映射").arg(entries.size()));
 }
 
 void CrossIdReview::importFile(const QString& path)
@@ -767,6 +987,20 @@ void CrossIdReview::importFile(const QString& path)
 	if (!entries.isEmpty())
 		applyCurrent(true);
 	setMessage(QString("已导入 %1 条映射: %2").arg(entries.size()).arg(path));
+}
+
+void CrossIdReview::clearMappingFile()
+{
+	if (hasUnsavedChanges() &&
+	    QMessageBox::question(nullptr, "Cross-ID Review", "当前有未保存的修改，清除映射文件会丢弃它们。继续？",
+	                          QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
+		return;
+	listPath.clear();
+	StelApp::getInstance().getSettings()->setValue("CrossIdReview/list_path", QString());
+	loadList();
+	setMessage(catalogOnly
+		? QStringLiteral("映射文件已清除：进入仅坐标星表模式（%1 条）").arg(entries.size())
+		: QStringLiteral("映射文件已清除：请导入映射文件或设置坐标星表"));
 }
 
 void CrossIdReview::setWriteComponent(bool enabled)
@@ -788,6 +1022,11 @@ void CrossIdReview::toggleWriteComponent()
 
 void CrossIdReview::saveFile()
 {
+	if (catalogOnly)
+	{
+		setMessage(QStringLiteral("仅坐标星表模式为只读，不会修改星表文件"));
+		return;
+	}
 	if (entries.isEmpty())
 	{
 		setMessage("没有可保存的映射");
@@ -906,12 +1145,19 @@ void CrossIdReview::applyCurrent(bool recenter)
 	if (currentIndex < 0 || currentIndex >= entries.size())
 		return;
 	const CrossIdReviewEntry& e = entries.at(currentIndex);
+	persistCurrentIndex();
 
 	// 坐标星表按需载入（只有设置了路径才会真的读文件）
 	ensureFallback();
 
 	if (!e.hasStarId)
 	{
+		if (catalogOnly)
+		{
+			setMessage(QStringLiteral("%1 没有 HIP：无法居中（仅坐标星表模式为只读）").arg(e.target));
+			emit currentChanged();
+			return;
+		}
 		// 没有主键：如果挂了坐标星表，就按目标名查坐标直接标定过去，
 		// 这样也能看着星空找那颗星，而不是"视角不动"。
 		Vec3d pos;
@@ -978,6 +1224,13 @@ void CrossIdReview::applyCurrent(bool recenter)
 	}
 	else
 	{
+		if (catalogOnly)
+		{
+			setMessage(QStringLiteral("%1 -> HIP %2 在本地星表中未找到")
+			           .arg(e.target, starIdWithComponent(e)));
+			emit currentChanged();
+			return;
+		}
 		// 主键在本地星表里查不到（例如只有 Gaia 号的暗星没进 hip_gaia3）：
 		// 退一步用坐标星表定位，至少让视角落到该编号该在的地方。
 		Vec3d pos;
@@ -1014,17 +1267,34 @@ bool CrossIdReview::setFallbackCatalog(const QString& path)
 	StelApp::getInstance().getSettings()->setValue("CrossIdReview/fallback_catalog", path);
 	if (path.isEmpty())
 	{
+		if (catalogOnly)
+		{
+			entries.clear();
+			catalogOnly = false;
+			currentIndex = -1;
+			finishLoad();
+		}
 		setMessage("已清除坐标星表");
 		return true;
 	}
 	const bool ok = ensureFallback();
+	// 映射文件为空（或没有数据行）时，设置星表即切换到仅坐标星表核查。
+	if (listPath.isEmpty() || catalogOnly || entries.isEmpty())
+	{
+		loadCatalogEntries();
+		finishLoad();
+		if (!entries.isEmpty())
+			applyCurrent(true);
+	}
 	if (ok)
-		setMessage(QString("坐标星表已载入：%1 个目标%2")
+		setMessage(QString("坐标星表已载入：%1 个目标%2%3")
 		           .arg(fallbackPos.size())
-		           .arg(fallbackEpoch.isEmpty() ? QString() : QString("（历元 %1）").arg(fallbackEpoch)));
-	else
+		           .arg(fallbackEpoch.isEmpty() ? QString() : QString("（历元 %1）").arg(fallbackEpoch))
+		           .arg(catalogOnly ? QStringLiteral("；仅坐标星表模式：%1 条待核查").arg(entries.size())
+		                            : QString()));
+	else if (!catalogOnly || entries.isEmpty())
 		setMessage("坐标星表载入失败：" + path);
-	return ok;
+	return ok || catalogOnly;
 }
 
 void CrossIdReview::clearFallbackCatalog()
@@ -1036,6 +1306,14 @@ void CrossIdReview::clearFallbackCatalog()
 	fallbackText.clear();
 	fallbackEpoch.clear();
 	StelApp::getInstance().getSettings()->setValue("CrossIdReview/fallback_catalog", QString());
+	if (catalogOnly)
+	{
+		entries.clear();
+		catalogOnly = false;
+		currentIndex = -1;
+		finishLoad();
+		setMessage(QStringLiteral("已清除坐标星表，退出仅坐标星表模式"));
+	}
 }
 
 bool CrossIdReview::ensureFallback()
@@ -1229,6 +1507,13 @@ void CrossIdReview::centerOnJ2000(const Vec3d& pos)
 
 void CrossIdReview::gotoCatalogPosition()
 {
+	// 仅坐标星表模式下没有「按目标名回退到书上坐标」这一层，
+	// X / 浏览按钮等同于按当前条目的第一个 HIP 重新居中。
+	if (catalogOnly)
+	{
+		applyCurrent(true);
+		return;
+	}
 	Vec3d pos;
 	if (currentIndex < 0 || currentIndex >= entries.size())
 		return;
@@ -1244,6 +1529,18 @@ void CrossIdReview::gotoCatalogPosition()
 
 void CrossIdReview::gotoCurrent()
 {
+	applyCurrent(true);
+}
+
+void CrossIdReview::gotoEntry(int index)
+{
+	if (entries.isEmpty())
+		return;
+	if (index < 0)
+		index = 0;
+	if (index >= entries.size())
+		index = entries.size() - 1;
+	currentIndex = index;
 	applyCurrent(true);
 }
 
@@ -1267,10 +1564,10 @@ void CrossIdReview::copyCurrentStarId()
 {
 	if (currentIndex < 0 || currentIndex >= entries.size())
 		return;
-	const QString id = starIdWithComponent(entries.at(currentIndex));
+	const QString id = currentMapping();
 	if (id.isEmpty())
 	{
-		setMessage("当前条目没有 StarId 可复制");
+		setMessage("当前条目没有 HIP/Gaia 主键可复制");
 		return;
 	}
 	QGuiApplication::clipboard()->setText(id);
@@ -1323,6 +1620,11 @@ void CrossIdReview::assignSelectedStarPlain()
 //! makes the designation show up on every component of the system.
 void CrossIdReview::assignSelectedStarImpl(bool withComponent)
 {
+	if (catalogOnly)
+	{
+		setMessage(QStringLiteral("仅坐标星表模式为只读，不能回填选中星"));
+		return;
+	}
 	if (currentIndex < 0 || currentIndex >= entries.size())
 		return;
 	qlonglong id = 0;

@@ -36,11 +36,18 @@ struct CrossIdReviewEntry
 	QStringList fields;    // original columns, written back on save
 	QString separator = QLatin1String("|");
 	bool modified = false;
+	// 仅坐标星表模式：一条数据可能带多个 HIP，全部显示，但只按第一个居中。
+	bool catalogEntry = false;
+	QStringList hipIds;
+	QString catalogTable;
 };
 
 class CrossIdReview : public StelModule
 {
 	Q_OBJECT
+	// 供 actionShow_CrossIdReview 使用：动作据此变成可勾选，工具栏按钮才能
+	// 跟着窗口状态走（而不是每点一下自己翻转一次）。
+	Q_PROPERTY(bool dialogVisible READ isDialogVisible WRITE setDialogVisible NOTIFY dialogVisibleChanged)
 
 public:
 	CrossIdReview();
@@ -62,6 +69,11 @@ public:
 	//! 最近一次操作的结果说明（定位成功/未找到等），给窗口显示用。
 	QString lastStatusMessage() const { return lastMessage; }
 	QString filePath() const { return listPath; }
+	//! 工具栏按钮状态对应窗口是否可见。
+	bool isDialogVisible() const;
+	//! 映射文件为空时进入「仅坐标星表」模式（只读）。
+	bool catalogOnlyMode() const { return catalogOnly; }
+	QString catalogModeInfo() const;
 	bool hasUnsavedChanges() const;
 	bool hotkeysOverridden() const { return overrideHotkeys; }
 	//! True when pressing R writes the component letter as well (HIP 482 B).
@@ -80,6 +92,10 @@ public:
 public slots:
 	void showDialog();
 	void toggleDialog();
+	//! 供 StelAction（可勾选）调用，确保 Ctrl+Shift+K / 按钮与窗口状态一致。
+	void setDialogVisible(bool visible);
+	//! 直接跳到第 @p index 条（0 基），越界时夹到首尾。
+	void gotoEntry(int index);
 	void nextEntry();
 	void prevEntry();
 	void gotoCurrent();
@@ -93,6 +109,8 @@ public slots:
 	void saveFile();
 	void reloadFile();
 	void importFile(const QString& path);
+	//! 清空映射文件路径；若已设坐标星表则转入仅坐标星表模式。
+	void clearMappingFile();
 	void setHotkeysOverridden(bool enabled);
 	void onDialogVisibility(bool visible);
 	//! 设置并立即索引一份坐标星表（starcatalog 那种 JSON）。
@@ -104,13 +122,20 @@ public slots:
 signals:
 	void entriesChanged();
 	void currentChanged();
+	void dialogVisibleChanged(bool visible);
 
 protected:
 	bool eventFilter(QObject* obj, QEvent* ev) override;
 
 private:
 	void loadList();
+	//! 映射文件为空时，从坐标星表 JSON 的所有数据表构建只读条目。
+	void loadCatalogEntries();
+	//! 两种模式共用的收尾：恢复上次位置并通知窗口刷新。
+	void finishLoad();
 	void applyCurrent(bool recenter);
+	void persistCurrentIndex();
+	int restoreCurrentIndex() const;
 	void updateEventFilter();
 	void setMessage(const QString& msg);
 	void assignSelectedStarImpl(bool withComponent);
@@ -145,6 +170,10 @@ private:
 	QString fallbackEpoch;               // 星表历元标签，如 "J1900.0"
 	bool fallbackLoaded = false;
 	bool fallbackValid = false;
+	//! 映射文件为空、改为逐条核查坐标星表里的 HIP。
+	bool catalogOnly = false;
+	//! 第一次打开窗口时才开始核查（启动阶段只加载数据，不选星、不动视角）。
+	bool reviewStarted = false;
 
 	CrossIdReviewDialog* dialog = nullptr;
 	StelButton* toolbarButton = nullptr;

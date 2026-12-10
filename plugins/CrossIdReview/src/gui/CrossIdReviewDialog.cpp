@@ -15,6 +15,7 @@
 #include <QLineEdit>
 #include <QPushButton>
 #include <QSignalBlocker>
+#include <QSpinBox>
 #include <QVBoxLayout>
 
 CrossIdReviewDialog::CrossIdReviewDialog(CrossIdReview* plugin)
@@ -24,12 +25,16 @@ CrossIdReviewDialog::CrossIdReviewDialog(CrossIdReview* plugin)
 	, catalogEdit(nullptr)
 	, catalogInfo(nullptr)
 	, progressLabel(nullptr)
+	, jumpSpin(nullptr)
 	, targetLabel(nullptr)
 	, mappingLabel(nullptr)
 	, nameLabel(nullptr)
 	, noteLabel(nullptr)
 	, messageLabel(nullptr)
 	, statusLabel(nullptr)
+	, hintLabel(nullptr)
+	, assignButton(nullptr)
+	, saveButton(nullptr)
 	, hotkeysBox(nullptr)
 	, componentBox(nullptr)
 {
@@ -89,9 +94,12 @@ void CrossIdReviewDialog::createDialogContent()
 	fileLayout->addWidget(new QLabel("映射文件:"));
 	fileEdit = new QLineEdit();
 	fileEdit->setReadOnly(true);
+	fileEdit->setPlaceholderText(QStringLiteral("（未设置）留空则核查坐标星表"));
 	fileLayout->addWidget(fileEdit, 1);
 	QPushButton* importButton = new QPushButton("导入…");
+	QPushButton* clearMappingButton = new QPushButton("清除");
 	fileLayout->addWidget(importButton);
+	fileLayout->addWidget(clearMappingButton);
 	mainLayout->addLayout(fileLayout);
 
 	// 坐标星表：没有 HIP/Gaia 主键的条目靠它定位
@@ -111,8 +119,17 @@ void CrossIdReviewDialog::createDialogContent()
 	catalogInfo->setWordWrap(true);
 	mainLayout->addWidget(catalogInfo);
 
+	QHBoxLayout* progressLayout = new QHBoxLayout();
 	progressLabel = new QLabel();
-	mainLayout->addWidget(progressLabel);
+	progressLayout->addWidget(progressLabel, 1);
+	progressLayout->addWidget(new QLabel(QStringLiteral("跳到第几条:")));
+	jumpSpin = new QSpinBox();
+	jumpSpin->setRange(1, 1);
+	jumpSpin->setToolTip(QStringLiteral("输入条数后按回车，或点“跳转”"));
+	progressLayout->addWidget(jumpSpin);
+	QPushButton* jumpButton = new QPushButton(QStringLiteral("跳转"));
+	progressLayout->addWidget(jumpButton);
+	mainLayout->addLayout(progressLayout);
 
 	// Current entry
 	QGridLayout* info = new QGridLayout();
@@ -163,8 +180,8 @@ void CrossIdReviewDialog::createDialogContent()
 
 	QHBoxLayout* editLayout = new QHBoxLayout();
 	QPushButton* copyButton = new QPushButton("复制主键 (C)");
-	QPushButton* assignButton = new QPushButton("用选中星覆盖/填入 (R)");
-	QPushButton* saveButton = new QPushButton("保存 (Ctrl+S)");
+	assignButton = new QPushButton("用选中星覆盖/填入 (R)");
+	saveButton = new QPushButton("保存 (Ctrl+S)");
 	QPushButton* reloadButton = new QPushButton("重载 (L)");
 	editLayout->addWidget(copyButton);
 	editLayout->addWidget(assignButton);
@@ -180,34 +197,33 @@ void CrossIdReviewDialog::createDialogContent()
 	componentBox->setChecked(plugin->writeComponentEnabled());
 	mainLayout->addWidget(componentBox);
 
-	QLabel* hint = new QLabel(
-		"用法：导入「目标编号 | HIP/Gaia 主键 | 键类型 | 分量 | 备注」映射表（| 或 Tab 分隔）；"
-		"也支持带表头的 CSV（自动按列名识别，列顺序不限）。\n"
-		"分量列可空（整颗/主星）或 A/B/C…；双星两分量共用同一 HIP 时，靠它区分是改哪一颗。\n"
-		"插件按主键逐条居中，星名显示在本窗口。\n"
-		"发现对应错误时，先在星空里点选正确的恒星，再按 R 覆盖当前条目：\n"
-		"  · 开关勾选「写入分量」→ 写成 HIP 482 B，只挂在该分量上（Gaia 键自动忽略分量）；\n"
-		"  · 开关取消 → 只写 HIP 482，整颗恒星的每个分量都会显示这个编号；\n"
-		"  · 临时想不带分量：按 G，只对当前条目生效，不改开关。T 键切换开关。\n"
-		"主键为空的条目：若已设「坐标星表」，自动跳到该编号的书上位置；否则视角不动，"
-		"手动找到星并选中后按 R 即可填入。最后按 Ctrl+S 保存。\n"
-		"若在主键为空（或主键在本地星表里查不到）时也想先跳到该编号该在的位置，"
-		"用上面的「坐标星表」选一份 starcatalog JSON（如 Western_catalogs/Boss1900_calibrated.json）："
-		"插件按 SearchDialog 导入星表的同一套规则解析 x/y 与 epoch，把视角标定到该坐标；"
-		"随时按 X 可退回该编号的星表坐标。\n"
-		"单键定义：W/A 上一条，S/D 下一条，F 重新居中当前条，C 复制当前条目主键，"
-		"R 按开关覆盖/填入，G 不带分量填入，T 切换带不带分量，X 跳到星表坐标，L 重载文件，O 显示/隐藏本窗口。\n"
-		"关闭窗口会自动释放这些单键；重新打开请用 Ctrl+Shift+K 或工具栏按钮。\n"
-		"每次保存都会把你改过的条目追加到文件末尾的「修改存档」区（# 开头，读取时忽略），便于回溯。");
-	hint->setWordWrap(true);
-	mainLayout->addWidget(hint);
+	// 用法默认折叠，避免占掉大半个窗口。
+	QPushButton* helpButton = new QPushButton(QStringLiteral("▸ 用法与快捷键"));
+	helpButton->setCheckable(true);
+	helpButton->setToolTip(QStringLiteral("展开/收起用法说明"));
+	mainLayout->addWidget(helpButton);
+	hintLabel = new QLabel(
+		"映射模式：导入「目标编号 | HIP/Gaia 主键 | 键类型 | 分量 | 备注」映射表（| 或 Tab 分隔），"
+		"也支持带表头的 CSV。分量列可空或 A/B/C…；双星共用 HIP 时靠它区分。\n"
+		"仅坐标星表模式：映射文件留空、只选坐标星表，则逐条核查星表里所有条目的 HIP；只读，不会写回文件。\n"
+		"发现映射错误时，先在星空点选正确恒星，再按 R 覆盖（G 临时不带分量，T 切换开关），Ctrl+S 保存。\n"
+		"坐标星表可用于主键为空时按书上坐标定位；X 随时跳到星表坐标。\n"
+		"快捷键：W/A 上一条，S/D 下一条，F 居中，C 复制主键，L 重载，O 显示/隐藏窗口。"
+		"关闭窗口自动释放单键；Ctrl+Shift+K 或工具栏按钮可重新打开。");
+	hintLabel->setWordWrap(true);
+	hintLabel->setVisible(false);
+	mainLayout->addWidget(hintLabel);
 
 	connect(importButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onImport);
+	connect(clearMappingButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onClearMapping);
 	connect(pickCatalogButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onPickCatalog);
 	connect(clearCatalogButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onClearCatalog);
 	connect(gotoCatButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onGotoCatalog);
 	connect(saveButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onSave);
 	connect(reloadButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onReload);
+	connect(jumpButton, &QPushButton::clicked, this, &CrossIdReviewDialog::onJumpToEntry);
+	connect(jumpSpin, &QSpinBox::editingFinished, this, &CrossIdReviewDialog::onJumpToEntry);
+	connect(helpButton, &QPushButton::toggled, this, &CrossIdReviewDialog::onHelpToggled);
 	connect(prevButton, &QPushButton::clicked, plugin, &CrossIdReview::prevEntry);
 	connect(nextButton, &QPushButton::clicked, plugin, &CrossIdReview::nextEntry);
 	connect(gotoButton, &QPushButton::clicked, plugin, &CrossIdReview::gotoCurrent);
@@ -227,6 +243,7 @@ void CrossIdReviewDialog::refresh()
 	const QString path = plugin->filePath();
 	fileEdit->setText(path);
 
+	const bool catalogMode = plugin->catalogOnlyMode();
 	if (catalogEdit && catalogInfo)
 	{
 		const QString cat = plugin->fallbackCatalogPath();
@@ -235,6 +252,8 @@ void CrossIdReviewDialog::refresh()
 		const QString ep = plugin->fallbackCatalogEpoch();
 		if (cat.isEmpty())
 			catalogInfo->setText("坐标星表未设置：没有主键的条目视角不动（按 X 无反应）。");
+		else if (catalogMode)
+			catalogInfo->setText(plugin->catalogModeInfo());
 		else if (n <= 0)
 			catalogInfo->setText(QString("坐标星表读取失败或为空：%1").arg(cat));
 		else
@@ -244,18 +263,35 @@ void CrossIdReviewDialog::refresh()
 				.arg(plugin->currentHasFallbackPosition() ? "在星表中有坐标" : "不在星表中"));
 	}
 	progressLabel->setText(QString("进度: %1 / %2")
-	                       .arg(plugin->currentIndexValue() + 1)
+	                       .arg(plugin->entryCount() > 0 ? plugin->currentIndexValue() + 1 : 0)
 	                       .arg(plugin->entryCount()));
+	if (jumpSpin)
+	{
+		const QSignalBlocker block(jumpSpin);
+		jumpSpin->setRange(1, qMax(1, plugin->entryCount()));
+		jumpSpin->setValue(qMax(1, plugin->currentIndexValue() + 1));
+	}
 	targetLabel->setText(plugin->currentTarget());
 	const QString mapping = plugin->currentMapping();
 	mappingLabel->setText(mapping.isEmpty()
-	                      ? QString("(空) — 已跳到星表坐标；选中该星后按 R 填入")
+	                      ? (catalogMode ? QStringLiteral("(无 HIP)")
+	                                     : QStringLiteral("(空) — 已跳到星表坐标；选中该星后按 R 填入"))
 	                      : QString("%1 %2").arg(plugin->currentKeyType(), mapping));
 	nameLabel->setText(plugin->currentStarName());
 	noteLabel->setText(plugin->currentNote());
-	statusLabel->setText(QString("%1 · 写入模式：%2")
-		.arg(plugin->hasUnsavedChanges() ? "有未保存的修改，按 Ctrl+S 保存" : "无未保存修改",
-		     plugin->writeComponentEnabled() ? "带分量（T 切换）" : "不带分量（T 切换）"));
+	statusLabel->setText(catalogMode
+		? QStringLiteral("仅坐标星表模式（只读）· 不修改星表文件")
+		: QString("%1 · 写入模式：%2")
+			.arg(plugin->hasUnsavedChanges() ? "有未保存的修改，按 Ctrl+S 保存" : "无未保存修改",
+			     plugin->writeComponentEnabled() ? "带分量（T 切换）" : "不带分量（T 切换）"));
+	if (assignButton)
+		assignButton->setEnabled(!catalogMode && plugin->entryCount() > 0);
+	if (saveButton)
+		saveButton->setEnabled(!catalogMode && plugin->entryCount() > 0);
+	if (jumpSpin)
+		jumpSpin->setEnabled(plugin->entryCount() > 0);
+	if (componentBox)
+		componentBox->setEnabled(!catalogMode);
 	if (messageLabel)
 		messageLabel->setText(plugin->lastStatusMessage());
 	if (hotkeysBox)
@@ -281,6 +317,12 @@ void CrossIdReviewDialog::onImport()
 		plugin->importFile(path);
 		refresh();
 	}
+}
+
+void CrossIdReviewDialog::onClearMapping()
+{
+	plugin->clearMappingFile();
+	refresh();
 }
 
 void CrossIdReviewDialog::onSave()
@@ -349,4 +391,24 @@ void CrossIdReviewDialog::onGotoCatalog()
 {
 	plugin->gotoCatalogPosition();
 	refresh();
+}
+
+void CrossIdReviewDialog::onJumpToEntry()
+{
+	if (!jumpSpin || !plugin)
+		return;
+	// 窗口刚打开时 refresh() 会把 spin 同步成当前条，editingFinished 不应重复居中。
+	if (jumpSpin->value() == plugin->currentIndexValue() + 1)
+		return;
+	plugin->gotoEntry(jumpSpin->value() - 1);
+	refresh();
+}
+
+void CrossIdReviewDialog::onHelpToggled(bool checked)
+{
+	if (hintLabel)
+		hintLabel->setVisible(checked);
+	if (auto* button = qobject_cast<QPushButton*>(sender()))
+		button->setText(checked ? QStringLiteral("▾ 用法与快捷键")
+		                        : QStringLiteral("▸ 用法与快捷键"));
 }
