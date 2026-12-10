@@ -205,7 +205,44 @@ void StelSkyCultureSkyPartition::update(double deltaTime)
 	static StelCore *core=StelApp::getInstance().getCore();
 	static SolarSystem *solSys=GETSTELMODULE(SolarSystem);
 	eclObl = solSys->getEarth()->getRotObliquity(core->getJDE());
+	// The cultural offset is needed by the object info panel even if the partition lines are not drawn,
+	// therefore it must not be computed in draw() only.
+	updateOffsetFromAries();
 	centerLine->update(deltaTime);
+}
+
+// Compute the shift between the zero point of the coordinate axis (ecliptic longitude or RA of date)
+// and the zero point of the cultural scale.
+void StelSkyCultureSkyPartition::updateOffsetFromAries()
+{
+	static StelCore *core=StelApp::getInstance().getCore();
+	static StarMgr *starMgr=GETSTELMODULE(StarMgr);
+
+	// A direct offset given in the JSON file has priority.
+	if (!std::isnan(customOffset))
+	{
+		offsetFromAries = customOffset;
+		return;
+	}
+	// Only a single link star can define a shifted scale. Star-defined (Chinese mansions) or
+	// purely partition-based systems start at 0.
+	if (linkStars.length()!=1)
+		return;
+	const StelObjectP star=starMgr->searchHP(linkStars.first());
+	if (star.isNull())
+		return;
+
+	Vec3d pos=star->getEquinoxEquatorialPosAuto(core);
+	double ra, dec;
+	StelUtils::rectToSphe(&ra, &dec, pos);
+	if (frameType==StelCore::FrameObservercentricEclipticOfDate)
+	{
+		double lambda, beta;
+		StelUtils::equToEcl(ra, dec, eclObl, &lambda, &beta);
+		offsetFromAries=lambda*M_180_PI-offset;
+	}
+	else
+		offsetFromAries=ra*M_180_PI-offset;
 }
 
 
@@ -226,26 +263,7 @@ void StelSkyCultureSkyPartition::draw(StelPainter& sPainter, const Vec3d &obsVel
 	const float screenScale = prj->getDevicePixelsPerPixel();
 
 	// If defined, find the necessary shift from single linkStar and offset, or use custom offset
-	if (!std::isnan(customOffset))
-	{
-		offsetFromAries = customOffset;
-	}
-	else if (linkStars.length()==1)
-	{
-		const StelObjectP star=starMgr->searchHP(linkStars.first());
-		Vec3d pos=star->getEquinoxEquatorialPosAuto(core);
-		double ra, dec;
-		StelUtils::rectToSphe(&ra, &dec, pos);
-		if (frameType==StelCore::FrameObservercentricEclipticOfDate)
-		{
-			double lambda, beta;
-			Vec3d eclPos;
-			StelUtils::equToEcl(ra, dec, eclObl, &lambda, &beta);
-			offsetFromAries=lambda*M_180_PI-offset;
-		}
-		else
-			offsetFromAries=ra*M_180_PI-offset;
-	}
+	updateOffsetFromAries();
 
 
 	if (linkStars.length()>1)
@@ -653,7 +671,9 @@ QString StelSkyCultureSkyPartition::getLongitudeCoordinate(Vec3d &eqPos, bool na
 		{
 			// Equatorial system defined by partitions (e.g., Chinese Jupiter Stations)
 			const double widthOfSign=(360./partitions.at(0));
-			int sign=int(floor(raDeg/widthOfSign));
+			// Like in the ecliptical branch, the cultural zero point (start_offset or link star) must be applied.
+			const double cultureRa=StelUtils::fmodpos(raDeg-offsetFromAries, 360.); // degrees from zero point of cultural scale
+			int sign=int(floor(cultureRa/widthOfSign));
 			sign=StelUtils::imod(sign, partitions.at(0)); // ensure within range
 			
 			if (narration)

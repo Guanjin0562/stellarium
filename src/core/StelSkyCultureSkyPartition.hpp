@@ -165,6 +165,10 @@ public:
 private:
 	void drawCap(StelPainter &sPainter, const SphericalCap& viewPortSphericalCap, double latDeg) const;
 	void drawMansionCap(StelPainter &sPainter, const SphericalCap& viewPortSphericalCap, double latDeg, double lon1, double lon2) const;
+	//! Compute the shift between the zero point of the coordinate axis and the zero point of the cultural scale
+	//! (from "start_offset", or from a single "link" star). Also required by getLongitudeCoordinate(),
+	//! which is why it runs in update() and not only when the partitions are drawn.
+	void updateOffsetFromAries();
 	//void drawLabels(StelPainter &sPainter) const;
 
 	StelCore::FrameType frameType;         //!< Useful seem only: FrameObservercentricEclipticOfDate (e.g. Zodiac), FrameEquinoxEqu (e.g. Chin. Lunar Mansions)
