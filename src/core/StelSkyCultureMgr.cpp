@@ -384,6 +384,8 @@ void StelSkyCultureMgr::init()
 	if (defaultSkyCultureID=="western") // switch to new Sky Culture ID
 		defaultSkyCultureID = "modern";
 	setCurrentSkyCultureID(defaultSkyCultureID);
+	// Reload the current sky culture
+	addAction("actionShow_SkyCulture_Reload", N_("Miscellaneous"), N_("Reload sky cultures"), this, "reloadSkyCulture()", "Ctrl+Alt+I");
 }
 
 void StelSkyCultureMgr::reloadSkyCulture()
@@ -770,7 +772,7 @@ QMap<QString, QString> StelSkyCultureMgr::getDirToI18Map(void) const
 	return dirToTranslationMap;
 }
 
-std::vector<std::pair<QString, QString>> StelSkyCultureMgr::getConstellationsDescriptions(QString consSection) const
+std::vector<std::pair<QString, QString>> StelSkyCultureMgr::getConstellationOrAsterismDescriptions(QString consSection) const
 {
 	//qDebug() << "StelSkyCultureMgr::getConstellationsDescriptions: dissecting:" << consSection;
 	static const QRegularExpression startWithL5Section("^#####[^#]");
@@ -811,45 +813,6 @@ std::vector<std::pair<QString, QString>> StelSkyCultureMgr::getConstellationsDes
 	return descrMap;
 }
 
-std::vector<std::pair<QString, QString>> StelSkyCultureMgr::getAsterismsDescriptions(QString asterSection) const
-{
-	static const QRegularExpression startWithL5Section("^#####[^#]");
-	asterSection = asterSection.trimmed();
-	if (!asterSection.contains(startWithL5Section))
-	{
-		qDebug() << "StelSkyCultureMgr::getAsterismsDescriptions: bad format:" << asterSection;
-		return {};
-	}
-
-	static const QRegularExpression l5SectionNamePat("^[ \t]*#####[ \t]*([^#\n][^\n]*)$",
-	                                          QRegularExpression::MultilineOption);
-	std::vector<std::pair<QString/*asterism*/, QString/*description*/>> descrMap;
-	QString prevSectionName;
-	qsizetype prevBodyStartPos = -1;
-	for (auto it = l5SectionNamePat.globalMatch(asterSection); it.hasNext(); )
-	{
-		const auto match = it.next();
-		const auto sectionName = match.captured(1).trimmed();
-		const auto nameStartPos = match.capturedStart(0);
-		const auto bodyStartPos = match.capturedEnd(0);
-		if (!prevSectionName.isEmpty())
-		{
-			const auto sectionText = asterSection.mid(prevBodyStartPos, nameStartPos - prevBodyStartPos);
-			if (!sectionText.isEmpty())
-				descrMap.push_back({prevSectionName, sectionText});
-		}
-		prevBodyStartPos = bodyStartPos;
-		prevSectionName = sectionName;
-	}
-	if (prevBodyStartPos >= 0)
-	{
-		const auto sectionText = asterSection.mid(prevBodyStartPos);
-		if (!sectionText.isEmpty())
-			descrMap.push_back({prevSectionName, sectionText});
-	}
-	return descrMap;
-}
-
 QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown, const QString& sectionName,
                                                         const qsizetype bodyStartPos, const qsizetype bodyEndPos,
                                                         const StelTranslator& trans)
@@ -865,7 +828,7 @@ QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown,
 		// Legacy way of translating the whole Constellations section didn't work.
 		// Now try the correct way: split the section into descriptions of individual
 		// constellations and translate each of them.
-		const auto map = getConstellationsDescriptions(textEng);
+		const auto map = getConstellationOrAsterismDescriptions(textEng);
 		if (map.empty()) return markdownToHTML(textEng);
 		const auto cMgr = GETSTELMODULE(ConstellationMgr);
 		for (const auto& entry : map)
@@ -877,7 +840,7 @@ QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown,
 			textTr += markdownToHTML(trans.qtranslate(entry.second.trimmed()));
 
 			if (cons)
-				reinterpret_cast<Constellation *>(cons.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
+				static_cast<Constellation *>(cons.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
 			else
 				qDebug() << "convertMarkdownLevel2Section: cons not found: " << consName;
 		}
@@ -886,21 +849,49 @@ QString StelSkyCultureMgr::convertMarkdownLevel2Section(const QString& markdown,
 
 	if (textTr.isEmpty() && sectionName == "Asterisms")
 	{
-		const auto map = getAsterismsDescriptions(textEng);
+		// Split the section into descriptions of individual asterisms and translate each of them.
+		// Headings in description.md are English, but the objects may live in either the
+		// asterisms[] or constellations[] array (e.g. chinese_illustration keeps the three
+		// enclosures in constellations[]), and their names may be stored as english/native/
+		// pronounce/transliteration/abbreviation or as an already translated string.
+		// Try all of them so narration is attached regardless of culture data layout and
+		// of how far the star-culture translation catalogues have progressed.
+		const auto map = getConstellationOrAsterismDescriptions(textEng);
 		if (map.empty()) return markdownToHTML(textEng);
-		const auto aMgr = GETSTELMODULE(AsterismMgr);
+
+		auto* const aMgr = GETSTELMODULE(AsterismMgr);
+		auto* const cMgr = GETSTELMODULE(ConstellationMgr);
 		for (const auto& entry : map)
 		{
-			const auto asterEngName = entry.first;
-			const auto aster = aMgr->searchByNameI18n(asterEngName);
-			const auto asterName = aster ? aster->getNameI18n().trimmed() : asterEngName;
-			textTr += "<h4>" + asterName + "</h4>\n";
-			textTr += markdownToHTML(trans.qtranslate(entry.second.trimmed()));
+			const auto heading = entry.first;
+			const auto narration = trans.qtranslate(entry.second.trimmed());
 
-			if (aster)
-				reinterpret_cast<Asterism *>(aster.data())->setNarration(trans.qtranslate(entry.second.trimmed()));
+			StelObjectP target;
+			// 1) Asterism by its fixed, language-independent name fields.
+			target = aMgr->searchByName(heading);
+			// 2) Asterism by i18n name: raw heading first, then the translated heading.
+			//    Covers cultures whose headings have no translation yet (fallback=English)
+			//    as well as cultures whose headings were translated later.
+			if (!target) target = aMgr->searchByNameI18n(heading);
+			if (!target) target = aMgr->searchByNameI18n(trans.qtranslate(heading));
+			// 3) Constellation fallback: some cultures file their "asterisms" under constellations[].
+			if (!target) target = cMgr->searchByName(heading);
+			if (!target) target = cMgr->searchByNameI18n(heading);
+			if (!target) target = cMgr->searchByNameI18n(trans.qtranslate(heading));
+
+			const auto objName = target ? target->getNameI18n().trimmed() : heading;
+			textTr += "<h4>" + objName + "</h4>\n";
+			textTr += markdownToHTML(narration);
+
+			if (target)
+			{
+				if (target->getType()==Asterism::ASTERISM_TYPE)
+					static_cast<Asterism*>(target.data())->setNarration(narration);
+				else if (target->getType()==Constellation::CONSTELLATION_TYPE)
+					static_cast<Constellation*>(target.data())->setNarration(narration);
+			}
 			else
-				qDebug() << "convertMarkdownLevel2Section: asterism not found: " << asterName;
+				qDebug() << "convertMarkdownLevel2Section: asterism/constellation not found:" << heading;
 		}
 		return textTr;
 	}
@@ -1792,7 +1783,6 @@ void StelSkyCultureMgr::analyzeScreenLabel() const
 		{ QChar::DirPDI  , "22 DirPDI" }
 	};
 	static const QMap <QChar::Decomposition, QString> charDecompositionMap = {
-
 		{ QChar::NoDecomposition, " 0 NoDecomposition" },
 		{ QChar::Canonical      , " 1 Canonical      " },
 		{ QChar::Circle         , " 8 Circle         " },

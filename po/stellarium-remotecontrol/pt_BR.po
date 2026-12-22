@@ -4,9 +4,10 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Tiago <tiago.henrique.cco@gmail.com>, 2022
 # Matheus Machado <correioimperial@mail.com>, 2022
-# cardinot <mcardinot@gmail.com>, 2024
+# Tiago <tiago.henrique.cco@gmail.com>, 2026
+# cardinot <mcardinot@gmail.com>, 2026
+# Noboru Sakabe <noborujs@gmail.com>, 2026
 # Djhodison, 2026
 # 
 #, fuzzy
@@ -14,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: stellarium-remotecontrol\n"
 "Report-Msgid-Bugs-To: stellarium@googlegroups.com\n"
-"POT-Creation-Date: 2026-09-07 19:13+0700\n"
+"POT-Creation-Date: 2026-12-11 21:46+0700\n"
 "PO-Revision-Date: 2022-10-05 14:25+0000\n"
 "Last-Translator: Djhodison, 2026\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/stellarium/teams/80998/pt_BR/)\n"
@@ -26,7 +27,7 @@ msgstr ""
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:60
 msgid "Could not retrieve action list"
-msgstr "Não foi possível recuperar a lista de ações"
+msgstr "Não foi possível obter a lista de ações"
 
 #: plugins/RemoteControl/webroot/js/api/actions.js:88
 msgid "Action '%1' not accepted by server: "
@@ -37,29 +38,33 @@ msgid "Error sending action '%1' to server: "
 msgstr "Erro ao enviar a ação '%1' para o servidor:"
 
 #: plugins/RemoteControl/webroot/js/api/location.js:33
-#: plugins/RemoteControl/webroot/js/api/location.js:61
+#: plugins/RemoteControl/webroot/js/api/location.js:76
 #: plugins/RemoteControl/webroot/js/api/search.js:381
 msgid "Error performing search"
 msgstr "Erro ao realizar a pesquisa"
 
-#: plugins/RemoteControl/webroot/js/api/location.js:125
-msgid "Could not retrieve region list"
-msgstr "Não foi possível recuperar a lista de regiões"
+#: plugins/RemoteControl/webroot/js/api/location.js:157
+msgid "Could not retrieve location list"
+msgstr "Não foi possível obter a lista de localidades"
 
-#: plugins/RemoteControl/webroot/js/api/location.js:138
+#: plugins/RemoteControl/webroot/js/api/location.js:196
+msgid "Could not retrieve region list"
+msgstr "Não foi possível obter a lista de regiões"
+
+#: plugins/RemoteControl/webroot/js/api/location.js:220
 msgid "Could not retrieve planet list"
-msgstr "Não foi possível recuperar a lista de planetas"
+msgstr "Não foi possível obter a lista de planetas"
 
 #: plugins/RemoteControl/webroot/js/api/properties.js:28
 msgid "Could not retrieve property list"
-msgstr "Não foi possível recuperar a lista de propriedades"
+msgstr "Não foi possível obter a lista de propriedades"
 
-#: plugins/RemoteControl/webroot/js/api/properties.js:89
-#: plugins/RemoteControl/webroot/js/api/properties.js:110
+#: plugins/RemoteControl/webroot/js/api/properties.js:96
+#: plugins/RemoteControl/webroot/js/api/properties.js:117
 msgid "Property '%1' not accepted by server: "
 msgstr "A propriedade '%1' não foi aceita pelo servidor:"
 
-#: plugins/RemoteControl/webroot/js/api/properties.js:96
+#: plugins/RemoteControl/webroot/js/api/properties.js:103
 msgid "Error sending property '%1' to server: "
 msgstr "Erro ao enviar a propriedade '%1' para o servidor:"
 
@@ -69,7 +74,7 @@ msgstr "Erro ao enviar o comando para o servidor:"
 
 #: plugins/RemoteControl/webroot/js/api/scripts.js:27
 msgid "Could not retrieve script list"
-msgstr "Não foi possível recuperar a lista de scripts"
+msgstr "Não foi possível obter a lista de scripts"
 
 #: plugins/RemoteControl/webroot/js/api/search.js:35
 msgid "querying"
@@ -97,16 +102,26 @@ msgstr "aguardando"
 
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:38
 msgid "Could not retrieve projection list"
-msgstr "Não foi possível recuperar a lista de projeções"
+msgstr "Não foi possível obter a lista de projeções"
 
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:51
 #: plugins/RemoteControl/webroot/js/api/viewoptions.js:64
 msgid "Could not retrieve landscape list"
-msgstr "Não foi possível recuperar a lista de paisagens"
+msgstr "Não foi possível obter a lista de paisagens"
+
+#: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:138
+msgid "No object selected. Please select an object in Stellarium first."
+msgstr ""
+"Nenhum objeto selecionado. Selecione um objeto no Stellarium primeiro."
+
+#: plugins/RemoteControl/webroot/js/plugins/archaeolines.js:148
+msgid "Could not extract the requested coordinate from the selected object."
+msgstr ""
+"Não foi possível extrair a coordenada solicitada do objeto selecionado."
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:22
-#: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1184
-#: index.html:1260 tablet7in.html:1261 tablet7in.html:1330
+#: plugins/RemoteControl/webroot/js/ui/scripts.js:242 index.html:1767
+#: index.html:2786 tablet7in.html:2415 tablet7in.html:2484
 msgid "-none-"
 msgstr "-nenhum-"
 
@@ -116,9 +131,10 @@ msgstr "(Carregando no momento: %1)"
 
 #: plugins/RemoteControl/webroot/js/plugins/scenery3d.js:71
 msgid "Could not retrieve Scenery3d list"
-msgstr "Não foi possível recuperar a lista do Scenery3d"
+msgstr "Não foi possível obter a lista do Scenery3d"
 
-#: plugins/RemoteControl/webroot/js/ui/actions.js:170 tablet7in.html:1242
+#: plugins/RemoteControl/webroot/js/ui/actions.js:170 index.html:1746
+#: tablet7in.html:2007
 msgid "Search actions..."
 msgstr "Pesquisar ações..."
 
@@ -134,25 +150,25 @@ msgstr "desligado"
 
 #: plugins/RemoteControl/webroot/js/ui/combobox.js:58
 msgid "Show All Items"
-msgstr "Mostrar Todos os Itens"
+msgstr "Exibir todos os itens"
 
 #: plugins/RemoteControl/webroot/js/ui/combobox.js:124
 msgid "Input did not match any item"
 msgstr "A entrada não corresponde a nenhum item"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:597
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1820
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1819
 msgid "No action"
 msgstr "Nenhuma ação"
 
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:710
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2065
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2072
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2092
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2299
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2064
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2071
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2091
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2298
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2405
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2406
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2407
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2408
 msgid "No controller connected"
 msgstr "Nenhum controle conectado"
 
@@ -168,8 +184,8 @@ msgstr "Vibração não compatível com este dispositivo/navegador"
 msgid "Warning: This profile was created for a different controller type."
 msgstr "Aviso: este perfil foi criado para um tipo diferente de controle."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:1355
-#: tablet7in.html:1424
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1251 index.html:4241
+#: tablet7in.html:2577
 msgid "centered"
 msgstr "centralizado"
 
@@ -217,188 +233,193 @@ msgstr "médio"
 msgid "slow"
 msgstr "lento"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1579 index.html:1316
-#: tablet7in.html:1385
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1578 index.html:4202
+#: tablet7in.html:2538
 msgid "No devices connected"
 msgstr "Nenhum dispositivo conectado"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1778
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1777
 msgid "Connect a controller to customize buttons"
 msgstr "Conecte um controle para personalizar os botões"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1848
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1847
 msgid "Button %1 mapped to %2"
 msgstr "Botão %1 mapeado para %2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1879
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1878
 msgid "Please connect a controller first"
 msgstr "Por favor, conecte um controle primeiro"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1892
 msgid "Calibrating..."
 msgstr "Calibrando..."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1894
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1893
 msgid "Move both joysticks in circles, then press any button to finish"
 msgstr ""
 "Mova os dois joysticks em círculos e pressione qualquer botão para concluir"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1943
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1949
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975 index.html:1394
-#: tablet7in.html:1463
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1942
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1948
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1974 index.html:4280
+#: tablet7in.html:2616
 msgid "Calibrate"
 msgstr "Calibrar"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
 msgid "Calibration complete! "
 msgstr "Calibração concluída!"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1976
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1975
 msgid " samples collected."
 msgstr "amostras coletadas."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1986
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1985
 msgid "Calibrating... Collected %1 samples"
 msgstr "Calibrando... %1 amostras coletadas"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1988
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1987
 msgid "Move joysticks in circles, press any button to finish"
 msgstr ""
 "Mova os joysticks em círculos e pressione qualquer botão para concluir"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1993
 msgid "Left X offset:"
 msgstr "Deslocamento X esquerdo:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1994
 msgid "Left Y offset:"
 msgstr "Deslocamento Y esquerdo:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1995
 msgid "Right X offset:"
 msgstr "Deslocamento X direito:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1997
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:1996
 msgid "Right Y offset:"
 msgstr "Deslocamento Y direito:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2001
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2000
 msgid "Not calibrated"
 msgstr "Não calibrado"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2014
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2013
 msgid "Calibration reset for "
 msgstr "Calibração redefinida para"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2063
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2062
 msgid "Button mappings reset to defaults for "
 msgstr "Mapeamento de botões restaurado para o padrão de"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2086
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2085
 msgid "Profile exported: "
 msgstr "Perfil exportado:"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2103
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2102
 msgid "Profile imported successfully for "
 msgstr "Perfil importado com sucesso para"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2105
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2104
 msgid "Failed to import profile"
 msgstr "Falha ao importar o perfil"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2109
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2108
 msgid "Invalid profile file"
 msgstr "Arquivo de perfil inválido"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2183
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2277
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
 msgid "Vibration feedback enabled"
 msgstr "Feedback de vibração ativado"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2297
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2182
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2276
+msgid "Vibration feedback disabled"
+msgstr "Resposta tátil desativada"
+
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2296
 msgid "Button mappings saved for "
 msgstr "Mapeamento de botões salvo para"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2321
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2320
 msgid "Scanning..."
 msgstr "Procurando..."
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
 msgid "Found "
 msgstr "Encontrado"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2351
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2356
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2350
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2355
 msgid " controller(s)"
 msgstr "controle(s)"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2358
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2357
 msgid "No controllers found. Please connect a controller and try again."
 msgstr ""
 "Nenhum controle encontrado. Por favor, conecte um controle e tente "
 "novamente."
 
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2413
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2414
 #: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2415
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2416
 msgid "Controller data not available"
 msgstr "Dados do controle indisponíveis"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2434
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2433
 msgid "No button data available"
 msgstr "Nenhum dado de botão disponível"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2470
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2469
 msgid "No axis data available"
 msgstr "Nenhum dado de eixo disponível"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2475
 msgid "Left X"
 msgstr "X esquerdo"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2476
 msgid "Left Y"
 msgstr "Y esquerdo"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2477
 msgid "Right X"
 msgstr "X direito"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2478
 msgid "Right Y"
 msgstr "Y direito"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2479
 msgid "L2 Trigger"
 msgstr "Gatilho L2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2481
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2480
 msgid "R2 Trigger"
 msgstr "Gatilho R2"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2519
 msgid "Device Name"
 msgstr "Nome do Dispositivo"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2520
 msgid "Vendor/Product ID"
 msgstr "ID do Fabricante/Produto"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2521
 msgid "Button Count"
 msgstr "Contagem de Botões"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2522
 msgid "Axis Count"
 msgstr "Contagem de Eixos"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2523
 msgid "Operating System"
 msgstr "Sistema Operacional"
 
-#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2525
+#: plugins/RemoteControl/webroot/js/ui/gpcontroller.js:2524
 msgid "Browser"
 msgstr "Navegador"
 
@@ -430,328 +451,900 @@ msgstr "Nenhum item disponível para esta cultura"
 msgid "No current selection"
 msgstr "Nenhuma seleção atual"
 
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:515
-msgid "No data available"
-msgstr "Nenhum dado disponível"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:517
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:964
-msgid "No constellations available for this culture"
-msgstr "Nenhuma constelação disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:519
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:993
-msgid "No asterisms available for this culture"
-msgstr "Nenhum asterismo disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:521
-msgid "No zodiac data available for this culture"
-msgstr "Nenhum dado de zodíaco disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:523
-msgid "No lunar mansions data available for this culture"
-msgstr "Nenhum dado de mansões lunares disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:525
-msgid "No star name data available for this culture"
-msgstr "Nenhum dado de nomes de estrelas disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1022
-msgid "No zodiac signs available for this culture"
-msgstr "Nenhum signo do zodíaco disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1049
-msgid "No lunar mansions available for this culture"
-msgstr "Nenhuma mansão lunar disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1075
-msgid "No star names available for this culture"
-msgstr "Nenhum nome de estrela disponível para esta cultura"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1119
-msgid "Loading constellations..."
-msgstr "Carregando constelações..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1123
-msgid "Loading asterisms..."
-msgstr "Carregando asterismos..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1127
-msgid "Loading zodiac signs..."
-msgstr "Carregando signos do zodíaco..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1131
-msgid "Loading lunar mansions..."
-msgstr "Carregando mansões lunares..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1135
-msgid "Loading star names..."
-msgstr "Carregando nomes de estrelas..."
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1227
-msgid "No sky cultures available"
-msgstr "Nenhuma cultura celeste disponível"
-
-#: plugins/RemoteControl/webroot/js/ui/skyculture.js:1302
-msgid "Error loading sky cultures"
-msgstr "Erro ao carregar as culturas celestes"
-
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:436
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:460
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:473
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:488
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:453
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:477
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:490
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:505
 msgid "Centering on: "
 msgstr "Centralizando em:"
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:563
-msgid "Center on zodiac sign: "
-msgstr "Centralizar no signo do zodíaco:"
-
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:580
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:699
 msgid "Centering on asterism: "
 msgstr "Centralizando no asterismo:"
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:628
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:758
 msgid "Center on lunar mansion: "
 msgstr "Centralizar na mansão lunar:"
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:752
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:890
 msgid "Cleared highlight: "
 msgstr "Destaque removido:"
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:780
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:931
+msgid "Navigating to constellation: "
+msgstr "Navegando para a constelação:"
+
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:932
 msgid "Isolating constellation: "
 msgstr "Isolando constelação:"
 
-#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:802
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:954
 msgid "All constellations visible"
 msgstr "Todas as constelações visíveis"
+
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:1019
+#: plugins/RemoteControl/webroot/js/ui/stellarium-utils.js:1103
+msgid "Switch to"
+msgstr "Alternar para"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:264
+#: tablet7in.html:1009
+msgid "Show only objects currently above horizon"
+msgstr "Exibir somente objetos atualmente acima do horizonte"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:265
+#: index.html:4458 index.html:4526 index.html:4568 index.html:4610
+#: index.html:4884 tablet7in.html:896 tablet7in.html:935 tablet7in.html:967
+#: tablet7in.html:1010
+msgid "Visible above horizon only"
+msgstr "Somente visíveis acima do horizonte"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:276
+msgid "Time until next automatic refresh"
+msgstr "Tempo até a próxima atualização automática"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:282
+msgid "Visible items / total items"
+msgstr "Itens visíveis / total de itens"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:291
+msgid "Refresh visibility:"
+msgstr "Atualizar visibilidade:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:296
+msgid "Refresh every 60 seconds (balanced)"
+msgstr "Atualizar a cada 60 segundos (equilibrado)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:305
+msgid "Refresh every 180 seconds (less server load)"
+msgstr "Atualizar a cada 180 segundos (menor carga no servidor)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:314
+msgid "Refresh every 7 minutes (minimal server load)"
+msgstr "Atualizar a cada 7 minutos (carga mínima no servidor)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:323
+msgid "Refresh manually only — click the Refresh button"
+msgstr "Atualizar apenas manualmente - clique no botão Atualizar"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:327
+msgid "Manual"
+msgstr "Manual"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:334
+msgid "Refresh visibility data now"
+msgstr "Atualizar os dados de visibilidade agora"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:357
+msgid "Location:"
+msgstr "Localidade:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:362
+msgid "Time:"
+msgstr "Hora:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:387
+#: tablet7in.html:902
+msgid "Navigate to constellation without isolation"
+msgstr "Navegar para a constelação sem isolamento"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:388
+#: index.html:4481 tablet7in.html:903
+msgid "Navigate without Isolation"
+msgstr "Navegar sem isolamento"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:404
+#: tablet7in.html:914 tablet7in.html:1015
+msgid "Show names as:"
+msgstr "Exibir nomes como:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:406
+#: index.html:4632 tablet7in.html:916 tablet7in.html:1017
+msgid "Default"
+msgstr "Padrão"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:409
+#: index.html:4633 tablet7in.html:1018
+msgid "Cultural Names"
+msgstr "Nomes culturais"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:412
+#: index.html:4634 tablet7in.html:917 tablet7in.html:1019
+msgid "Translated Names"
+msgstr "Nomes traduzidos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:455
+#: tablet7in.html:990
+msgid "Sort by:"
+msgstr "Ordenar por:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:480
+#: tablet7in.html:1000
+msgid "Order:"
+msgstr "Ordem:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:482
+#: tablet7in.html:1002
+msgid "Ascending"
+msgstr "Crescente"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:483
+#: tablet7in.html:1003
+msgid "Descending"
+msgstr "Decrescente"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:510
+msgid "Star Type:"
+msgstr "Tipo de estrela:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:512
+msgid "All"
+msgstr "Todos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:513
+msgid "Regular Stars"
+msgstr "Estrelas comuns"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:514
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2869
+msgid "Double Stars"
+msgstr "Estrelas duplas"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:515
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2873
+msgid "Variable Stars"
+msgstr "Estrelas variáveis"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:535
+#: tablet7in.html:908 tablet7in.html:940 tablet7in.html:972
+#: tablet7in.html:1030
+msgid "Navigation FOV:"
+msgstr "FOV da navegação:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:541
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1879
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1890
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2249
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2260
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2523
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2534
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2744
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2755
+#: index.html:2266 index.html:2272 tablet7in.html:910 tablet7in.html:942
+#: tablet7in.html:974 tablet7in.html:1032
+msgid "deg"
+msgstr "º"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:559
+msgid "Enable to select custom array for tour generation"
+msgstr "Habilitar a seleção de um array personalizado para gerar o passeio"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:560
+#: index.html:2226 index.html:4719 index.html:4766 index.html:4795
+msgid "Multi-Select"
+msgstr "Seleção múltipla"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:561
+msgid "Pick multiple"
+msgstr "Selecionar vários"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:564
+#: index.html:2230 index.html:4138
+msgid "selected"
+msgstr "selecionados"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:582
+msgid "How to use the controls"
+msgstr "Como usar os controles"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:584
+msgid "Controls Help"
+msgstr "Ajuda dos controles"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1008
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1053
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:554
+msgid "Close"
+msgstr "Fechar"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1011
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-help.js:1056
+msgid "Got it"
+msgstr "Entendi"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:204
+msgid "No sky cultures available"
+msgstr "Nenhuma cultura celeste disponível"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:383
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1418
+msgid "No star names available for this culture"
+msgstr "Nenhum nome de estrela disponível para esta cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:406
+msgid "objects"
+msgstr "objetos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:489
+#: index.html:836 tablet7in.html:1056
+msgid "No artwork available for this culture"
+msgstr "Nenhuma ilustração disponível para esta cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:516
+msgid "Image not found"
+msgstr "Imagem não encontrada"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-render.js:518
+#: index.html:2629
+msgid "Zoom in"
+msgstr "Ampliar"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture-tours.js:2365
+msgid "How to use this section"
+msgstr "Como usar esta seção"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:251
+msgid "Error loading sky cultures"
+msgstr "Erro ao carregar as culturas celestes"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:359
+msgid "Loading constellations..."
+msgstr "Carregando constelações..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:360
+msgid "Loading asterisms..."
+msgstr "Carregando asterismos..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:361
+msgid "Loading zodiac signs..."
+msgstr "Carregando signos do zodíaco..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:362
+msgid "Loading lunar mansions..."
+msgstr "Carregando mansões lunares..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:363
+msgid "Loading star names..."
+msgstr "Carregando nomes de estrelas..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:364
+msgid "Loading artwork..."
+msgstr "Carregando ilustrações..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1145
+msgid "Refreshing visibility..."
+msgstr "Atualizando visibilidade..."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1202
+msgid "Error loading data"
+msgstr "Erro ao carregar os dados"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1275
+msgid "No constellations available for this culture"
+msgstr "Nenhuma constelação disponível para esta cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1309
+msgid "No asterisms available for this culture"
+msgstr "Nenhum asterismo disponível para esta cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1343
+msgid "No zodiac signs available for this culture"
+msgstr "Nenhum signo do zodíaco disponível para esta cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1383
+msgid "No lunar mansions available for this culture"
+msgstr "Nenhuma mansão lunar disponível para esta cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1746
+msgid "Generate Constellations Tour Script"
+msgstr "Gerar script de passeio pelas constelações"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1747
+msgid "Generates script with embedded constellation name array"
+msgstr "Gera um script com um array de nomes de constelações incorporado"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1753
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2217
+msgid "Generate Asterisms Tour Script"
+msgstr "Gerar script de passeio pelos asterismos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1754
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2216
+msgid "Generates script with embedded asterism name array"
+msgstr "Gera um script com um array de nomes de asterismos incorporado"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1760
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2497
+msgid "Generate Lunar Mansions Tour Script"
+msgstr "Gerar script de passeio pelas mansões lunares"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1761
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2496
+msgid "Generates script with embedded lunar mansion name array"
+msgstr "Gera um script com um array de nomes de mansões lunares incorporado"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1767
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2712
+msgid "Generate Stars Tour Script"
+msgstr "Gerar script de passeio pelas estrelas"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1768
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2711
+msgid "Generates script with embedded star/object array"
+msgstr "Gera um script com um array de estrelas/objetos incorporado"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1790
+msgid "No data available for this tour"
+msgstr "Nenhum dado disponível para este passeio"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1794
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2168
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2451
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2664
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2923
+msgid "Error generating tour script"
+msgstr "Erro ao gerar o script de passeio"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1822
+#: index.html:4697
+msgid "Constellations Tour Generator"
+msgstr "Gerador de passeios pelas constelações"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1824
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2199
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2479
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2694
+#: index.html:2546
+msgid "Tour Generator Help"
+msgstr "Ajuda do gerador de passeios"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1841
+msgid ""
+"Uses ConstellationMgr.getConstellationsEnglishNames() - works with any "
+"culture"
+msgstr ""
+"Usa ConstellationMgr.getConstellationsEnglishNames() - funciona com qualquer"
+" cultura"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1842
+msgid "Generate Dynamic Constellations Tour Script"
+msgstr "Gerar script dinâmico de passeio pelas constelações"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1846
+msgid ""
+"Embeds constellation names as a static array - portable and self-contained"
+msgstr ""
+"Incorpora os nomes das constelações em um array estático - portátil e "
+"autossuficiente"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1847
+msgid "Generate Static Array Constellations Tour Script"
+msgstr "Gerar script de passeio de constelações com array estático"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1852
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2222
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2717
+#: index.html:2309
+msgid "Use save_state.inc"
+msgstr "Usar save_state.inc"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1868
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2238
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2512
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2733
+#: index.html:2260 index.html:2468
+msgid "sec"
+msgstr "seg"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1872
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2242
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2516
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2737
+#: index.html:2264
+msgid "Zoom FOV:"
+msgstr "FOV do zoom:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1883
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2253
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2527
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2748
+#: index.html:2270
+msgid "Overview FOV:"
+msgstr "FOV geral:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1899
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2269
+msgid "Isolate Selected"
+msgstr "Isolar selecionados"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1905
+msgid "Select Last Only"
+msgstr "Selecionar somente o último"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1912
+msgid "ARTWORK"
+msgstr "ILUSTRAÇÕES"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1916
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1946
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2029
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2069
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2280
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2326
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2374
+msgid "Show"
+msgstr "Exibir"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1919
+msgid "Intensity:"
+msgstr "Intensidade:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1923
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1957
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1993
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2040
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2080
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2291
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2337
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2385
+msgid "Fade:"
+msgstr "Esmaecimento:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1942
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2276
+msgid "LINES"
+msgstr "LINHAS"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1949
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2032
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2072
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2283
+msgid "Thick:"
+msgstr "Espessura:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1966
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2300
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2583
+msgid "Lines Color"
+msgstr "Cor das linhas"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1982
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2322
+msgid "LABELS"
+msgstr "RÓTULOS"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:1985
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2329
+#: index.html:2380
+msgid "Size:"
+msgstr "Tamanho:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2002
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2346
+msgid "Labels Color"
+msgstr "Cor dos rótulos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2025
+msgid "BOUNDARIES"
+msgstr "LIMITES"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2049
+msgid "Boundaries Color"
+msgstr "Cor dos limites"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2065
+msgid "HULLS (Areas)"
+msgstr "ENVOLTÓRIAS (Áreas)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2089
+msgid "Hulls Color"
+msgstr "Cor das envoltórias"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2129
+msgid "Error generating dynamic script"
+msgstr "Erro ao gerar o script dinâmico"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2197
+#: index.html:4755
+msgid "Asterisms Tour Generator"
+msgstr "Gerador de passeios pelos asterismos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2370
+msgid "RAY HELPERS"
+msgstr "LINHAS AUXILIARES"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2377
+msgid "Ray Thick:"
+msgstr "Espessura dos raios:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2394
+msgid "Ray Helpers Color"
+msgstr "Cor das linhas auxiliares"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2477
+#: index.html:4784
+msgid "Lunar Mansions Tour Generator"
+msgstr "Gerador de passeios pelas mansões lunares"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2540
+msgid "SCREEN LABELS"
+msgstr "RÓTULOS NA TELA"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2544
+msgid "Show on Screen"
+msgstr "Exibir na tela"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2547
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2845
+#: index.html:2276
+msgid "Font Size:"
+msgstr "Tamanho da fonte:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2554
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2580
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2852
+msgid "px"
+msgstr "px"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2566
+msgid "LUNAR SYSTEM LINES"
+msgstr "LINHAS DO SISTEMA LUNAR"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2570
+msgid "Show Lines"
+msgstr "Exibir linhas"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2605
+#: index.html:4790
+msgid "About Lunar Mansions"
+msgstr "Sobre as mansões lunares"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2607
+msgid ""
+"Lunar mansions (also called lunar stations or lunar houses) are divisions of"
+" the Moon's path across the sky. Different cultures have different systems:"
+msgstr ""
+"As mansões lunares (também chamadas de estações lunares ou casas lunares) "
+"são divisões do trajeto da Lua pelo céu. Diferentes culturas possuem "
+"sistemas distintos:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2609
+msgid "Arabic: 28 mansions (Manazil al-Qamar)"
+msgstr "Árabe: 28 mansões (Manazil al-Qamar)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2611
+msgid "Chinese: 28 mansions (Xiu)"
+msgstr "Chinês: 28 mansões (Xiu)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2613
+msgid "Indian: 28 mansions (Nakshatras)"
+msgstr "Indiano: 28 mansões (Nakshatras)"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2616
+msgid ""
+"Lines color can be customized above. Screen labels use a fixed color "
+"(#ffaa66) for readability."
+msgstr ""
+"A cor das linhas pode ser personalizada acima. Os rótulos na tela usam uma "
+"cor fixa (#ffaa66) para facilitar a leitura."
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2692
+#: index.html:4813
+msgid "Stars Tour Generator"
+msgstr "Gerador de passeios pelas estrelas"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2767
+msgid "STAR APPEARANCE"
+msgstr "APARÊNCIA DAS ESTRELAS"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2772
+msgid "Absolute Scale:"
+msgstr "Escala absoluta:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2781
+msgid "Relative Scale:"
+msgstr "Escala relativa:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2792
+msgid "Twinkle"
+msgstr "Cintilação"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2795
+msgid "Amount:"
+msgstr "Quantidade:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2806
+msgid "Spiky Stars"
+msgstr "Estrelas pontiagudas"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2810
+msgid "Star Halos"
+msgstr "Halos estelares"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2818
+msgid "Use Magnitude Limit"
+msgstr "Usar limite de magnitude"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2821
+msgid "Limit:"
+msgstr "Limite:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2838
+msgid "STAR LABELS"
+msgstr "RÓTULOS DAS ESTRELAS"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2842
+msgid "Show Labels"
+msgstr "Exibir rótulos"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2856
+msgid "Labels Amount:"
+msgstr "Quantidade de rótulos:"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2865
+msgid "Additional Names"
+msgstr "Nomes adicionais"
+
+#: plugins/RemoteControl/webroot/js/ui/skyculture/skyculture.js:2877
+msgid "HIP Numbers"
+msgstr "Números HIP"
 
 #: index.html:7 tablet7in.html:7
 msgid "Stellarium remote control plugin"
 msgstr "Plug-in de controle remoto do Stellarium"
 
-#: index.html:20 tablet7in.html:21
+#: index.html:103 tablet7in.html:103
 msgid "Please wait, loading"
 msgstr "Por favor, aguarde. Carregando"
 
-#: index.html:29 tablet7in.html:30
+#: index.html:112 tablet7in.html:112
 msgid "Stellarium remote control"
 msgstr "Controle remoto do Stellarium"
 
-#: index.html:33 tablet7in.html:34
+#: index.html:116 tablet7in.html:116
 msgid "Main controls"
 msgstr "Controles principais"
 
-#: index.html:36 tablet7in.html:41
+#: index.html:119 tablet7in.html:123
 msgid "DSO"
 msgstr "DSO"
 
-#: index.html:39 tablet7in.html:44
+#: index.html:122 tablet7in.html:126
 msgid "Statistics & Analysis"
 msgstr "Estatísticas e Análises"
 
-#: index.html:40
+#: index.html:123
 msgid "Actions and scripts"
 msgstr "Ações e scripts"
 
-#: index.html:43 tablet7in.html:49
-msgid "Scenery3d"
-msgstr "Scenery3d"
-
-#: index.html:44 index.html:1301 tablet7in.html:50 tablet7in.html:1370
+#: index.html:127 tablet7in.html:132
 msgid "Gamepad Controller"
 msgstr "Controle de Gamepad"
 
-#: index.html:83
+#: index.html:166
 msgid "Pause"
 msgstr "Pausar"
 
-#: index.html:88 tablet7in.html:188
+#: index.html:171 tablet7in.html:270
 msgid "Time jumps"
 msgstr "Saltos de tempo"
 
-#: index.html:92 tablet7in.html:192
+#: index.html:175 tablet7in.html:274
 msgid "Solar hour"
 msgstr "Hora solar"
 
-#: index.html:97 tablet7in.html:197
+#: index.html:180 tablet7in.html:279
 msgid "10 Calendar years"
 msgstr "10 anos civis"
 
-#: index.html:98 tablet7in.html:198
+#: index.html:181 tablet7in.html:280
 msgid "100 Calendar years"
 msgstr "100 anos civis"
 
-#: index.html:102 tablet7in.html:202
+#: index.html:185 tablet7in.html:284
 msgid "Sidereal century"
 msgstr "Século sideral"
 
-#: index.html:111 tablet7in.html:211
+#: index.html:194 tablet7in.html:293
 msgid "Anomalistic century"
 msgstr "Século anomalístico"
 
-#: index.html:115 tablet7in.html:215
+#: index.html:198 tablet7in.html:297
 msgid "Mean tropical century"
 msgstr "Século trópico médio"
 
-#: index.html:119 tablet7in.html:219
+#: index.html:202 tablet7in.html:301
 msgid "Julian century"
 msgstr "Século Juliano"
 
-#: index.html:133 tablet7in.html:106
+#: index.html:215
+msgid ""
+"Mouse wheel over joystick then scroll up to zoom in scroll down to zoom out"
+msgstr ""
+"Passe o cursor do mouse sobre o joystick e gire a roda para cima para "
+"ampliar o zoom ou para baixo para reduzir o zoom"
+
+#: index.html:216
+msgid "Zoom speed with mouse wheel"
+msgstr "Velocidade do zoom com a roda do mouse"
+
+#: index.html:218
+msgid "Speed:"
+msgstr "Velocidade:"
+
+#: index.html:226 tablet7in.html:188
 msgid "View towards horizon at Azimuth"
 msgstr "Vista do horizonte no azimute"
 
-#: index.html:154 tablet7in.html:128
+#: index.html:245 tablet7in.html:210
 msgid "Vertical View offset"
 msgstr "Deslocamento vertical da visão"
 
-#: index.html:224 tablet7in.html:239
+#: index.html:313 tablet7in.html:321
 msgid "Enter search term. Use TAB to navigate results."
 msgstr "Digite o termo de pesquisa. Use TAB para navegar pelos resultados."
 
-#: index.html:225 tablet7in.html:240
+#: index.html:314 tablet7in.html:322
 msgid "Select and focus"
 msgstr "Selecionar e focar"
 
-#: index.html:250 tablet7in.html:268
+#: index.html:339 tablet7in.html:350
 msgid "Select current item"
 msgstr "Selecionar o item atual"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Selection mode"
 msgstr "Modo de seleção"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Center on object"
 msgstr "Centralizar no objeto"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Center and zoom to object"
 msgstr "Centralizar e ampliar o objeto"
 
-#: index.html:254 tablet7in.html:272
+#: index.html:343 tablet7in.html:354
 msgid "Just mark the object"
 msgstr "Apenas marcar o objeto"
 
-#: index.html:256 tablet7in.html:274
+#: index.html:345 tablet7in.html:356
 msgid "Quick select"
 msgstr "Seleção rápida"
 
-#: index.html:260 tablet7in.html:278
+#: index.html:349 tablet7in.html:360
 msgid "Pluto"
 msgstr "Plutão"
 
-#: index.html:266 tablet7in.html:307
+#: index.html:355 tablet7in.html:389
 msgid "Current selection"
 msgstr "Seleção atual"
 
-#: index.html:284 tablet7in.html:335
+#: index.html:373 tablet7in.html:417
 msgid "Milky Way brightness:"
 msgstr "Brilho da Via Láctea:"
 
-#: index.html:295 tablet7in.html:354
+#: index.html:385 tablet7in.html:436
 msgid "Dbl. stars"
 msgstr "Est. duplas"
 
-#: index.html:296 tablet7in.html:355
+#: index.html:386 tablet7in.html:437
 msgid "Var. stars"
 msgstr "Est. variáveis"
 
-#: index.html:297 tablet7in.html:356
+#: index.html:387 tablet7in.html:438
 msgid "HIP"
 msgstr "HIP"
 
-#: index.html:300 tablet7in.html:360
+#: index.html:391 tablet7in.html:442
 msgid "Digitized Sky Survey"
 msgstr "Levantamento Digitalizado do Céu"
 
-#: index.html:301 tablet7in.html:361
+#: index.html:392 tablet7in.html:443
 msgid "HiPS Survey"
 msgstr "Levantamento HiPS"
 
-#: index.html:310 tablet7in.html:372
+#: index.html:395 tablet7in.html:454
 msgid "Include nutation"
 msgstr "Incluir nutação"
 
-#: index.html:312 tablet7in.html:374
+#: index.html:397 tablet7in.html:456
 msgid "Include parallax"
 msgstr "Incluir paralaxe"
 
-#: index.html:317 tablet7in.html:379
+#: index.html:402 tablet7in.html:461
 msgid "Include aberration"
 msgstr "Incluir aberração"
 
-#: index.html:325 tablet7in.html:393
+#: index.html:410 tablet7in.html:475
 msgid "Show planet markers"
 msgstr "Exibir marcadores dos planetas"
 
-#: index.html:326 tablet7in.html:394
+#: index.html:411 tablet7in.html:476
 msgid "Show planet orbits"
 msgstr "Exibir órbitas dos planetas"
 
-#: index.html:327 tablet7in.html:395
+#: index.html:412 tablet7in.html:477
 msgid "Show planet orbits only"
 msgstr "Exibir somente as órbitas dos planetas"
 
-#: index.html:328 tablet7in.html:396
+#: index.html:413 tablet7in.html:478
 msgid "Show orbit for selected planet"
 msgstr "Exibir a órbita do planeta selecionado"
 
-#: index.html:329 tablet7in.html:397
+#: index.html:414 tablet7in.html:479
 msgid "Show planet trails"
 msgstr "Exibir rastros dos planetas"
 
-#: index.html:330 tablet7in.html:398
+#: index.html:415 tablet7in.html:480
 msgid "Show trail only for selected planet"
 msgstr "Exibir somente o rastro do planeta selecionado"
 
-#: index.html:335 tablet7in.html:402
+#: index.html:420 tablet7in.html:484
 msgid "Scale Moon:"
 msgstr "Escala da Lua:"
 
-#: index.html:336 tablet7in.html:406
+#: index.html:421 tablet7in.html:488
 msgid "Scale Sun:"
 msgstr "Escala do Sol:"
 
-#: index.html:337 tablet7in.html:410
+#: index.html:422 tablet7in.html:492
 msgid "Scale Planets:"
 msgstr "Escala dos Planetas:"
 
-#: index.html:338 tablet7in.html:414
+#: index.html:423 tablet7in.html:496
 msgid "Scale minor bodies:"
 msgstr "Escala dos corpos menores:"
 
-#: index.html:343
+#: index.html:429
 msgid "Mark minor bodies:"
 msgstr "Marcar corpos menores:"
 
-#: index.html:371 tablet7in.html:446
+#: index.html:458 tablet7in.html:528
 msgid "Bortle class:"
 msgstr "Classe de Bortle:"
 
-#: index.html:388 tablet7in.html:463
+#: index.html:475 tablet7in.html:545
 msgid "Extinction Coefficient:"
 msgstr "Coeficiente de Extinção:"
 
-#: index.html:389 tablet7in.html:464
+#: index.html:476 tablet7in.html:546
 msgid "Only extinction/refraction, no blue skylight"
 msgstr "Somente extinção/refração, sem céu azul"
 
-#: index.html:389 tablet7in.html:465
+#: index.html:476 tablet7in.html:547
 msgid "Suppress scattering"
 msgstr "Suprimir espalhamento"
 
-#: index.html:393 tablet7in.html:470
+#: index.html:480 tablet7in.html:552
 msgid "Shooting Stars"
 msgstr "Estrelas Cadentes"
 
-#: index.html:394 tablet7in.html:471
+#: index.html:481 tablet7in.html:553
 msgid "ZHR:"
 msgstr "THZ:"
 
-#: index.html:441 tablet7in.html:523
+#: index.html:526 tablet7in.html:605
 msgid ""
 "Instantaneous circles of earth´s axis on its motion around ecliptical poles."
 " Displayed on Earth only."
@@ -759,207 +1352,212 @@ msgstr ""
 "Círculos instantâneos do eixo terrestre em seu movimento ao redor dos polos "
 "da eclíptica. Exibidos somente na Terra."
 
-#: index.html:458 tablet7in.html:540
+#: index.html:544 tablet7in.html:622
 msgid "Center"
 msgstr "Centro"
 
-#: index.html:474 tablet7in.html:558
-msgid "Solstices"
-msgstr "Solstícios"
-
-#: index.html:475 tablet7in.html:559
-msgid "Crossquarters"
-msgstr "Quartos-cruzados"
-
-#: index.html:476 tablet7in.html:560
-msgid "Major Standstill"
-msgstr "Lunistício Maior"
-
-#: index.html:477 tablet7in.html:561
-msgid "Minor Standstill"
-msgstr "Lunistício Menor"
-
-#: index.html:481 tablet7in.html:566
-msgid "Line width:"
-msgstr "Largura da linha:"
-
-#: index.html:491 tablet7in.html:576
-msgid "Current Planet:"
-msgstr "Planeta Atual:"
-
-#: index.html:532 tablet7in.html:616
+#: index.html:571 tablet7in.html:698
 msgid "Catalogue of Reflection Nebulae (Van den Bergh, 1966)"
 msgstr "Catálogo de Nebulosas de Reflexão (Van den Bergh, 1966)"
 
-#: index.html:579 tablet7in.html:634
+#: index.html:618 tablet7in.html:716
 msgid ""
 "Catalogue of southern stars embedded in nebulosity (van den Bergh+, 1975)"
 msgstr ""
 "Catálogo de Estrelas Austrais Imersas em Nebulosidade (van den Bergh+, 1975)"
 
-#: index.html:617
+#: index.html:656
 msgid "Objects without identifier"
 msgstr "Objetos sem identificador"
 
-#: index.html:635
+#: index.html:674
 msgid "Open Star clusters"
 msgstr "Aglomerados estelares abertos"
 
-#: index.html:636 tablet7in.html:702
+#: index.html:675 tablet7in.html:784
 msgid "Globular Star clusters"
 msgstr "Aglomerados estelares globulares"
 
-#: index.html:642 tablet7in.html:708
+#: index.html:679 tablet7in.html:790
 msgid "Bright Nebulae"
 msgstr "Nebulosas Brilhantes"
 
-#: index.html:643 tablet7in.html:709
+#: index.html:680 tablet7in.html:791
 msgid "Dark Nebulae"
 msgstr "Nebulosas Escuras"
 
-#: index.html:644 tablet7in.html:710
+#: index.html:681 tablet7in.html:792
 msgid "Planetary Nebulae"
 msgstr "Nebulosas Planetárias"
 
-#: index.html:654 tablet7in.html:720
+#: index.html:689 tablet7in.html:802
 msgid "Labels and markers"
 msgstr "Rótulos e marcadores"
 
-#: index.html:672 tablet7in.html:739
+#: index.html:707 tablet7in.html:821
 msgid "Limit angular size (arcmin):"
 msgstr "Limite do tamanho angular (min. de arco):"
 
-#: index.html:685 tablet7in.html:753
+#: index.html:721 tablet7in.html:835
 msgid "Use associated planet and position"
 msgstr "Usar o planeta e a posição associados"
 
-#: index.html:695 tablet7in.html:761
+#: index.html:727 tablet7in.html:843
 msgid "Show landscape labels"
 msgstr "Exibir os rótulos das paisagens"
 
-#: index.html:696 tablet7in.html:762
+#: index.html:728 tablet7in.html:844
 msgid "Show illumination"
 msgstr "Exibir iluminação"
 
-#: index.html:701 tablet7in.html:768
+#: index.html:738 tablet7in.html:850
 msgid "Current landscape"
 msgstr "Paisagem atual"
 
-#: index.html:717 tablet7in.html:783
+#: index.html:755 tablet7in.html:866
 msgid "Current sky culture"
 msgstr "Cultura celeste atual"
 
-#: index.html:723 index.html:980 tablet7in.html:789 tablet7in.html:1045
+#: index.html:761 index.html:1195 tablet7in.html:872 tablet7in.html:1459
 msgid "Loading sky cultures..."
 msgstr "Carregando culturas celestes..."
 
-#: index.html:732 index.html:998 index.html:1018 tablet7in.html:798
-#: tablet7in.html:1063 tablet7in.html:1083
+#: index.html:770 index.html:1213 index.html:1233 tablet7in.html:881
+#: tablet7in.html:1477 tablet7in.html:1497
 msgid "Zodiac Signs"
 msgstr "Signos do Zodíaco"
 
-#: index.html:733 index.html:1002 index.html:1019 tablet7in.html:799
-#: tablet7in.html:1067 tablet7in.html:1084
+#: index.html:771 index.html:1217 index.html:1234 tablet7in.html:882
+#: tablet7in.html:1481 tablet7in.html:1498
 msgid "Lunar Mansions"
 msgstr "Mansões Lunares"
 
-#: index.html:734 tablet7in.html:800
+#: index.html:772 tablet7in.html:883
 msgid "Notable Stars"
 msgstr "Estrelas Notáveis"
 
-#: index.html:740 tablet7in.html:806
+#: index.html:781 tablet7in.html:890
 msgid "Click on any constellation to highlight and isolate it"
 msgstr "Clique em qualquer constelação para destacá-la e isolá-la"
 
-#: index.html:742 tablet7in.html:808
+#: index.html:784 tablet7in.html:922
 msgid "Select a sky culture to view constellations"
 msgstr "Selecione uma cultura celeste para ver as constelações"
 
-#: index.html:748 tablet7in.html:814
+#: index.html:790 tablet7in.html:929
 msgid "Traditional star patterns within constellations"
 msgstr "Padrões estelares tradicionais dentro das constelações"
 
-#: index.html:750 tablet7in.html:816
+#: index.html:792 tablet7in.html:947
 msgid "No asterisms available"
 msgstr "Nenhum asterismo disponível"
 
-#: index.html:756 tablet7in.html:822
+#: index.html:798 tablet7in.html:953
 msgid "The 12 signs of the zodiac"
 msgstr "Os 12 signos do zodíaco"
 
-#: index.html:758 tablet7in.html:824
+#: index.html:800 tablet7in.html:955
 msgid "No zodiac data available"
 msgstr "Não há dados do zodíaco disponíveis"
 
-#: index.html:764 tablet7in.html:830
+#: index.html:806 tablet7in.html:961
 msgid "Traditional lunar stations (mansions)"
 msgstr "Estações lunares tradicionais (mansões)"
 
-#: index.html:766 tablet7in.html:832
+#: index.html:809 tablet7in.html:979
 msgid "No lunar mansions data available"
 msgstr "Não há dados de mansões lunares disponíveis"
 
-#: index.html:772 tablet7in.html:838
+#: index.html:815 tablet7in.html:985
 msgid "Named stars with cultural significance"
 msgstr "Estrelas nomeadas com significado cultural"
 
-#: index.html:774 tablet7in.html:840
+#: index.html:818 tablet7in.html:1038
 msgid "No star name data available"
 msgstr "Não há dados de nomes de estrelas disponíveis"
 
-#: index.html:798 tablet7in.html:864
+#: index.html:826 tablet7in.html:1046
+msgid "Switch to RTL"
+msgstr "Alternar para RTL"
+
+#: index.html:834 tablet7in.html:1054
+msgid ""
+"Constellation illustrations from the current sky culture. Click an image to "
+"locate the constellation in the sky."
+msgstr ""
+"Ilustrações das constelações da cultura celeste atual. Clique em uma imagem "
+"para localizar a constelação no céu."
+
+#: index.html:859 tablet7in.html:1079
 msgid "Label constellations with font size"
 msgstr "Rotular constelações com tamanho de fonte"
 
-#: index.html:812 tablet7in.html:878
+#: index.html:871 index.html:899 index.html:927 index.html:957 index.html:982
+#: index.html:1010 index.html:1038 index.html:1068 index.html:1096
+#: index.html:1124 tablet7in.html:1091 tablet7in.html:1124 tablet7in.html:1157
+#: tablet7in.html:1190 tablet7in.html:1215 tablet7in.html:1248
+#: tablet7in.html:1281 tablet7in.html:1317 tablet7in.html:1350
+#: tablet7in.html:1383
+msgid "Fade duration"
+msgstr "Duração do esmaecimento"
+
+#: index.html:887 tablet7in.html:1112
 msgid "Show lines with thickness"
 msgstr "Exibir linhas com espessura"
 
-#: index.html:826 tablet7in.html:892
-msgid "Label asterisms with font size"
-msgstr "Rotular asterismos com tamanho de fonte"
-
-#: index.html:840 tablet7in.html:906
-msgid "Show asterisms with thickness"
-msgstr "Exibir asterismos com espessura"
-
-#: index.html:854 tablet7in.html:920
-msgid "Show ray helpers with thickness"
-msgstr "Exibir linhas auxiliares com espessura"
-
-#: index.html:868 tablet7in.html:934
-msgid "Show art in brightness"
-msgstr "Exibir arte com brilho"
-
-#: index.html:882 tablet7in.html:948
+#: index.html:915 tablet7in.html:1145
 msgid "Show boundaries with thickness"
 msgstr "Exibir fronteiras com espessura"
 
-#: index.html:896 tablet7in.html:962
+#: index.html:945 tablet7in.html:1178
+msgid "Show art in brightness"
+msgstr "Exibir arte com brilho"
+
+#: index.html:970 tablet7in.html:1203
+msgid "Label asterisms with font size"
+msgstr "Rotular asterismos com tamanho de fonte"
+
+#: index.html:998 tablet7in.html:1236
+msgid "Show asterisms with thickness"
+msgstr "Exibir asterismos com espessura"
+
+#: index.html:1026 tablet7in.html:1269
+msgid "Show ray helpers with thickness"
+msgstr "Exibir linhas auxiliares com espessura"
+
+#: index.html:1052 tablet7in.html:1301
+msgid "Hulls"
+msgstr "Envoltórias"
+
+#: index.html:1056 tablet7in.html:1305
 msgid "Show zodiac with thickness"
 msgstr "Exibir zodíaco com espessura"
 
-#: index.html:910 tablet7in.html:976
+#: index.html:1084 tablet7in.html:1338
 msgid "Show lunar stations/mansions with thickness"
 msgstr "Exibir estações/mansões lunares com espessura"
 
-#: index.html:927 tablet7in.html:993
+#: index.html:1112 tablet7in.html:1371
+msgid "Show hulls with thickness"
+msgstr "Exibir envoltórias com espessura"
+
+#: index.html:1142 tablet7in.html:1406
 msgid "Short labels"
 msgstr "Rótulos curtos"
 
-#: index.html:932 tablet7in.html:998
+#: index.html:1147 index.html:4486 tablet7in.html:1411
 msgid "Constellation selection isolated"
 msgstr "Seleção de constelação isolada"
 
-#: index.html:937 tablet7in.html:1003
+#: index.html:1152 index.html:4490 tablet7in.html:1416
 msgid "Only last selected"
 msgstr "Somente a última selecionada"
 
-#: index.html:954 tablet7in.html:1019
+#: index.html:1169 tablet7in.html:1433
 msgid "Culture Data Inspector"
 msgstr "Inspetor de Dados da Cultura"
 
-#: index.html:956 tablet7in.html:1021
+#: index.html:1171 tablet7in.html:1435
 msgid ""
 "This inspector displays the complete, unfiltered dataset extracted directly "
 "from the culture's"
@@ -967,35 +1565,35 @@ msgstr ""
 "Este inspetor exibe o conjunto de dados completo e sem filtros extraído "
 "diretamente dos dados da cultura"
 
-#: index.html:958 tablet7in.html:1023
+#: index.html:1173 tablet7in.html:1437
 msgid "file. Use this view to:"
 msgstr "arquivo. Use esta visualização para:"
 
-#: index.html:960 tablet7in.html:1025
+#: index.html:1175 tablet7in.html:1439
 msgid "Verify exact constellation and asterism counts (including ray helpers)"
 msgstr ""
 "Verificar as contagens exatas de constelações e asterismos (incluindo linhas"
 " auxiliares)"
 
-#: index.html:961 tablet7in.html:1026
+#: index.html:1176 tablet7in.html:1440
 msgid "Inspect raw IDs, native names, pronunciations, and IPA values"
 msgstr "Inspecionar IDs brutos, nomes nativos, pronúncias e valores do AFI"
 
-#: index.html:962 tablet7in.html:1027
+#: index.html:1177 tablet7in.html:1441
 msgid "Cross-reference star IDs (HIP, NGC, etc.) with their cultural names"
 msgstr "Cruzar IDs de estrelas (HIP, NGC, etc.) com seus nomes culturais"
 
-#: index.html:963 tablet7in.html:1028
+#: index.html:1178 tablet7in.html:1442
 msgid "Export complete datasets to CSV/JSON for external analysis"
 msgstr ""
 "Exportar conjuntos de dados completos em CSV/JSON para análise externa"
 
-#: index.html:964 tablet7in.html:1029
+#: index.html:1179 tablet7in.html:1443
 msgid "Search across all fields to quickly locate specific entries"
 msgstr ""
 "Pesquisar em todos os campos para localizar rapidamente entradas específicas"
 
-#: index.html:967 tablet7in.html:1032
+#: index.html:1182 tablet7in.html:1446
 msgid ""
 "Each row is interactive — click to select and navigate to the object in "
 "Stellarium."
@@ -1003,30 +1601,30 @@ msgstr ""
 "Cada linha é interativa - clique para selecionar e navegar até o objeto no "
 "Stellarium."
 
-#: index.html:976 tablet7in.html:1041
+#: index.html:1191 tablet7in.html:1455
 msgid "Select Sky Culture"
 msgstr "Selecionar Cultura Celeste"
 
-#: index.html:994 tablet7in.html:1059
+#: index.html:1209 index.html:4761 tablet7in.html:1473
 msgid "Ray Helpers"
 msgstr "Linhas Auxiliares"
 
-#: index.html:1006 tablet7in.html:1071
+#: index.html:1221 tablet7in.html:1485
 msgid "Named Objects"
 msgstr "Objetos Nomeados"
 
-#: index.html:1020 tablet7in.html:1085
+#: index.html:1235 tablet7in.html:1499
 msgid "Notable Stars & Objects"
 msgstr "Estrelas e Objetos Notáveis"
 
-#: index.html:1027 tablet7in.html:1092
+#: index.html:1242 tablet7in.html:1506
 msgid ""
 "Search constellations... (click row to isolate at 60° FOV) | ESC to reset"
 msgstr ""
 "Pesquisar constelações... (clique na linha para isolar em 60° de FOV) | ESC "
 "para redefinir"
 
-#: index.html:1034 tablet7in.html:1099
+#: index.html:1249 tablet7in.html:1513
 msgid ""
 "Complete constellation definitions from index.json. Click any row to isolate"
 " and highlight in Stellarium."
@@ -1034,33 +1632,33 @@ msgstr ""
 "Definições completas de constelações do index.json. Clique em qualquer linha"
 " para isolar e destacar no Stellarium."
 
-#: index.html:1041 index.html:1072 tablet7in.html:1106 tablet7in.html:1137
+#: index.html:1256 index.html:1287 tablet7in.html:1520 tablet7in.html:1551
 msgid "ID"
 msgstr "ID"
 
-#: index.html:1043 index.html:1074 index.html:1095 index.html:1117
-#: index.html:1150 tablet7in.html:1108 tablet7in.html:1139 tablet7in.html:1160
-#: tablet7in.html:1182 tablet7in.html:1215
+#: index.html:1258 index.html:1289 index.html:1313 index.html:1335
+#: index.html:1365 tablet7in.html:1522 tablet7in.html:1553 tablet7in.html:1574
+#: tablet7in.html:1596 tablet7in.html:1629
 msgid "English Name"
 msgstr "Nome em Português"
 
-#: index.html:1044 index.html:1075 index.html:1096 index.html:1118
-#: index.html:1151 tablet7in.html:1109 tablet7in.html:1140 tablet7in.html:1161
-#: tablet7in.html:1183 tablet7in.html:1216
+#: index.html:1259 index.html:1290 index.html:1314 index.html:1336
+#: index.html:1366 tablet7in.html:1523 tablet7in.html:1554 tablet7in.html:1575
+#: tablet7in.html:1597 tablet7in.html:1630
 msgid "Translation"
 msgstr "Tradução"
 
-#: index.html:1047 index.html:1078 tablet7in.html:1112 tablet7in.html:1143
+#: index.html:1262 index.html:1293 tablet7in.html:1526 tablet7in.html:1557
 msgid "Star IDs"
 msgstr "IDs de Estrelas"
 
-#: index.html:1058 tablet7in.html:1123
+#: index.html:1273 tablet7in.html:1537
 msgid "Search asterisms... (click row to center at 30° FOV) | ESC to reset"
 msgstr ""
 "Pesquisar asterismos... (clique na linha para centralizar em 30° de FOV) | "
 "ESC para redefinir"
 
-#: index.html:1065 tablet7in.html:1130
+#: index.html:1280 tablet7in.html:1544
 msgid ""
 "All asterisms from index.json (ray helpers are excluded from this list). "
 "Click any row to center view."
@@ -1068,28 +1666,28 @@ msgstr ""
 "Todos os asterismos do index.json (as linhas auxiliares estão excluídas "
 "desta lista). Clique em qualquer linha para centralizar a visualização."
 
-#: index.html:1104 tablet7in.html:1169
+#: index.html:1304 tablet7in.html:1583
 msgid ""
 "Zodiac signs defined in this culture. Click to center on the constellation."
 msgstr ""
 "Signos do zodíaco definidos nesta cultura. Clique para centralizar na "
 "constelação."
 
-#: index.html:1126 tablet7in.html:1191
+#: index.html:1326 tablet7in.html:1605
 msgid ""
 "Lunar mansions (stations) defined in this culture. Click to center view."
 msgstr ""
 "Mansões lunares (estações) definidas nesta cultura. Clique para centralizar "
 "a visualização."
 
-#: index.html:1133 tablet7in.html:1198
+#: index.html:1348 tablet7in.html:1612
 msgid ""
 "Search stars & objects... (click row to center at 15° FOV) | ESC to reset"
 msgstr ""
 "Pesquisar estrelas e objetos... (clique na linha para centralizar em 15° de "
 "FOV) | ESC para redefinir"
 
-#: index.html:1140 tablet7in.html:1205
+#: index.html:1355 tablet7in.html:1619
 msgid ""
 "All named celestial objects (stars, planets, deep-sky) defined in this "
 "culture's common_names section."
@@ -1097,143 +1695,1052 @@ msgstr ""
 "Todos os objetos celestes nomeados (estrelas, planetas e objetos de céu "
 "profundo) definidos na seção common_names desta cultura."
 
-#: index.html:1147 tablet7in.html:1212
+#: index.html:1362 tablet7in.html:1626
 msgid "Original ID"
 msgstr "ID Original"
 
-#: index.html:1184 tablet7in.html:1261
-msgid "Active script:"
-msgstr "Script ativo:"
+#: index.html:1391 index.html:1408 tablet7in.html:1655 tablet7in.html:1670
+msgid "Script Editor"
+msgstr "Editor de scripts"
 
-#: index.html:1189 tablet7in.html:1266
-msgid "Run selected script"
-msgstr "Executar o script selecionado"
+#: index.html:1392 index.html:2179
+msgid "Scripts Generator"
+msgstr "Gerador de scripts"
 
-#: index.html:1190 tablet7in.html:1267
-msgid "Stop current script"
-msgstr "Parar o script atual"
-
-#: index.html:1191 tablet7in.html:1268
-msgid "Reset to natural sky appearance (South, 40°, FOV 90°)"
-msgstr "Redefinir para a aparência natural do céu (Sul, 40°, FOV 90°)"
-
-#: index.html:1200 tablet7in.html:45 tablet7in.html:1240
+#: index.html:1393 index.html:1718 index.html:1744 tablet7in.html:127
+#: tablet7in.html:1656 tablet7in.html:1979 tablet7in.html:2005
 msgid "Actions"
 msgstr "Ações"
 
-#: index.html:1203 tablet7in.html:1243
+#: index.html:1395 index.html:1788 tablet7in.html:1657 tablet7in.html:2022
+msgid "Code Generator"
+msgstr "Gerador de código"
+
+#: index.html:1396 index.html:1892 tablet7in.html:1658 tablet7in.html:2126
+msgid "Button Generator"
+msgstr "Gerador de botões"
+
+#: index.html:1397 index.html:2011 tablet7in.html:1659 tablet7in.html:2244
+msgid "API Explorer"
+msgstr "Explorador de API"
+
+#: index.html:1416
+msgid "Open script from file (Ctrl+O)"
+msgstr "Abrir script a partir de um arquivo (Ctrl+O)"
+
+#: index.html:1417 index.html:1645 tablet7in.html:1679 tablet7in.html:1906
+msgid "Open"
+msgstr "Abrir"
+
+#: index.html:1419
+msgid "Save script to file (Ctrl+S)"
+msgstr "Salvar script em um arquivo (Ctrl+S)"
+
+#: index.html:1422
+msgid "Clear editor"
+msgstr "Limpar editor"
+
+#: index.html:1425
+msgid "Copy entire script to clipboard"
+msgstr "Copiar todo o script para a área de transferência"
+
+#: index.html:1426 index.html:1849 index.html:1948 index.html:2539
+#: index.html:4924 tablet7in.html:1688 tablet7in.html:2083 tablet7in.html:2181
+msgid "Copy"
+msgstr "Copiar"
+
+#: index.html:1434
+msgid "Run script (Ctrl+Enter)"
+msgstr "Executar script (Ctrl+Enter)"
+
+#: index.html:1435 index.html:1624 tablet7in.html:1697 tablet7in.html:1885
+msgid "Run"
+msgstr "Executar"
+
+#: index.html:1437
+msgid "Run selected code (Ctrl+Shift+Enter)"
+msgstr "Executar código selecionado (Ctrl+Shift+Enter)"
+
+#: index.html:1438 index.html:1625 tablet7in.html:1700 tablet7in.html:1886
+msgid "Run Selection"
+msgstr "Executar seleção"
+
+#: index.html:1444 tablet7in.html:1706
+msgid "No script running"
+msgstr "Nenhum script em execução"
+
+#: index.html:1446 index.html:1773 tablet7in.html:2422
+msgid "Reset to natural sky appearance (South, 40°, FOV 90°)"
+msgstr "Redefinir para a aparência natural do céu (Sul, 40°, FOV 90°)"
+
+#: index.html:1453 index.html:1454 index.html:1650 index.html:1651
+#: tablet7in.html:1715 tablet7in.html:1911 tablet7in.html:1912
+msgid "Go to Line"
+msgstr "Ir para a linha"
+
+#: index.html:1456
+msgid "Add script header/metadata"
+msgstr "Adicionar cabeçalho/metadados do script"
+
+#: index.html:1457 tablet7in.html:1718
+msgid "Header"
+msgstr "Cabeçalho"
+
+#: index.html:1459
+msgid "Load examples from module JSON files"
+msgstr "Carregar exemplos de arquivos JSON de módulos"
+
+#: index.html:1460 tablet7in.html:1721
+msgid "Load Examples"
+msgstr "Carregar exemplos"
+
+#: index.html:1462
+msgid "Show all keyboard shortcuts"
+msgstr "Exibir todos os atalhos de teclado"
+
+#: index.html:1474 index.html:1475 tablet7in.html:1736
+msgid "Redo"
+msgstr "Refazer"
+
+#: index.html:1477 index.html:1478 index.html:1648 tablet7in.html:1739
+#: tablet7in.html:1909
+msgid "Find"
+msgstr "Localizar"
+
+#: index.html:1480 index.html:1481 index.html:1649 tablet7in.html:1742
+#: tablet7in.html:1910
+msgid "Replace"
+msgstr "Substituir"
+
+#: index.html:1489 index.html:1629 tablet7in.html:1890
+msgid "Toggle Comment"
+msgstr "Alternar comentário"
+
+#: index.html:1490 tablet7in.html:1751
+msgid "Comment"
+msgstr "Comentar"
+
+#: index.html:1492 index.html:1493 index.html:1630 tablet7in.html:1754
+#: tablet7in.html:1891
+msgid "Indent"
+msgstr "Indentar"
+
+#: index.html:1495 index.html:1496 tablet7in.html:1757
+msgid "Outdent"
+msgstr "Desindentar"
+
+#: index.html:1498
+msgid "Auto Format"
+msgstr "Formatar automaticamente"
+
+#: index.html:1499 tablet7in.html:1760
+msgid "Format"
+msgstr "Formato"
+
+#: index.html:1507 index.html:1508 tablet7in.html:1769
+msgid "Fold All"
+msgstr "Recolher tudo"
+
+#: index.html:1510 index.html:1511 tablet7in.html:1772
+msgid "Unfold All"
+msgstr "Expandir tudo"
+
+#: index.html:1521 tablet7in.html:1782
+msgid "Theme"
+msgstr "Tema"
+
+#: index.html:1598
+msgid "Revalidate all functions (refresh colors)"
+msgstr "Revalidar todas as funções (atualizar cores)"
+
+#: index.html:1599 tablet7in.html:1860
+msgid "Revalidate"
+msgstr "Revalidar"
+
+#: index.html:1601
+msgid "Automatically validate functions while typing"
+msgstr "Validar funções automaticamente durante a digitação"
+
+#: index.html:1604 tablet7in.html:1865
+msgid "Auto Validation"
+msgstr "Validação automática"
+
+#: index.html:1606 tablet7in.html:1867
+msgid "Total lines in editor"
+msgstr "Total de linhas no editor"
+
+#: index.html:1608 tablet7in.html:1869
+msgid "lines"
+msgstr "linhas"
+
+#: index.html:1621 tablet7in.html:1882
+msgid "Shortcuts:"
+msgstr "Atalhos:"
+
+#: index.html:1628 tablet7in.html:1889
+msgid "Autocomplete"
+msgstr "Autocompletar"
+
+#: index.html:1631 tablet7in.html:1892
+msgid "Indent More"
+msgstr "Aumentar indentação"
+
+#: index.html:1632 tablet7in.html:1893
+msgid "Indent Less"
+msgstr "Diminuir indentação"
+
+#: index.html:1635 tablet7in.html:1896
+msgid "Delete Line"
+msgstr "Excluir linha"
+
+#: index.html:1636 tablet7in.html:1897
+msgid "Kill to Line End"
+msgstr "Apagar até o fim da linha"
+
+#: index.html:1637 tablet7in.html:1898
+msgid "Copy Current Line"
+msgstr "Copiar linha atual"
+
+#: index.html:1638 tablet7in.html:1899
+msgid "Move Line Up"
+msgstr "Mover linha para cima"
+
+#: index.html:1639 tablet7in.html:1900
+msgid "Move Line Down"
+msgstr "Mover linha para baixo"
+
+#: index.html:1640 tablet7in.html:1901
+msgid "Copy Line Up"
+msgstr "Copiar linha para cima"
+
+#: index.html:1641 tablet7in.html:1902
+msgid "Copy Line Down"
+msgstr "Copiar linha para baixo"
+
+#: index.html:1652 tablet7in.html:1913
+msgid "Go to Start"
+msgstr "Ir para o início"
+
+#: index.html:1653 tablet7in.html:1914
+msgid "Go to End"
+msgstr "Ir para o fim"
+
+#: index.html:1661 tablet7in.html:1922
+msgid "Clear output"
+msgstr "Limpar saída"
+
+#: index.html:1664 tablet7in.html:1925
+msgid "Output will appear here after running scripts..."
+msgstr "A saída aparecerá aqui após a execução dos scripts..."
+
+#: index.html:1674 tablet7in.html:1935
+msgid "Quick Reference"
+msgstr "Referência rápida"
+
+#: index.html:1676 tablet7in.html:1937
+msgid "Search functions..."
+msgstr "Pesquisar funções..."
+
+#: index.html:1688 tablet7in.html:1949
+msgid "Installed Scripts"
+msgstr "Scripts instalados"
+
+#: index.html:1691 tablet7in.html:1952
+msgid "Filter scripts..."
+msgstr "Filtrar scripts..."
+
+#: index.html:1693 tablet7in.html:1954
+msgid "Loading scripts..."
+msgstr "Carregando scripts..."
+
+#: index.html:1701 tablet7in.html:1962
+msgid "Execution History"
+msgstr "Histórico de execução"
+
+#: index.html:1704 tablet7in.html:1965
+msgid "No execution history yet"
+msgstr "Ainda não há histórico de execução"
+
+#: index.html:1732 tablet7in.html:1993
+msgid "Search categorized actions... | Esc to reset"
+msgstr "Pesquisar ações por categoria... | Esc para redefinir"
+
+#: index.html:1747 tablet7in.html:2008
 msgid "Run/toggle action"
 msgstr "Executar/alternar ação"
 
-#: index.html:1217 tablet7in.html:1294
-msgid "Planet map"
-msgstr "Mapa planetário"
+#: index.html:1767 tablet7in.html:2415
+msgid "Active script:"
+msgstr "Script ativo:"
 
-#: index.html:1218 tablet7in.html:1295
+#: index.html:1771 tablet7in.html:2420
+msgid "Run selected script"
+msgstr "Executar o script selecionado"
+
+#: index.html:1772 tablet7in.html:2421
+msgid "Stop current script"
+msgstr "Parar o script atual"
+
+#: index.html:1794 tablet7in.html:2028
+msgid "Category"
+msgstr "Categoria"
+
+#: index.html:1804 tablet7in.html:2038
+msgid "Parameters"
+msgstr "Parâmetros"
+
+#: index.html:1815 tablet7in.html:2049
+msgid "What do you want to do?"
+msgstr "O que você deseja fazer?"
+
+#: index.html:1821 tablet7in.html:2055
+msgid "Select action"
+msgstr "Selecionar ação"
+
+#: index.html:1828 tablet7in.html:2062
+msgid "Enter parameters"
+msgstr "Inserir parâmetros"
+
+#: index.html:1831 tablet7in.html:2065
+msgid "Generate Code"
+msgstr "Gerar código"
+
+#: index.html:1836 tablet7in.html:2070
+msgid "Generated Code"
+msgstr "Código gerado"
+
+#: index.html:1850 tablet7in.html:2084
+msgid "Send to Stellarium"
+msgstr "Enviar para o Stellarium"
+
+#: index.html:1851 tablet7in.html:2085
+msgid "Insert in Editor"
+msgstr "Inserir no editor"
+
+#: index.html:1863 tablet7in.html:2097
+msgid "Quick Examples"
+msgstr "Exemplos rápidos"
+
+#: index.html:1865 tablet7in.html:2099
+msgid "View the Moon"
+msgstr "Visualizar a Lua"
+
+#: index.html:1866 tablet7in.html:2100
+msgid "Observe from Cairo, Egypt"
+msgstr "Observar do Cairo, Egito"
+
+#: index.html:1867 tablet7in.html:2101
+msgid "Center View on Jupiter"
+msgstr "Centralizar a visualização em Júpiter"
+
+#: index.html:1868 tablet7in.html:2102
+msgid "Speed Up Time (1h/sec)"
+msgstr "Acelerar o tempo (1h/s)"
+
+#: index.html:1869 tablet7in.html:2103
+msgid "Toggle Equatorial Grid"
+msgstr "Alternar grade equatorial"
+
+#: index.html:1870 tablet7in.html:2104
+msgid "Capture Screenshot"
+msgstr "Capturar tela"
+
+#: index.html:1871 tablet7in.html:2105
+msgid "Toggle Atmosphere"
+msgstr "Alternar atmosfera"
+
+#: index.html:1872 tablet7in.html:2106
+msgid "Toggle Constellation Lines"
+msgstr "Alternar linhas das constelações"
+
+#: index.html:1873 tablet7in.html:2107
+msgid "Zoom to Andromeda Galaxy"
+msgstr "Ampliar até a Galáxia de Andrômeda"
+
+#: index.html:1878 tablet7in.html:2112
+msgid "Recent Codes"
+msgstr "Códigos recentes"
+
+#: index.html:1880 tablet7in.html:2114
+msgid "No codes generated yet"
+msgstr "Nenhum código gerado ainda"
+
+#: index.html:1902 tablet7in.html:2136
+msgid "Select Type"
+msgstr "Selecionar tipo"
+
+#: index.html:1904 tablet7in.html:2138
+msgid "Select type"
+msgstr "Selecionar tipo"
+
+#: index.html:1906 tablet7in.html:2140
+msgid "Property"
+msgstr "Propriedade"
+
+#: index.html:1916 tablet7in.html:2150
+msgid "Select an Action"
+msgstr "Selecionar uma ação"
+
+#: index.html:1922 tablet7in.html:2156
+msgid "Select a Property"
+msgstr "Selecionar uma propriedade"
+
+#: index.html:1933 tablet7in.html:2160
+msgid "Custom Label"
+msgstr "Rótulo personalizado"
+
+#: index.html:1934
+msgid "Enter display name... Esc to clear"
+msgstr "Digite o nome a ser exibido... Esc para limpar"
+
+#: index.html:1939 tablet7in.html:2172
+msgid "Preview"
+msgstr "Prévia"
+
+#: index.html:1941 tablet7in.html:2174
+msgid "Select a category and item to see preview"
+msgstr "Selecione uma categoria e um item para ver a prévia"
+
+#: index.html:1947 tablet7in.html:2180
+msgid "Generated"
+msgstr "Gerado"
+
+#: index.html:1953 tablet7in.html:2186
+msgid "Select an item to generate"
+msgstr "Selecione um item para gerar"
+
+#: index.html:1962 tablet7in.html:2195
+msgid "Add to My Buttons"
+msgstr "Adicionar aos meus botões"
+
+#: index.html:1963 tablet7in.html:2196
+msgid "Add All Actions"
+msgstr "Adicionar todas as ações"
+
+#: index.html:1964 tablet7in.html:2197
+msgid "Add All Properties"
+msgstr "Adicionar todas as propriedades"
+
+#: index.html:1970 tablet7in.html:2203
+msgid "Add Category Actions"
+msgstr "Adicionar ações da categoria"
+
+#: index.html:1972 tablet7in.html:2205
+msgid "Add Category Properties"
+msgstr "Adicionar propriedades da categoria"
+
+#: index.html:1977 tablet7in.html:2210
+msgid "My Custom Buttons"
+msgstr "Meus botões personalizados"
+
+#: index.html:1982 tablet7in.html:2215
+msgid "No custom buttons yet. Add some from the generator above."
+msgstr "Ainda não há botões personalizados. Adicione alguns no gerador acima."
+
+#: index.html:1988 tablet7in.html:2221
+msgid "Clear All"
+msgstr "Limpar tudo"
+
+#: index.html:2001 tablet7in.html:2234
+msgid "Services & Actions"
+msgstr "Serviços e ações"
+
+#: index.html:2002 tablet7in.html:2235
+msgid "Filter..."
+msgstr "Filtrar..."
+
+#: index.html:2005 tablet7in.html:2238
+msgid "Loading services..."
+msgstr "Carregando serviços..."
+
+#: index.html:2015 tablet7in.html:2248
+msgid "Interactive Testing Environment for Stellarium Remote Control API"
+msgstr "Ambiente de testes interativo da API de controle remoto do Stellarium"
+
+#: index.html:2019 tablet7in.html:2252
+msgid "What is the API Explorer?"
+msgstr "O que é o Explorador de API?"
+
+#: index.html:2181
+msgid "Generate tour scripts for any object type loaded by Stellarium"
+msgstr ""
+"Gerar scripts de passeio para qualquer tipo de objeto carregado pelo "
+"Stellarium"
+
+#: index.html:2191
+msgid "1. Select Object Type"
+msgstr "1. Selecionar tipo de objeto"
+
+#: index.html:2198
+msgid "Use translated names (i18n)"
+msgstr "Usar nomes traduzidos (i18n)"
+
+#: index.html:2200
+msgid "uses current UI language"
+msgstr "usa o idioma atual da interface"
+
+#: index.html:2206
+msgid "Loading object types from Stellarium..."
+msgstr "Carregando tipos de objeto do Stellarium..."
+
+#: index.html:2217
+msgid "2. Select Objects"
+msgstr "2. Selecionar objetos"
+
+#: index.html:2227
+msgid "pick specific objects"
+msgstr "escolher objetos específicos"
+
+#: index.html:2245
+msgid "Select an object type above to load its objects"
+msgstr "Selecione acima um tipo de objeto para carregar seus objetos"
+
+#: index.html:2254
+msgid "3. Script Options"
+msgstr "3. Opções do script"
+
+#: index.html:2285
+msgid ""
+"When checked, Stellarium automatically chooses the zoom level for each "
+"object based on its angular size. This uses StelMovementMgr.autoZoomIn() and"
+" autoZoomOut() instead of the fixed Zoom FOV and Overview FOV values above. "
+"Recommended for tours that mix very different object sizes (e.g. large "
+"nebulae and compact planetary nebulae)."
+msgstr ""
+"Quando marcada, esta opção faz com que o Stellarium escolha automaticamente "
+"o nível de zoom de cada objeto com base em seu tamanho angular. Isso utiliza"
+" StelMovementMgr.autoZoomIn() e autoZoomOut() em vez dos valores fixos de "
+"campo de visão do zoom e campo de visão geral definidos acima. Recomendado "
+"para passeios que combinam objetos de tamanhos muito diferentes (por "
+"exemplo, nebulosas grandes e nebulosas planetárias compactas)."
+
+#: index.html:2288
+msgid "Auto-zoom (use object angular size)"
+msgstr "Zoom automático (usar o tamanho angular do objeto)"
+
+#: index.html:2291
+msgid ""
+"Uses StelMovementMgr.autoZoomIn() and autoZoomOut() instead of zoomTo()"
+msgstr "Usa StelMovementMgr.autoZoomIn() e autoZoomOut() em vez de zoomTo()"
+
+#: index.html:2292
+msgid "uses StelMovementMgr.autoZoomIn/autoZoomOut"
+msgstr "usa StelMovementMgr.autoZoomIn/autoZoomOut"
+
+#: index.html:2299
+msgid "Show object name labels on screen"
+msgstr "Exibir nomes dos objetos na tela"
+
+#: index.html:2304
+msgid "Show selection markers"
+msgstr "Exibir marcadores de seleção"
+
+#: index.html:2311
+msgid "save/restore full display state"
+msgstr "salvar/restaurar o estado completo da exibição"
+
+#: index.html:2318
+msgid "Lock current observer location and time"
+msgstr "Fixar a localização e o horário atual do observador"
+
+#: index.html:2320
+msgid "reproducible sky"
+msgstr "céu reproduzível"
+
+#: index.html:2328
+msgid "Object Highlighting"
+msgstr "Destaque de objetos"
+
+#: index.html:2334
+msgid "Draw marker on selected object"
+msgstr "Desenhar marcador no objeto selecionado"
+
+#: index.html:2338
+msgid "Shape:"
+msgstr "Forma:"
+
+#: index.html:2340
+msgid "Cross"
+msgstr "Cruz"
+
+#: index.html:2341
+msgid "Circle"
+msgstr "Círculo"
+
+#: index.html:2342
+msgid "Ellipse"
+msgstr "Elipse"
+
+#: index.html:2343
+msgid "Square"
+msgstr "Quadrado"
+
+#: index.html:2344
+msgid "Dotted Circle"
+msgstr "Círculo pontilhado"
+
+#: index.html:2345
+msgid "Circled Cross"
+msgstr "Cruz circulada"
+
+#: index.html:2346
+msgid "Dashed Square"
+msgstr "Quadrado tracejado"
+
+#: index.html:2347
+msgid "Squared Dotted Circle"
+msgstr "Círculo pontilhado em quadrado"
+
+#: index.html:2348
+msgid "Crossed Circle"
+msgstr "Círculo com cruz"
+
+#: index.html:2349
+msgid "Target"
+msgstr "Alvo"
+
+#: index.html:2350
+msgid "Gear"
+msgstr "Engrenagem"
+
+#: index.html:2351
+msgid "Disk"
+msgstr "Disco"
+
+#: index.html:2354
+msgid "Color"
+msgstr "Cor"
+
+#: index.html:2364
+msgid "Keep marker after leaving object"
+msgstr "Manter o marcador após sair do objeto"
+
+#: index.html:2366
+msgid "markers persist across the tour"
+msgstr "os marcadores permanecem durante todo o passeio"
+
+#: index.html:2373
+msgid "Show label next to selected object"
+msgstr "Exibir rótulo ao lado do objeto selecionado"
+
+#: index.html:2377
+msgid "Color:"
+msgstr "Cor:"
+
+#: index.html:2383
+msgid "Position:"
+msgstr "Posição:"
+
+#: index.html:2385
+msgid "North"
+msgstr "Norte"
+
+#: index.html:2386
+msgid "South"
+msgstr "Sul"
+
+#: index.html:2389
+msgid "NE"
+msgstr "NE"
+
+#: index.html:2390
+msgid "NW"
+msgstr "NO"
+
+#: index.html:2391
+msgid "SE"
+msgstr "SE"
+
+#: index.html:2392
+msgid "SW"
+msgstr "SO"
+
+#: index.html:2395
+msgid "Connect:"
+msgstr "Conectar:"
+
+#: index.html:2399
+msgid "Text only"
+msgstr "Somente texto"
+
+#: index.html:2406
+msgid "Keep label after leaving object"
+msgstr "Manter o rótulo após sair do objeto"
+
+#: index.html:2408
+msgid "labels persist across the tour"
+msgstr "os rótulos permanecem durante o passeio"
+
+#: index.html:2413
+msgid "Cleanup at end of tour:"
+msgstr "Limpeza ao final do passeio:"
+
+#: index.html:2417
+msgid "Delete all markers at end"
+msgstr "Excluir todos os marcadores ao final"
+
+#: index.html:2422
+msgid "Delete all labels at end"
+msgstr "Excluir todos os rótulos ao final"
+
+#: index.html:2434
+msgid "Deep Sky Options"
+msgstr "Opções de céu profundo"
+
+#: index.html:2440
+msgid "Show DSO hints (markers)"
+msgstr "Exibir indicações de DSO (marcadores)"
+
+#: index.html:2445
+msgid "Hints amount:"
+msgstr "Quantidade de indicações:"
+
+#: index.html:2451
+msgid "Labels amount:"
+msgstr "Quantidade de rótulos:"
+
+#: index.html:2461
+msgid "Enable DSS background survey"
+msgstr "Ativar o levantamento DSS como plano de fundo"
+
+#: index.html:2463
+msgid "real photographic sky background via ToastMgr"
+msgstr "plano de fundo fotográfico real do céu por meio de ToastMgr"
+
+#: index.html:2466
+msgid "DSS visibility time:"
+msgstr "Tempo de visibilidade do DSS:"
+
+#: index.html:2476
+msgid "Show outlines for large DSOs"
+msgstr "Exibir contornos de DSO grandes"
+
+#: index.html:2482
+msgid "Proportional hints (size = real angular size)"
+msgstr "Indicações proporcionais (tamanho = tamanho angular real)"
+
+#: index.html:2490
+msgid ""
+"Filter which catalogs are visible. These options are mutually exclusive."
+msgstr ""
+"Filtrar quais catálogos estão visíveis. Essas opções são mutuamente "
+"exclusivas."
+
+#: index.html:2491
+msgid "Catalog filters:"
+msgstr "Filtros de catálogo:"
+
+#: index.html:2495
+msgid ""
+"Show only Messier objects. Equivalent to NebulaMgr.setCatalogFilters(4). Use"
+" this if you want the tour to contain only M1..M110. For more details on "
+"setCatalogFilters, see the Quick Reference panel in the Script Editor tab."
+msgstr ""
+"Exibir somente objetos Messier. Equivalente a "
+"NebulaMgr.setCatalogFilters(4). Use esta opção se quiser que o passeio "
+"contenha apenas M1..M110. Para mais detalhes sobre setCatalogFilters, "
+"consulte o painel Referência rápida na aba Editor de scripts."
+
+#: index.html:2498
+msgid "Show only Messier objects"
+msgstr "Exibir somente objetos Messier"
+
+#: index.html:2501
+msgid "NebulaMgr.setCatalogFilters(4)"
+msgstr "NebulaMgr.setCatalogFilters(4)"
+
+#: index.html:2506
+msgid ""
+"Show only the three standard catalogs: Messier, NGC, and IC. Equivalent to "
+"NebulaMgr.selectStandardCatalogs(). Recommended for traditional observing "
+"tours. See the Quick Reference panel in the Script Editor tab for other "
+"catalog combinations."
+msgstr ""
+"Exibir somente os três catálogos padrão: Messier, NGC e IC. Equivalente a "
+"NebulaMgr.selectStandardCatalogs(). Recomendado para passeios tradicionais "
+"de observação. Consulte o painel Referência rápida na aba Editor de scripts "
+"para outras combinações de catálogos."
+
+#: index.html:2509
+msgid "Standard catalogs only (M, NGC, IC)"
+msgstr "Somente catálogos padrão (M, NGC, IC)"
+
+#: index.html:2512
+msgid "NebulaMgr.selectStandardCatalogs()"
+msgstr "NebulaMgr.selectStandardCatalogs()"
+
+#: index.html:2517
+msgid ""
+"Show all deep-sky catalogs loaded by Stellarium (Messier, NGC, IC, and any "
+"other enabled catalogs). Equivalent to NebulaMgr.selectAllCatalogs(). Use "
+"this if you want the complete set of objects. For detailed information about"
+" selectAllCatalogs, see the Quick Reference panel in the Script Editor tab."
+msgstr ""
+"Exibir todos os catálogos de objetos de céu profundo carregados pelo "
+"Stellarium (Messier, NGC, IC e quaisquer outros catálogos ativados). "
+"Equivalente a NebulaMgr.selectAllCatalogs(). Use esta opção se quiser o "
+"conjunto completo de objetos. Para informações detalhadas sobre "
+"selectAllCatalogs, consulte o painel Referência rápida na aba Editor de "
+"scripts."
+
+#: index.html:2520
+msgid "Show all catalogs"
+msgstr "Exibir todos os catálogos"
+
+#: index.html:2523
+msgid "NebulaMgr.selectAllCatalogs()"
+msgstr "NebulaMgr.selectAllCatalogs()"
+
+#: index.html:2536
+msgid "Generate Script"
+msgstr "Gerar script"
+
+#: index.html:2542 index.html:4925
+msgid "Send to Script Editor"
+msgstr "Enviar ao editor de scripts"
+
+#: index.html:2545
+msgid "How to use the Scripts Generator"
+msgstr "Como usar o gerador de scripts"
+
+#: index.html:2553
+msgid "Preview (read-only):"
+msgstr "Prévia (somente leitura):"
+
+#: index.html:2554
+msgid "Generated script will appear here."
+msgstr "O script gerado aparecerá aqui."
+
+#: index.html:2566
+msgid "API Status"
+msgstr "Status da API"
+
+#: index.html:2569
+msgid "Checking connection..."
+msgstr "Verificando conexão..."
+
+#: index.html:2576
+msgid "Current Selection"
+msgstr "Seleção atual"
+
+#: index.html:2579
+msgid "Nothing selected yet"
+msgstr "Nada selecionado ainda"
+
+#: index.html:2586
+msgid "Quick Help"
+msgstr "Ajuda rápida"
+
+#: index.html:2588
+msgid "How it works:"
+msgstr "Como funciona:"
+
+#: index.html:2590
+msgid "Select an object type from panel 1 (e.g. Nebulae, Messier Catalogue)."
+msgstr ""
+"Selecione um tipo de objeto no painel 1 (p. ex., Nebulosas ou Catálogo "
+"Messier)."
+
+#: index.html:2591
+msgid "The objects of that type load automatically in panel 2."
+msgstr "Os objetos desse tipo são carregados automaticamente no painel 2."
+
+#: index.html:2592
+msgid ""
+"Either include ALL objects, or enable Multi-Select to pick specific ones."
+msgstr ""
+"Inclua TODOS os objetos ou ative a seleção múltipla para escolher objetos "
+"específicos."
+
+#: index.html:2593
+msgid "Adjust options in panel 3 (duration, FOV, labels...)."
+msgstr "Ajuste as opções no painel 3 (duração, FOV, rótulos...)."
+
+#: index.html:2594
+msgid "Click Generate Script — the result appears in the preview."
+msgstr "Clique em Gerar script - o resultado aparecerá na prévia."
+
+#: index.html:2595
+msgid "Use 'Send to Script Editor' to open it in the editor and run it."
+msgstr ""
+"Use 'Enviar ao editor de scripts' para abri-lo no editor e executá-lo."
+
+#: index.html:2598
+msgid "Tip:"
+msgstr "Dica:"
+
+#: index.html:2599
+msgid ""
+"The i18n checkbox controls whether names appear in your UI language or in "
+"English. This affects both the generated script content and the preview."
+msgstr ""
+"A caixa de seleção i18n controla se os nomes aparecem no idioma da interface"
+" ou em inglês. Isso afeta tanto o conteúdo do script gerado quanto a prévia."
+
+#: index.html:2626 tablet7in.html:2449
 msgid "Planet map pointer"
 msgstr "Ponteiro do mapa planetário"
 
-#: index.html:1222 tablet7in.html:1299
+#: index.html:2631
+msgid "Reset zoom"
+msgstr "Redefinir zoom"
+
+#: index.html:2638 tablet7in.html:2453
 msgid "Type to search location"
 msgstr "Digite para pesquisar um local"
 
-#: index.html:1258 tablet7in.html:1328
+#: index.html:2640
+msgid "Radius:"
+msgstr "Raio:"
+
+#: index.html:2690
+msgid "Place"
+msgstr "Local"
+
+#: index.html:2766 tablet7in.html:131
+msgid "Scenery3d"
+msgstr "Scenery3d"
+
+#: index.html:2784 tablet7in.html:2482
 msgid "Interaction"
 msgstr "Interação"
 
-#: index.html:1259 tablet7in.html:1329
+#: index.html:2785 tablet7in.html:2483
 msgid "Current scene:"
 msgstr "Cena atual:"
 
-#: index.html:1262 tablet7in.html:1332
+#: index.html:2789 tablet7in.html:2486
 msgid "View controls"
 msgstr "Controles de visualização"
 
-#: index.html:1268 tablet7in.html:1338
+#: index.html:2795 tablet7in.html:2492
 msgid "Movement controls"
 msgstr "Controles de movimento"
 
-#: index.html:1280 tablet7in.html:1350
+#: index.html:2870 index.html:2875 tablet7in.html:2504
 msgid "Torchlight"
 msgstr "Lanterna"
 
-#: index.html:1287 tablet7in.html:1357
+#: index.html:2923
+msgid "Position on screen"
+msgstr "Posição na tela"
+
+#: index.html:3083 tablet7in.html:2511
 msgid "Scene selection"
 msgstr "Seleção de cena"
 
-#: index.html:1291 tablet7in.html:1361
+#: index.html:3086 tablet7in.html:2515
 msgid "Load selected scene"
 msgstr "Carregar a cena selecionada"
 
-#: index.html:1304 tablet7in.html:1373
+#: index.html:3254 index.html:3293 index.html:3335 index.html:3381
+#: index.html:3420 index.html:3459
+msgid "Enable this line"
+msgstr "Ativar esta linha"
+
+#: index.html:3265 index.html:3304
+msgid "Azimuth (degrees)"
+msgstr "Azimute (graus)"
+
+#: index.html:3271 index.html:3310 index.html:3356 index.html:3398
+#: index.html:3437 index.html:3476 index.html:4937
+msgid "Label"
+msgstr "Rótulo"
+
+#: index.html:3348 index.html:3392
+msgid "Altitude (degrees)"
+msgstr "Altitude (graus)"
+
+#: index.html:3357
+msgid "Custom label"
+msgstr "Rótulo personalizado"
+
+#: index.html:3431 index.html:3470
+msgid "Declination (J2000 degrees)"
+msgstr "Declinação (graus J2000)"
+
+#: index.html:3609 index.html:3610 index.html:3611 index.html:3612
+#: index.html:3613 index.html:3614 tablet7in.html:658
+msgid "Current Planet:"
+msgstr "Planeta Atual:"
+
+#: index.html:3651 tablet7in.html:648
+msgid "Line width:"
+msgstr "Largura da linha:"
+
+#: index.html:4134
+msgid "normal"
+msgstr "normal"
+
+#: index.html:4190 tablet7in.html:2526
 msgid "Scan"
 msgstr "Procurar"
 
-#: index.html:1311 tablet7in.html:1380
+#: index.html:4197 tablet7in.html:2533
 msgid "Controller Settings"
 msgstr "Configurações do Controle"
 
-#: index.html:1314 tablet7in.html:1383
+#: index.html:4200 tablet7in.html:2536
 msgid "Active Device:"
 msgstr "Dispositivo Ativo:"
 
-#: index.html:1322 tablet7in.html:1391
+#: index.html:4208 tablet7in.html:2544
 msgid "Device:"
 msgstr "Dispositivo:"
 
-#: index.html:1330 tablet7in.html:1399
+#: index.html:4216 tablet7in.html:2552
 msgid "Vendor:"
 msgstr "Fabricante:"
 
-#: index.html:1334 tablet7in.html:1403
+#: index.html:4220 tablet7in.html:2556
 msgid "Device ID:"
 msgstr "ID do Dispositivo:"
 
-#: index.html:1338 tablet7in.html:1407
+#: index.html:4224 tablet7in.html:2560
 msgid "Buttons/Axes:"
 msgstr "Botões/Eixos:"
 
-#: index.html:1344 tablet7in.html:1413
+#: index.html:4230 tablet7in.html:2566
 msgid "Joystick Preview"
 msgstr "Prévia do Joystick"
 
-#: index.html:1350 tablet7in.html:1419
+#: index.html:4236 tablet7in.html:2572
 msgid "Left Stick"
 msgstr "Analógico Esquerdo"
 
-#: index.html:1351 tablet7in.html:1420
+#: index.html:4237 tablet7in.html:2573
 msgid "View movement"
 msgstr "Movimento da visualização"
 
-#: index.html:1354 tablet7in.html:1423
+#: index.html:4240 tablet7in.html:2576
 msgid "Direction:"
 msgstr "Direção:"
 
-#: index.html:1360 tablet7in.html:1429
+#: index.html:4246 tablet7in.html:2582
 msgid "Invert X"
 msgstr "Inverter X"
 
-#: index.html:1364 index.html:1383 tablet7in.html:1433 tablet7in.html:1452
+#: index.html:4250 index.html:4269 tablet7in.html:2586 tablet7in.html:2605
 msgid "Invert Y"
 msgstr "Inverter Y"
 
-#: index.html:1373 tablet7in.html:1442
+#: index.html:4259 tablet7in.html:2595
 msgid "Right Stick"
 msgstr "Analógico Direito"
 
-#: index.html:1374 tablet7in.html:1443
+#: index.html:4260 tablet7in.html:2596
 msgid "Continuous zoom"
 msgstr "Zoom contínuo"
 
-#: index.html:1377 tablet7in.html:1446
+#: index.html:4263 tablet7in.html:2599
 msgid "Current FOV:"
 msgstr "FOV atual:"
 
-#: index.html:1392 tablet7in.html:1461
+#: index.html:4278 tablet7in.html:2614
 msgid "Joystick Calibration"
 msgstr "Calibração do Joystick"
 
-#: index.html:1400 tablet7in.html:1469
+#: index.html:4286 tablet7in.html:2622
 msgid ""
 "Move joysticks in circles to calibrate center position. Press any button to "
 "finish."
@@ -1241,47 +2748,47 @@ msgstr ""
 "Mova os joysticks em círculos para calibrar a posição central. Pressione "
 "qualquer botão para concluir."
 
-#: index.html:1409 tablet7in.html:1478
+#: index.html:4295 tablet7in.html:2631
 msgid "Test Vibration"
 msgstr "Testar Vibração"
 
-#: index.html:1410 tablet7in.html:1479
+#: index.html:4296 tablet7in.html:2632
 msgid "Manual test (uses full intensity)"
 msgstr "Teste manual (usa intensidade máxima)"
 
-#: index.html:1415 tablet7in.html:1484
+#: index.html:4301 tablet7in.html:2637
 msgid "Vibration Feedback"
 msgstr "Feedback de Vibração"
 
-#: index.html:1416 tablet7in.html:1485
+#: index.html:4302 tablet7in.html:2638
 msgid "works in Chrome/Edge"
 msgstr "funciona no Chrome/Edge"
 
-#: index.html:1422 tablet7in.html:1491
+#: index.html:4308 tablet7in.html:2644
 msgid "Vibration Intensity:"
 msgstr "Intensidade de Vibração:"
 
-#: index.html:1431 tablet7in.html:1500
+#: index.html:4317 tablet7in.html:2653
 msgid "Sensitivity:"
 msgstr "Sensibilidade:"
 
-#: index.html:1440 tablet7in.html:1509
+#: index.html:4326 tablet7in.html:2662
 msgid "Deadzone:"
 msgstr "Zona Morta:"
 
-#: index.html:1449 tablet7in.html:1518
+#: index.html:4335 tablet7in.html:2671
 msgid "Zoom Speed:"
 msgstr "Velocidade de Zoom:"
 
-#: index.html:1458 tablet7in.html:1527
+#: index.html:4344 tablet7in.html:2680
 msgid "Movement Speed:"
 msgstr "Velocidade de Movimento:"
 
-#: index.html:1468 tablet7in.html:1537
+#: index.html:4354 tablet7in.html:2690
 msgid "Button Customization"
 msgstr "Personalização de Botões"
 
-#: index.html:1475 tablet7in.html:1544
+#: index.html:4361 tablet7in.html:2697
 msgid ""
 "Each connected controller has its own independent profile. Select a device "
 "from 'Active Device' to customize."
@@ -1289,23 +2796,23 @@ msgstr ""
 "Cada controle conectado possui seu próprio perfil independente. Selecione um"
 " dispositivo em 'Dispositivo Ativo' para personalizar."
 
-#: index.html:1479 tablet7in.html:1548
+#: index.html:4365 tablet7in.html:2701
 msgid "Reset Mappings"
 msgstr "Redefinir Mapeamentos"
 
-#: index.html:1480 tablet7in.html:1549
+#: index.html:4366 tablet7in.html:2702
 msgid "Save Mappings"
 msgstr "Salvar Mapeamentos"
 
-#: index.html:1481 tablet7in.html:1550
+#: index.html:4367 tablet7in.html:2703
 msgid "Export Profile"
 msgstr "Exportar Perfil"
 
-#: index.html:1482 tablet7in.html:1551
+#: index.html:4368 tablet7in.html:2704
 msgid "Import Profile"
 msgstr "Importar Perfil"
 
-#: index.html:1485 tablet7in.html:1554
+#: index.html:4371 tablet7in.html:2707
 msgid ""
 "Profiles are saved per device and can be exported/imported for backup or "
 "sharing"
@@ -1313,11 +2820,11 @@ msgstr ""
 "Os perfis são salvos por dispositivo e podem ser exportados/importados para "
 "backup ou compartilhamento"
 
-#: index.html:1492 tablet7in.html:1561
+#: index.html:4378 tablet7in.html:2714
 msgid "Live Input Monitor"
 msgstr "Monitor de Entrada em Tempo Real"
 
-#: index.html:1493 tablet7in.html:1562
+#: index.html:4379 tablet7in.html:2715
 msgid ""
 "Real-time raw values from the browser's Gamepad API. Buttons show press "
 "state, Axes show visual meter. Use this panel to verify button and axis "
@@ -1327,34 +2834,34 @@ msgstr ""
 "indicam se estão pressionados e os eixos exibem indicadores visuais. Use "
 "este painel para verificar os mapeamentos de botões e eixos."
 
-#: index.html:1499 tablet7in.html:1568
+#: index.html:4385 tablet7in.html:2721
 msgid "Buttons"
 msgstr "Botões"
 
-#: index.html:1501 index.html:1508 index.html:1516 tablet7in.html:1570
-#: tablet7in.html:1577 tablet7in.html:1585
+#: index.html:4387 index.html:4394 index.html:4402 tablet7in.html:2723
+#: tablet7in.html:2730 tablet7in.html:2738
 msgid "Waiting for controller input..."
 msgstr "Aguardando comando do controle..."
 
-#: index.html:1506 tablet7in.html:1575
+#: index.html:4392 tablet7in.html:2728
 msgid "Axes"
 msgstr "Eixos"
 
-#: index.html:1514 tablet7in.html:1583
+#: index.html:4400 tablet7in.html:2736
 msgid "Device Information"
 msgstr "Informações do Dispositivo"
 
-#: index.html:1519 tablet7in.html:1588
+#: index.html:4405 tablet7in.html:2741
 msgid "Understanding Raw Values"
 msgstr "Entendendo os Valores Brutos"
 
-#: index.html:1520 tablet7in.html:1589
+#: index.html:4406 tablet7in.html:2742
 msgid "Buttons: Range 0.0 (not pressed) to 1.0 (green = fully pressed)."
 msgstr ""
 "Botões: faixa de 0,0 (não pressionado) a 1,0 (verde = totalmente "
 "pressionado)."
 
-#: index.html:1521 tablet7in.html:1590
+#: index.html:4407 tablet7in.html:2743
 msgid ""
 "Axes: -1.0 to 1.0 with visual meter Center position is 0.0. Triggers (L2/R2)"
 " show gradual values."
@@ -1362,7 +2869,7 @@ msgstr ""
 "Eixos: de -1,0 a 1,0 com indicador visual. A posição central é 0,0. Os "
 "gatilhos (L2/R2) apresentam valores graduais."
 
-#: index.html:1522 tablet7in.html:1591
+#: index.html:4408 tablet7in.html:2744
 msgid ""
 "Note: Different browsers may report the same physical button on different "
 "indices. Use this panel to identify the correct mapping for your setup."
@@ -1371,168 +2878,1545 @@ msgstr ""
 "diferentes. Use este painel para identificar o mapeamento correto para a sua"
 " configuração."
 
-#: index.html:1552 tablet7in.html:1620
+#: index.html:4437 tablet7in.html:2773
 msgid "No response from server"
 msgstr "Sem resposta do servidor"
 
-#: index.html:1553 tablet7in.html:1621
+#: index.html:4438 tablet7in.html:2774
 msgid "No response from server for %1 seconds. Is Stellarium still running?"
 msgstr ""
 "Sem resposta do servidor há %1 segundos. O Stellarium ainda está em "
 "execução?"
 
-#: tablet7in.html:35
+#: index.html:4450
+msgid "Constellation Controls"
+msgstr "Controles de constelações"
+
+#: index.html:4453
+msgid ""
+"These controls filter, navigate, and select constellations. Settings are "
+"remembered while you work with the current culture."
+msgstr ""
+"Estes controles filtram, navegam e selecionam constelações. As configurações"
+" são mantidas enquanto você trabalha com a cultura celeste atual."
+
+#: index.html:4456
+msgid "1. Filter Constellations"
+msgstr "1. Filtrar constelações"
+
+#: index.html:4459
+msgid ""
+"Shows only constellations currently above your horizon. When enabled, you "
+"will immediately see:"
+msgstr ""
+"Exibe somente as constelações que estão atualmente acima do seu horizonte. "
+"Quando ativado, você verá imediatamente:"
+
+#: index.html:4462
+msgid "A counter in the tab header showing 'visible / total' (e.g. 48 / 88)."
+msgstr ""
+"Um contador no cabeçalho da aba mostrando 'visíveis/total' (p. ex., 48/88)."
+
+#: index.html:4463
+msgid ""
+"A snapshot below the controls showing the observer location, UTC time, and "
+"Julian Day at which the filter was applied."
+msgstr ""
+"Um registro abaixo dos controles exibindo a localização do observador, o "
+"horário UTC e o Dia Juliano em que o filtro foi aplicado."
+
+#: index.html:4464
+msgid ""
+"The counter and the snapshot are refreshed automatically on the selected "
+"interval, so they always match the sky you see now."
+msgstr ""
+"O contador e o registro são atualizados automaticamente no intervalo "
+"selecionado para que correspondam sempre ao céu que você vê naquele momento."
+
+#: index.html:4467 index.html:4530 index.html:4572 index.html:4625
+msgid "Refresh visibility"
+msgstr "Atualizar visibilidade"
+
+#: index.html:4468
+msgid ""
+"Controls how often the snapshot and the filtered list are updated: 60s, "
+"180s, 7min, or Manual. In Manual mode, click the Refresh button to fetch a "
+"new snapshot. The refresh interval is shared across all four tabs — changing"
+" it here affects Asterisms, Lunar Mansions, and Stars too."
+msgstr ""
+"Controla a frequência com que o registro e a lista filtrada são atualizados:"
+" 60 s, 180 s, 7 min ou Manual. No modo Manual, clique no botão Atualizar "
+"para obter um novo registro. O intervalo de atualização é compartilhado "
+"pelas quatro abas e alterá-lo aqui também afeta Asterismos, Mansões Lunares "
+"e Estrelas."
+
+#: index.html:4471 index.html:4534 index.html:4576 index.html:4629
+msgid "Show names as"
+msgstr "Exibir nomes como"
+
+#: index.html:4472
+msgid ""
+"Default uses the name from index.json. Translated uses the name in your "
+"Stellarium language. Changing this is instant after the first fetch."
+msgstr ""
+"Padrão usa o nome de index.json. Traduzido usa o nome no idioma do "
+"Stellarium. A alteração é aplicada imediatamente após a primeira obtenção "
+"dos dados."
+
+#: index.html:4475 index.html:4538 index.html:4580
+msgid "2. Navigate"
+msgstr "2. Navegar"
+
+#: index.html:4477 index.html:4540 index.html:4582 index.html:4675
+msgid "Navigation FOV"
+msgstr "FOV da navegação"
+
+#: index.html:4478
+msgid ""
+"Zoom level applied when you click a constellation. Smaller values = more "
+"zoomed in. Useful for detailed views of small constellations."
+msgstr ""
+"Nível de zoom aplicado ao clicar em uma constelação. Valores menores = maior"
+" ampliação. Útil para visualizações detalhadas de constelações pequenas."
+
+#: index.html:4482
+msgid ""
+"Controls whether the constellation is isolated when you click it. When "
+"unchecked (default), the selected constellation is isolated: its own lines, "
+"boundaries, and artwork are shown, while OTHER constellations are hidden. "
+"The behavior of successive selections depends on two settings in the Options"
+" panel below:"
+msgstr ""
+"Controla se a constelação é isolada quando você clica nela. Quando "
+"desmarcada (padrão), a constelação selecionada é isolada: suas próprias "
+"linhas, limites e ilustrações são exibidos, enquanto as OUTRAS constelações "
+"ficam ocultas. O comportamento das seleções sucessivas depende de duas "
+"configurações no painel Opções abaixo:"
+
+#: index.html:4487
+msgid ""
+"Each newly selected constellation is added to the isolated set. Previously "
+"isolated ones remain visible. This lets you build a custom group of "
+"constellations on screen."
+msgstr ""
+"Cada constelação recém-selecionada é adicionada ao conjunto isolado. As que "
+"já estavam isoladas permanecem visíveis. Isso permite montar um grupo "
+"personalizado de constelações na tela."
+
+#: index.html:4491
+msgid ""
+"Only the most recently selected constellation is isolated. Selecting another"
+" one automatically releases the previous, so isolation follows your current "
+"selection."
+msgstr ""
+"Somente a constelação selecionada mais recentemente é isolada. Selecionar "
+"outra libera automaticamente a anterior, de modo que o isolamento acompanha "
+"sua seleção atual."
+
+#: index.html:4495
+msgid ""
+"When 'Navigate without Isolation' is checked, clicking merely moves the view"
+" to the constellation without changing which constellations are isolated. "
+"Use this when you want to explore the sky while keeping a fixed set of "
+"constellations visible."
+msgstr ""
+"Quando 'Navegar sem isolamento' está marcado, clicar apenas desloca a "
+"visualização até a constelação, sem alterar quais constelações estão "
+"isoladas. Use esta opção quando quiser explorar o céu mantendo um conjunto "
+"fixo de constelações visíveis."
+
+#: index.html:4498 index.html:4544 index.html:4586 index.html:4654
+msgid "3. Multi-Select Workflow"
+msgstr "3. Fluxo de trabalho com seleção múltipla"
+
+#: index.html:4500
+msgid ""
+"Multi-Select lets you build a custom list of constellations for a tour:"
+msgstr ""
+"A seleção múltipla permite criar uma lista personalizada de constelações "
+"para um passeio:"
+
+#: index.html:4503 index.html:4901
+msgid ""
+"(Optional) Enable 'Visible above horizon only' to narrow to tonight's sky."
+msgstr ""
+"(Opcional) Ative 'Somente visíveis acima do horizonte' para restringir a "
+"lista às constelações visíveis no céu desta noite."
+
+#: index.html:4504 index.html:4902
+msgid ""
+"Enable Multi-Select. Navigation is temporarily disabled and buttons become "
+"toggleable."
+msgstr ""
+"Ative a seleção múltipla. A navegação fica temporariamente desativada e os "
+"botões passam a funcionar como controles de alternância."
+
+#: index.html:4505
+msgid ""
+"Click constellations to add/remove them. The counter shows how many are "
+"selected."
+msgstr ""
+"Clique nas constelações para adicioná-las ou removê-las. O contador mostra "
+"quantas estão selecionadas."
+
+#: index.html:4506
+msgid ""
+"Click 'Generate Static Array Constellation Tour Script'. Only the selected "
+"constellations will be included, in the order they currently appear on "
+"screen."
+msgstr ""
+"Clique em 'Gerar script de passeio de constelações com array estático'. "
+"Somente as constelações selecionadas serão incluídas, na ordem em que "
+"aparecem atualmente na tela."
+
+#: index.html:4509
+msgid ""
+"Note: the Dynamic variant of the tour script (the other Generate button) "
+"ignores Multi-Select and always includes every constellation. It is "
+"automatically disabled while Multi-Select is active to avoid confusion."
+msgstr ""
+"Nota: a variante dinâmica do script de passeio (o outro botão Gerar) ignora "
+"a seleção múltipla e sempre inclui todas as constelações. Para evitar "
+"confusão, ela é desativada automaticamente enquanto a seleção múltipla está "
+"ativa."
+
+#: index.html:4512
+msgid ""
+"Example: Enable Multi-Select and click a handful of constellations. The "
+"generated script will contain exactly those, in the current sort order."
+msgstr ""
+"Exemplo: ative a seleção múltipla e clique em algumas constelações. O script"
+" gerado conterá exatamente essas constelações na ordem de classificação "
+"atual."
+
+#: index.html:4518
+msgid "Asterism Controls"
+msgstr "Controles de asterismos"
+
+#: index.html:4521
+msgid ""
+"These controls filter and navigate asterisms — informal star patterns within"
+" constellations (e.g. the Big Dipper, the Teapot)."
+msgstr ""
+"Estes controles filtram e permitem navegar pelos asterismos - padrões "
+"estelares informais dentro das constelações (p. ex., o Grande Carro e o "
+"Bule)."
+
+#: index.html:4524
+msgid "1. Filter Asterisms"
+msgstr "1. Filtrar asterismos"
+
+#: index.html:4527
+msgid ""
+"Shows only asterisms currently above your horizon. On first activation the "
+"list is fetched from Stellarium (may take a moment for large cultures). The "
+"counter and the location/time snapshot below the controls are refreshed "
+"automatically on the selected interval."
+msgstr ""
+"Exibe somente os asterismos que estão atualmente acima do seu horizonte. Na "
+"primeira ativação, a lista é obtida do Stellarium (isso pode levar algum "
+"tempo em culturas celestes grandes). O contador e o registro de localização "
+"e horário abaixo dos controles são atualizados automaticamente no intervalo "
+"selecionado."
+
+#: index.html:4531 index.html:4573 index.html:4626
+msgid ""
+"60s / 180s / 7min / Manual. In Manual mode, click the Refresh button to "
+"fetch a new snapshot. The interval is shared across all four tabs."
+msgstr ""
+"60 s/180 s/ 7 min/Manual. No modo Manual, clique no botão Atualizar para "
+"obter um novo registro. O intervalo é compartilhado pelas quatro abas."
+
+#: index.html:4535 index.html:4577
+msgid ""
+"Default (from index.json) or Translated (from your Stellarium language)."
+msgstr "Padrão (de index.json) ou Traduzido (no idioma do Stellarium)."
+
+#: index.html:4541
+msgid ""
+"Zoom level applied when you click an asterism. Asterisms are usually smaller"
+" than constellations, so a smaller FOV may give a better view."
+msgstr ""
+"Nível de zoom aplicado ao clicar em um asterismo. Os asterismos geralmente "
+"são menores do que as constelações, portanto, um FOV menor pode proporcionar"
+" uma visualização melhor."
+
+#: index.html:4546
+msgid "Multi-Select builds a custom list of asterisms for a tour:"
+msgstr ""
+"A seleção múltipla permite criar uma lista personalizada de asterismos para "
+"um passeio:"
+
+#: index.html:4549 index.html:4591
+msgid "(Optional) Filter by visibility to see only what is up tonight."
+msgstr ""
+"(Opcional) Filtre por visibilidade para ver somente os asterismos que estão "
+"visíveis esta noite."
+
+#: index.html:4550
+msgid "Enable Multi-Select. The counter shows how many you have picked."
+msgstr ""
+"Ative a seleção múltipla. O contador mostra quantos asterismos você "
+"selecionou."
+
+#: index.html:4551
+msgid ""
+"Click 'Generate Asterisms Tour Script'. Only the selected asterisms will be "
+"included, in the current display order."
+msgstr ""
+"Clique em 'Gerar script de passeio de asterismos'. Somente os asterismos "
+"selecionados serão incluídos, na ordem de exibição atual."
+
+#: index.html:4554
+msgid ""
+"Example: Select only the asterisms of one season (e.g. the Summer Triangle, "
+"the Teapot) for a themed tour."
+msgstr ""
+"Exemplo: selecione somente os asterismos de uma estação do ano (p. ex., o "
+"Triângulo de Verão e o Bule) para criar um passeio temático."
+
+#: index.html:4560
+msgid "Lunar Mansion Controls"
+msgstr "Controles de mansões lunares"
+
+#: index.html:4563
+msgid ""
+"These controls filter and navigate lunar mansions — divisions of the Moon's "
+"path across the sky, used in many cultures (Arabic, Chinese, Indian)."
+msgstr ""
+"Estes controles filtram e permitem navegar pelas mansões lunares - divisões "
+"do percurso da Lua pelo céu, utilizadas em muitas culturas (árabe, chinesa e"
+" indiana)."
+
+#: index.html:4566
+msgid "1. Filter Mansions"
+msgstr "1. Filtrar mansões"
+
+#: index.html:4569
+msgid ""
+"Shows only mansions currently above your horizon. The counter and the "
+"location/time snapshot below the controls are refreshed automatically on the"
+" selected interval."
+msgstr ""
+"Exibe somente as mansões lunares que estão atualmente acima do seu "
+"horizonte. O contador e o registro da localização e do horário abaixo dos "
+"controles são atualizados automaticamente no intervalo selecionado."
+
+#: index.html:4583
+msgid ""
+"Zoom level applied when you click a mansion. Mansions are often large, so a "
+"wider FOV may show the full station."
+msgstr ""
+"Nível de zoom aplicado ao clicar em uma mansão lunar. As mansões lunares "
+"costumam ser grandes, portanto um FOV mais amplo pode exibir toda a sua "
+"extensão."
+
+#: index.html:4588
+msgid "Multi-Select allows focusing on specific stations of the Moon:"
+msgstr "A seleção múltipla permite focar em estações específicas da Lua:"
+
+#: index.html:4592
+msgid "Enable Multi-Select. Click mansions to select."
+msgstr "Ative a seleção múltipla. Clique nas mansões para selecioná-las."
+
+#: index.html:4593
+msgid ""
+"Click 'Generate Lunar Mansions Tour Script'. Only the selected mansions will"
+" be included, in the current display order."
+msgstr ""
+"Clique em 'Gerar script de passeio de mansões lunares'. Somente as mansões "
+"lunares selecionadas serão incluídas, na ordem de exibição atual."
+
+#: index.html:4596
+msgid ""
+"Example: Tour only the mansions of one season, or the mansions along the "
+"Moon's path for a specific month."
+msgstr ""
+"Exemplo: faça um passeio apenas pelas mansões de uma estação do ano ou pelas"
+" mansões ao longo do percurso da Lua em um mês específico."
+
+#: index.html:4602
+msgid "Star Controls"
+msgstr "Controles de estrelas"
+
+#: index.html:4605
+msgid ""
+"These controls filter, sort, and group stars. Combined with Multi-Select, "
+"they let you build precise star lists for custom tours."
+msgstr ""
+"Estes controles filtram, ordenam e agrupam estrelas. Combinados com a "
+"seleção múltipla, permitem criar listas precisas de estrelas para passeios "
+"personalizados."
+
+#: index.html:4608
+msgid "1. Filter Stars"
+msgstr "1. Filtrar estrelas"
+
+#: index.html:4611
+msgid ""
+"Shows only stars and celestial objects currently above your horizon. On "
+"first activation, data is fetched for every named object in the culture (may"
+" take a few seconds for large cultures such as Modern with ~660 entries). "
+"Once cached, subsequent toggles are instant."
+msgstr ""
+"Exibe somente as estrelas e os objetos celestes que estão atualmente acima "
+"do seu horizonte. Na primeira ativação, os dados são obtidos para cada "
+"objeto nomeado da cultura celeste (isso pode levar alguns segundos em "
+"culturas grandes, como a Moderna, com cerca de 660 entradas). Após o "
+"armazenamento em cache, as ativações seguintes são instantâneas."
+
+#: index.html:4614
+msgid "While the filter is active, a snapshot below the controls displays:"
+msgstr ""
+"Enquanto o filtro estiver ativo, um registro abaixo dos controles exibirá:"
+
+#: index.html:4617
+msgid "The observer location (name, latitude, longitude)."
+msgstr "A localização do observador (nome, latitude e longitude)."
+
+#: index.html:4618
+msgid "The UTC time and the Julian Day of the current snapshot."
+msgstr "O horário UTC e o Dia Juliano do registro atual."
+
+#: index.html:4619
+msgid "The 'visible / total' counter (e.g. 408 / 660)."
+msgstr "O contador 'visíveis/total' (p. ex., 408/660)."
+
+#: index.html:4622
+msgid ""
+"These values are refreshed automatically on the selected interval, so the "
+"numbers and the snapshot always refer to the SAME moment."
+msgstr ""
+"Esses valores são atualizados automaticamente no intervalo selecionado, de "
+"modo que os números e o registro sempre se refiram ao MESMO instante."
+
+#: index.html:4632
+msgid "Primary name from index.json."
+msgstr "Nome principal de index.json."
+
+#: index.html:4633
+msgid ""
+"Cultural name from the API when available. Example: 'Matariki' instead of "
+"'HIP 25728'."
+msgstr ""
+"Nome cultural fornecido pela API, quando disponível. Exemplo: 'Matariki' em "
+"vez de 'HIP 25728'."
+
+#: index.html:4634
+msgid ""
+"Name translated into your Stellarium language. Example: 'الدبران' for "
+"Aldebaran in Arabic."
+msgstr ""
+"Nome traduzido para o idioma do Stellarium. Exemplo: 'الدبران' para "
+"Aldebaran em árabe."
+
+#: index.html:4637
+msgid "2. Sort and Group"
+msgstr "2. Classificar e agrupar"
+
+#: index.html:4639 index.html:4888
+msgid "Sort by"
+msgstr "Classificar por"
+
+#: index.html:4642
+msgid "Alphabetical order."
+msgstr "Ordem alfabética."
+
+#: index.html:4643
+msgid ""
+"Groups stars by their parent IAU constellation. Useful for building tours of"
+" specific constellations."
+msgstr ""
+"Agrupa as estrelas de acordo com sua constelação de origem, conforme a UAI. "
+"Útil para criar passeios por constelações específicas."
+
+#: index.html:4644
+msgid "Sorts by brightness. Ascending = brightest first."
+msgstr "Classifica por brilho. Crescente = as mais brilhantes primeiro."
+
+#: index.html:4645 tablet7in.html:995
+msgid "Object Type"
+msgstr "Tipo de objeto"
+
+#: index.html:4645
+msgid "Groups by type: double stars, variable stars, planets, etc."
+msgstr "Agrupa por tipo: estrelas duplas, estrelas variáveis, planetas, etc."
+
+#: index.html:4648 index.html:4892
+msgid "Order"
+msgstr "Ordem"
+
+#: index.html:4648
+msgid ""
+"Ascending or Descending. Click Apply to re-render the list with the new "
+"sort. The current sort order is what Multi-Select uses when generating a "
+"tour script, so the script matches exactly what you see."
+msgstr ""
+"Crescente ou decrescente. Clique em Aplicar para renderizar novamente a "
+"lista na nova ordem. A seleção múltipla usa a ordem de classificação atual "
+"ao gerar um script de passeio, de modo que o script corresponda exatamente "
+"ao que você vê."
+
+#: index.html:4651
+msgid "Star Type"
+msgstr "Tipo de estrela"
+
+#: index.html:4651
+msgid ""
+"Filters by category: Regular stars, Double stars, or Variable stars (any "
+"variability type)."
+msgstr ""
+"Filtra por categoria: estrelas comuns, estrelas duplas ou estrelas variáveis"
+" (de qualquer tipo de variabilidade)."
+
+#: index.html:4656
+msgid "Combine filters + sorting + Multi-Select for precise star tours:"
+msgstr ""
+"Combine filtros, ordenação e seleção múltipla para criar passeios precisos "
+"por estrelas:"
+
+#: index.html:4659
+msgid "Filter: enable 'Visible above horizon only' to limit to tonight's sky."
+msgstr ""
+"Filtro: ative 'Somente visíveis acima do horizonte' para limitar ao céu "
+"desta noite."
+
+#: index.html:4660
+msgid "Sort: choose a criterion (e.g. Magnitude ascending) and click Apply."
+msgstr ""
+"Ordenação: escolha um critério (p. ex., magnitude em ordem crescente) e "
+"clique em Aplicar."
+
+#: index.html:4661
+msgid ""
+"Enable Multi-Select. Group headers (when sorting by Constellation or Type) "
+"show a 'Select All' button for the whole group."
+msgstr ""
+"Ative a seleção múltipla. Os cabeçalhos dos grupos (quando a classificação é"
+" por constelação ou tipo) exibem um botão 'Selecionar tudo' para selecionar "
+"o grupo inteiro."
+
+#: index.html:4662
+msgid "Click individual stars, or 'Select All' to pick an entire group."
+msgstr ""
+"Clique em estrelas individuais ou em 'Selecionar tudo' para escolher um "
+"grupo inteiro."
+
+#: index.html:4663
+msgid ""
+"Click 'Generate Stars Tour Script'. The script contains exactly the selected"
+" stars, in the CURRENT on-screen order."
+msgstr ""
+"Clique em 'Gerar script de passeio de estrelas'. O script conterá exatamente"
+" as estrelas selecionadas, na ordem ATUAL exibida na tela."
+
+#: index.html:4666
+msgid ""
+"Example 1: Sort by Constellation, find the 'Ori' group, click 'Select All' —"
+" the tour will cover all named stars in Orion."
+msgstr ""
+"Exemplo 1: classifique por constelação, encontre o grupo 'Ori' e clique em "
+"'Selecionar tudo' - o passeio abrangerá todas as estrelas nomeadas em Órion."
+
+#: index.html:4668
+msgid ""
+"Example 2: Sort by Magnitude ascending, select the first 20 — the tour will "
+"cover the brightest named objects."
+msgstr ""
+"Exemplo 2: classifique por magnitude em ordem crescente e selecione as 20 "
+"primeiras - o passeio abrangerá os objetos nomeados mais brilhantes."
+
+#: index.html:4670
+msgid ""
+"Example 3: Filter by visibility + Sort by magnitude — the tour covers "
+"tonight's brightest named objects, in brightness order."
+msgstr ""
+"Exemplo 3: filtre por visibilidade e classifique por magnitude - o passeio "
+"abrangerá os objetos nomeados mais brilhantes desta noite, em ordem de "
+"brilho."
+
+#: index.html:4673
+msgid "4. Navigate"
+msgstr "4. Navegar"
+
+#: index.html:4676
+msgid ""
+"Zoom level applied when you click a star. Smaller values are better for "
+"close-up views of individual stars."
+msgstr ""
+"Nível de zoom aplicado ao clicar em uma estrela. Valores menores são "
+"melhores para visualizar estrelas individuais de perto."
+
+#: index.html:4679
+msgid "5. Generated Script Metadata"
+msgstr "5. Metadados do script gerado"
+
+#: index.html:4681
+msgid ""
+"When the visibility filter is active, the generated tour script includes "
+"extra documentation to make it self-explanatory:"
+msgstr ""
+"Quando o filtro de visibilidade estiver ativo, o script de passeio gerado "
+"incluirá documentação adicional para ser autoexplicativo:"
+
+#: index.html:4684
+msgid ""
+"A 'VISIBILITY FILTER ACTIVE' section listing the number of objects included "
+"(e.g. 408 / 660)."
+msgstr ""
+"Uma seção 'FILTRO DE VISIBILIDADE ATIVO' que lista o número de objetos "
+"incluídos (p. ex., 408/660)."
+
+#: index.html:4685
+msgid ""
+"The observer location (name, latitude, longitude, planet) at generation "
+"time."
+msgstr ""
+"A localização do observador (nome, latitude, longitude e planeta) no momento"
+" da geração."
+
+#: index.html:4686
+msgid "The UTC time and Julian Day of the snapshot."
+msgstr "O horário UTC e o Dia Juliano do registro."
+
+#: index.html:4687
+msgid ""
+"An optional 'LOCKED OBSERVER POSITION AND TIME' block that pins the script "
+"to that exact location and moment. This guarantees the same sky is "
+"reproduced when the script is run later or elsewhere. The block can be "
+"disabled by commenting out the two 'core.set…' calls."
+msgstr ""
+"Um bloco opcional 'POSIÇÃO E HORÁRIO DO OBSERVADOR FIXADOS' que fixa a "
+"localização e o horário do observador no script. Isso garante que o mesmo "
+"céu seja reproduzido quando o script for executado posteriormente ou em "
+"outro local. O bloco pode ser desativado comentando as duas chamadas "
+"'core.set…'."
+
+#: index.html:4688
+msgid ""
+"An optional 'SAVE / RESTORE ORIGINAL POSITION' pair of commented blocks "
+"that, if uncommented, return Stellarium to your original location and time "
+"after the tour."
+msgstr ""
+"Um par opcional de blocos comentados 'SALVAR/RESTAURAR POSIÇÃO ORIGINAL' "
+"que, se descomentados, fazem o Stellarium retornar à localização e ao "
+"horário originais após o passeio."
+
+#: index.html:4691
+msgid ""
+"If you intend to share the script or run it on another computer, keep the "
+"locking block enabled. If you prefer the script to use whatever location and"
+" time are current at run time, comment the locking block out."
+msgstr ""
+"Se você pretende compartilhar o script ou executá-lo em outro computador, "
+"mantenha ativado o bloco de posição e horário fixos. Se preferir que o "
+"script use a localização e o horário vigentes no momento da execução, "
+"comente esse bloco."
+
+#: index.html:4700
+msgid ""
+"Generate a Stellarium script that tours through constellations. Two variants"
+" are available."
+msgstr ""
+"Gera um script do Stellarium que faz um passeio pelas constelações. Há duas "
+"variantes disponíveis."
+
+#: index.html:4703
+msgid "Dynamic vs Static"
+msgstr "Dinâmica vs. estática"
+
+#: index.html:4706
+msgid "Dynamic"
+msgstr "Dinâmica"
+
+#: index.html:4707
+msgid ""
+"Uses ConstellationMgr.getConstellationsEnglishNames() at runtime. Works with"
+" any culture, is portable, and always reflects the current sky culture."
+msgstr ""
+"Usa ConstellationMgr.getConstellationsEnglishNames() durante a execução. "
+"Funciona com qualquer cultura celeste, é portátil e sempre reflete a cultura"
+" celeste atual."
+
+#: index.html:4709
+msgid ""
+"Note: This variant always includes ALL constellations of the current "
+"culture. It ignores Multi-Select."
+msgstr ""
+"Nota: esta variante sempre inclui TODAS as constelações da cultura celeste "
+"atual e ignora a seleção múltipla."
+
+#: index.html:4712
+msgid "Static"
+msgstr "Estática"
+
+#: index.html:4713
+msgid ""
+"Embeds the constellation names as an array. Self-contained, useful for "
+"sharing or for large cultures where dynamic lookup is slow."
+msgstr ""
+"Incorpora os nomes das constelações em um array. É autossuficiente e útil "
+"para compartilhamento ou para culturas celestes grandes, nas quais a "
+"consulta dinâmica é lenta."
+
+#: index.html:4715
+msgid ""
+"Note: This variant respects Multi-Select. If Multi-Select is active, only "
+"the selected constellations are included, in the current display order."
+msgstr ""
+"Nota: esta variante respeita a seleção múltipla. Se a seleção múltipla "
+"estiver ativa, somente as constelações selecionadas serão incluídas, na "
+"ordem de exibição atual."
+
+#: index.html:4721
+msgid ""
+"When Multi-Select is active in the Constellations tab, the Dynamic button is"
+" disabled to avoid confusion — because the dynamic script would ignore your "
+"selection. Disable Multi-Select to use the dynamic variant, or keep it "
+"active and use the Static Array variant."
+msgstr ""
+"Quando a seleção múltipla está ativa na aba Constelações, o botão Dinâmica "
+"fica desativado para evitar confusão, pois o script dinâmico ignoraria sua "
+"seleção. Desative a seleção múltipla para usar a variante dinâmica ou "
+"mantenha-a ativa e use a variante com array estático."
+
+#: index.html:4724 index.html:4771 index.html:4800 index.html:4849
+msgid "Save State"
+msgstr "Salvar estado"
+
+#: index.html:4726
+msgid ""
+"'Use save_state.inc' changes HOW the script saves and restores your "
+"Stellarium display state (which constellations are shown, which grids are "
+"on, the view direction, etc.)."
+msgstr ""
+"'Usar save_state.inc' altera COMO o script salva e restaura o estado de "
+"exibição do Stellarium (quais constelações são exibidas, quais grades estão "
+"ativadas, a direção da visualização, etc.)."
+
+#: index.html:4730
+msgid "Checked"
+msgstr "Marcado"
+
+#: index.html:4731
+msgid ""
+"The script includes the standard Stellarium file 'save_state.inc' and calls "
+"its saveState() / restoreState() helpers. This preserves a much larger set "
+"of display options, including grids, nebulae, landscapes, projection, night "
+"mode, and the observer location — all in one call. Use this if you plan to "
+"share the script or run it on a different machine, where you cannot predict "
+"the initial state."
+msgstr ""
+"O script inclui o arquivo padrão do Stellarium 'save_state.inc' e chama suas"
+" funções auxiliares saveState()/restoreState(). Isso preserva um conjunto "
+"muito maior de opções de exibição, incluindo grades, nebulosas, paisagens, "
+"projeção, modo noturno e localização do observador - tudo em uma única "
+"chamada. Use esta opção se pretende compartilhar o script ou executá-lo em "
+"outra máquina, na qual não é possível prever o estado inicial."
+
+#: index.html:4734
+msgid "Unchecked"
+msgstr "Desmarcado"
+
+#: index.html:4735
+msgid ""
+"The script saves and restores only the options relevant to constellation "
+"lines, labels, boundaries, hulls, and artwork. It is self-contained (no "
+"external include file) and changes less of your Stellarium configuration. "
+"Use this if you are running the script on your own machine and prefer "
+"minimal side effects."
+msgstr ""
+"O script salva e restaura apenas as opções relevantes para linhas, rótulos, "
+"limites, envoltórias e ilustrações das constelações. Ele é autossuficiente "
+"(não requer arquivo de inclusão externo) e altera menos configurações do "
+"Stellarium. Use esta opção se estiver executando o script em sua própria "
+"máquina e preferir minimizar os efeitos colaterais."
+
+#: index.html:4739
+msgid ""
+"Note: 'save_state.inc' must be available in your Stellarium scripts folder. "
+"It ships with Stellarium, so this is normally not a problem."
+msgstr ""
+"Nota: 'save_state.inc' deve estar disponível na pasta de scripts do "
+"Stellarium. Ele acompanha o Stellarium, portanto isso normalmente não é um "
+"problema."
+
+#: index.html:4742 index.html:4776 index.html:4805
+msgid "Additional Options"
+msgstr "Opções adicionais"
+
+#: index.html:4744
+msgid ""
+"Duration, FOV, line thickness, colors, artwork intensity, and fade effects "
+"are all customizable below. Changes are reflected in the generated script."
+msgstr ""
+"A duração, o FOV, a espessura das linhas, as cores, a intensidade das "
+"ilustrações e os efeitos de esmaecimento podem ser personalizados abaixo. As"
+" alterações são refletidas no script gerado."
+
+#: index.html:4747
+msgid "Visibility Filter Interaction"
+msgstr "Interação com o filtro de visibilidade"
+
+#: index.html:4749
+msgid ""
+"If the 'Visible above horizon only' filter is active when you generate the "
+"script, the script locks the observer location and time to the current "
+"snapshot, so the same sky is reproduced. See 'Controls Help' for details, "
+"and 'Stars Tour Generator Help' for the full metadata description."
+msgstr ""
+"Se o filtro 'Somente visíveis acima do horizonte' estiver ativo quando você "
+"gerar o script, ele fixará a localização e o horário do observador de acordo"
+" com o registro atual, reproduzindo assim o mesmo céu. Consulte 'Ajuda dos "
+"controles' para obter detalhes e 'Ajuda do gerador de passeios de estrelas' "
+"para a descrição completa dos metadados."
+
+#: index.html:4758
+msgid ""
+"Generate a Stellarium script that tours through asterisms selected from the "
+"current culture."
+msgstr ""
+"Gera um script do Stellarium que faz um passeio pelos asterismos "
+"selecionados na cultura celeste atual."
+
+#: index.html:4763
+msgid ""
+"Some asterisms include 'ray helpers' — auxiliary lines that radiate outward "
+"to indicate extent. The generated script can toggle these on or off."
+msgstr ""
+"Alguns asterismos incluem 'linhas auxiliares' - linhas que irradiam para "
+"fora para indicar sua extensão. O script gerado pode ativá-las ou desativá-"
+"las."
+
+#: index.html:4768
+msgid ""
+"If Multi-Select is active, only selected asterisms are included. Otherwise "
+"all asterisms of the culture are used."
+msgstr ""
+"Se a seleção múltipla estiver habilitada, somente os asterismos selecionados"
+" serão incluídos. Caso contrário, serão usados todos os asterismos da "
+"cultura celeste."
+
+#: index.html:4773 index.html:4802
+msgid ""
+"'Use save_state.inc' uses Stellarium's standard include file to save and "
+"restore a broader set of display options (grids, nebulae, landscape, "
+"projection, night mode, observer location). Unchecked limits the restore to "
+"asterism-related options only. See the Constellations Tour Generator Help "
+"for a full comparison."
+msgstr ""
+"'Usar save_state.inc' utiliza o arquivo de inclusão padrão do Stellarium "
+"para salvar e restaurar um conjunto mais amplo de opções de exibição "
+"(grades, nebulosas, paisagem, projeção, modo noturno e localização do "
+"observador). Quando desmarcada, a opção limita a restauração apenas às "
+"configurações relacionadas aos asterismos. Consulte a ajuda do Gerador de "
+"passeios de constelações para uma comparação completa."
+
+#: index.html:4778
+msgid ""
+"Duration, zoom FOV, colors, line thickness, and fade effects can be "
+"customized below."
+msgstr ""
+"A duração, o FOV do zoom, as cores, a espessura das linhas e os efeitos de "
+"esmaecimento podem ser personalizados abaixo."
+
+#: index.html:4787
+msgid ""
+"Generate a Stellarium script that tours through lunar mansions (stations) of"
+" the current culture."
+msgstr ""
+"Gera um script do Stellarium que faz um passeio pelas mansões lunares "
+"(estações) da cultura atual."
+
+#: index.html:4792
+msgid ""
+"Lunar mansions are divisions of the Moon's path across the sky. Different "
+"cultures use different systems: Arabic (28 mansions), Chinese (28 Xiu), "
+"Indian (28 Nakshatras)."
+msgstr ""
+"As mansões lunares são divisões do percurso da Lua pelo céu. Diferentes "
+"culturas utilizam sistemas distintos: árabe (28 mansões), chinês (28 Xiu) e "
+"indiano (28 Nakshatras)."
+
+#: index.html:4797
+msgid ""
+"If Multi-Select is active, only selected mansions are included. Otherwise "
+"all mansions of the culture are used."
+msgstr ""
+"Se a seleção múltipla estiver habilitada, somente as mansões selecionadas "
+"serão incluídas. Caso contrário, serão usadas todas as mansões da cultura."
+
+#: index.html:4807
+msgid ""
+"Duration, zoom FOV, lines color, screen labels, and fade effects can be "
+"customized below."
+msgstr ""
+"A duração, o FOV do zoom, a cor das linhas, os rótulos na tela e os efeitos "
+"de esmaecimento podem ser personalizados abaixo."
+
+#: index.html:4816
+msgid ""
+"Generate a Stellarium script that tours through selected stars and celestial"
+" objects from the current culture."
+msgstr ""
+"Gera um script do Stellarium que faz um passeio pelas estrelas e pelos "
+"objetos celestes selecionados na cultura atual."
+
+#: index.html:4819
+msgid "Object Types"
+msgstr "Tipos de objeto"
+
+#: index.html:4821
+msgid ""
+"The generated script can include: stars (HIP), double stars, variable stars,"
+" planets, and deep-sky objects (M, NGC, etc.) — whatever the current culture"
+" defines."
+msgstr ""
+"O script gerado pode incluir: estrelas (HIP), estrelas duplas, estrelas "
+"variáveis, planetas e objetos de céu profundo (M, NGC, etc.), conforme "
+"definidos pela cultura atual."
+
+#: index.html:4824
+msgid "Visibility-Filtered Scripts"
+msgstr "Scripts com filtro de visibilidade"
+
+#: index.html:4826
+msgid ""
+"When the 'Visible above horizon only' filter is active, the generated script"
+" includes:"
+msgstr ""
+"Quando o filtro 'Somente visíveis acima do horizonte' estiver ativo, o "
+"script gerado incluirá:"
+
+#: index.html:4829
+msgid "A header section listing 'Objects included: N / M'."
+msgstr "Uma seção de cabeçalho que lista 'Objetos incluídos: N/M'."
+
+#: index.html:4830
+msgid "The observer location, UTC time, and Julian Day at generation time."
+msgstr ""
+"A localização do observador, o horário UTC e o Dia Juliano no momento da "
+"geração."
+
+#: index.html:4831
+msgid ""
+"A 'LOCKED OBSERVER POSITION AND TIME' block that pins the script to that "
+"snapshot."
+msgstr ""
+"Um bloco 'POSIÇÃO E HORÁRIO DO OBSERVADOR FIXADOS' que fixa o script à "
+"localização e ao instante daquele registro."
+
+#: index.html:4832
+msgid ""
+"Optional commented blocks to save and restore your original location and "
+"time."
+msgstr ""
+"Blocos comentados opcionais para salvar e restaurar sua localização e seu "
+"horário originais."
+
+#: index.html:4835
+msgid ""
+"This makes the script reproducible: running it later or on another computer "
+"produces the same sky. See 'Star Controls Help' section 5 for details."
+msgstr ""
+"Isso torna o script reproduzível: executá-lo posteriormente ou em outro "
+"computador produz o mesmo céu. Consulte a seção 5 da 'Ajuda dos controles de"
+" estrelas' para obter detalhes."
+
+#: index.html:4838
+msgid "Multi-Select Integration"
+msgstr "Integração com a seleção múltipla"
+
+#: index.html:4840
+msgid "Combine Multi-Select with filters and sorting for precise control:"
+msgstr ""
+"Combine a seleção múltipla com filtros e classificação para ter um controle "
+"preciso:"
+
+#: index.html:4843
+msgid "Filter by visibility to limit to tonight's sky."
+msgstr "Filtre por visibilidade para limitar a lista ao céu desta noite."
+
+#: index.html:4844
+msgid "Sort by constellation, then use 'Select All' on groups."
+msgstr ""
+"Classifique por constelação e, em seguida, use 'Selecionar tudo' nos grupos."
+
+#: index.html:4845
+msgid "Or select stars individually after sorting by magnitude."
+msgstr ""
+"Ou selecione estrelas individualmente após classificá-las por magnitude."
+
+#: index.html:4847
+msgid "See 'Controls Help' for the complete workflow."
+msgstr "Consulte 'Ajuda dos controles' para ver o fluxo de trabalho completo."
+
+#: index.html:4851
+msgid ""
+"'Use save_state.inc' saves and restores all display settings. Unchecked "
+"manages state manually within the script."
+msgstr ""
+"'Usar save_state.inc' salva e restaura todas as configurações de exibição. "
+"Quando desmarcada, a opção gerencia o estado manualmente dentro do script."
+
+#: index.html:4857
+msgid "Zodiac Controls"
+msgstr "Controles do zodíaco"
+
+#: index.html:4860
+msgid ""
+"The zodiac signs are the twelve constellations along the ecliptic — the "
+"Sun's apparent path across the sky."
+msgstr ""
+"Os signos do zodíaco são as doze constelações ao longo da eclíptica - o "
+"caminho aparente do Sol pelo céu."
+
+#: index.html:4863
+msgid "Navigate"
+msgstr "Navegar"
+
+#: index.html:4865
+msgid ""
+"Click any zodiac sign to center the view on its constellation. The FOV is "
+"fixed at 40° for a balanced view of the sign."
+msgstr ""
+"Clique em qualquer signo do zodíaco para centralizar a visualização em sua "
+"constelação. O FOV é fixado em 40° para proporcionar uma visualização "
+"equilibrada do signo."
+
+#: index.html:4868
+msgid "Zodiac Data"
+msgstr "Dados do zodíaco"
+
+#: index.html:4870
+msgid ""
+"Zodiac signs are read directly from the culture's index.json file. Not all "
+"cultures define zodiac data — if this tab is empty, the current culture "
+"doesn't include it."
+msgstr ""
+"Os signos do zodíaco são lidos diretamente do arquivo index.json da cultura."
+" Nem todas as culturas definem dados do zodíaco - se esta aba estiver vazia,"
+" a cultura atual não os inclui."
+
+#: index.html:4876
+msgid "Scripts Generator Controls"
+msgstr "Controles do gerador de scripts"
+
+#: index.html:4879
+msgid ""
+"These controls filter and organize objects loaded from Stellarium for the "
+"selected object type."
+msgstr ""
+"Estes controles filtram e organizam os objetos carregados pelo Stellarium "
+"para o tipo de objeto selecionado."
+
+#: index.html:4882
+msgid "1. Filter Objects"
+msgstr "1. Filtrar objetos"
+
+#: index.html:4885
+msgid ""
+"Shows only objects currently above your horizon. When enabled, you will "
+"immediately see a counter in the tab header showing 'visible / total'."
+msgstr ""
+"Exibe somente os objetos que estão atualmente acima do seu horizonte. Quando"
+" ativado, um contador mostrando 'visíveis/total' aparecerá imediatamente no "
+"cabeçalho da aba."
+
+#: index.html:4889
+msgid ""
+"Allows sorting the objects by Name, Constellation, Brightness (Magnitude), "
+"or Object Type. Click 'Apply' to re-render the list with the new sort order."
+msgstr ""
+"Permite classificar os objetos por nome, constelação, brilho (magnitude) ou "
+"tipo de objeto. Clique em 'Aplicar' para renderizar novamente a lista na "
+"nova ordem de classificação."
+
+#: index.html:4893
+msgid "Ascending or Descending order."
+msgstr "Ordem crescente ou decrescente."
+
+#: index.html:4896
+msgid "2. Multi-Select Workflow"
+msgstr "2. Fluxo de trabalho com seleção múltipla"
+
+#: index.html:4898
+msgid "Multi-Select lets you build a custom list of objects for a tour:"
+msgstr ""
+"A seleção múltipla permite criar uma lista personalizada de objetos para um "
+"passeio:"
+
+#: index.html:4903
+msgid ""
+"Click objects to add/remove them. The counter shows how many are selected. "
+"Use 'Select All' or 'Clear' for quick actions."
+msgstr ""
+"Clique nos objetos para adicioná-los ou removê-los. O contador mostra "
+"quantos estão selecionados. Use 'Selecionar tudo' ou 'Limpar' para executar "
+"essas ações rapidamente."
+
+#: index.html:4904
+msgid ""
+"Click 'Generate Script'. Only the selected objects will be included, in the "
+"order they currently appear on screen."
+msgstr ""
+"Clique em 'Gerar script'. Somente os objetos selecionados serão incluídos, "
+"na ordem em que aparecem atualmente na tela."
+
+#: index.html:4907
+msgid ""
+"Note: If Multi-Select is OFF, all visible objects (after filters) are "
+"included in the generated script."
+msgstr ""
+"Nota: se a seleção múltipla estiver DESABILITADA, todos os objetos visíveis "
+"(após a aplicação dos filtros) serão incluídos no script gerado."
+
+#: index.html:4913
+msgid "Scripts Generator Tour Help"
+msgstr "Ajuda do gerador de scripts de passeio"
+
+#: index.html:4916
+msgid ""
+"The Scripts Generator creates a Stellarium Script (.ssc) that automates a "
+"guided tour through the objects of the selected type. The generated script "
+"is inserted into the Script Editor tab, where you can review, modify, and "
+"execute it."
+msgstr ""
+"O gerador de scripts cria um script do Stellarium (.ssc) que automatiza um "
+"passeio guiado pelos objetos do tipo selecionado. O script gerado é inserido"
+" na aba Editor de scripts, onde você pode revisá-lo, modificá-lo e executá-"
+"lo."
+
+#: index.html:4919
+msgid "1. Where the Script Goes"
+msgstr "1. Para onde vai o script"
+
+#: index.html:4921
+msgid ""
+"After clicking 'Generate Script', the SSC code is shown in the Preview area "
+"below the buttons. From there you can:"
+msgstr ""
+"Após clicar em 'Gerar script', o código SSC é exibido na área Prévia, abaixo"
+" dos botões. A partir daí, você pode:"
+
+#: index.html:4924
+msgid "Copies the entire script to your clipboard."
+msgstr "Copia o script inteiro para a área de transferência."
+
+#: index.html:4925
+msgid ""
+"Opens the script in the Script Editor tab. You can then run it by pressing "
+"the Run button, or continue editing it manually."
+msgstr ""
+"Abre o script na aba Editor de scripts. Você pode então executá-lo "
+"pressionando o botão Executar ou continuar editando-o manualmente."
+
+#: index.html:4928
+msgid ""
+"Note: the generated script uses Stellarium's standard scripting API (core.*,"
+" LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). It can be saved, shared,"
+" or run on any Stellarium installation that supports the same API version."
+msgstr ""
+"Nota: o script gerado usa a API de scripting padrão do Stellarium (core.*, "
+"LabelMgr.*, MarkerMgr.*, StelMovementMgr.*, etc.). Ele pode ser salvo, "
+"compartilhado ou executado em qualquer instalação do Stellarium que ofereça "
+"suporte à mesma versão da API."
+
+#: index.html:4931
+msgid "2. Highlighting Objects (Marker and Label)"
+msgstr "2. Destaque de objetos (marcador e rótulo)"
+
+#: index.html:4933
+msgid ""
+"In the 'Object Highlighting' section of Script Options you can enable two "
+"optional aids that appear on every object during the tour:"
+msgstr ""
+"Na seção 'Destaque de objetos' das Opções do script, você pode ativar dois "
+"recursos auxiliares opcionais que aparecem em cada objeto durante o passeio:"
+
+#: index.html:4936
+msgid ""
+"A shape drawn around the object. Choose from 12 shapes (circle, cross, "
+"target, gear, etc.), a color, and a size. The marker is drawn with "
+"MarkerMgr.markerObject()."
+msgstr ""
+"Uma forma desenhada ao redor do objeto. Escolha entre 12 formas (círculo, "
+"cruz, alvo, engrenagem, etc.), uma cor e um tamanho. O marcador é desenhado "
+"com MarkerMgr.markerObject()."
+
+#: index.html:4937
+msgid ""
+"A text label attached to the object. Choose color, size, position "
+"(N/S/E/W/...), and whether to draw a connecting line. The label is drawn "
+"with LabelMgr.labelObject()."
+msgstr ""
+"Um rótulo de texto associado ao objeto. Escolha a cor, o tamanho, a posição "
+"(N/S/L/O/...) e se deseja desenhar uma linha de conexão. O rótulo é "
+"desenhado com LabelMgr.labelObject()."
+
+#: index.html:4940
+msgid ""
+"For each of them you can choose to keep it after the tour moves to the next "
+"object. If 'Keep ... after leaving object' is checked, the marker/label "
+"stays on screen for the rest of the tour. Otherwise it is removed as soon as"
+" the next object is visited. This is controlled by the per-object cleanup "
+"flags in the generated script."
+msgstr ""
+"Para cada um deles, você pode escolher mantê-lo após o passeio avançar para "
+"o próximo objeto. Se a opção 'Manter ... após sair do objeto' estiver "
+"marcada, o marcador/rótulo permanecerá na tela pelo restante do passeio. "
+"Caso contrário, será removido assim que o próximo objeto for visitado. Isso "
+"é controlado pelos sinalizadores de limpeza por objeto no script gerado."
+
+#: index.html:4943
+msgid "3. Cleanup at End of Tour"
+msgstr "3. Limpeza ao final do passeio"
+
+#: index.html:4945
+msgid ""
+"Two additional checkboxes control whether the script calls "
+"MarkerMgr.deleteAllMarkers() and LabelMgr.deleteAllLabels() at the very end "
+"of the tour. This is useful when you have chosen to keep the markers/labels "
+"during the tour but want to start the next presentation with a clean slate."
+msgstr ""
+"Duas caixas de seleção adicionais controlam se o script chama "
+"MarkerMgr.deleteAllMarkers() e LabelMgr.deleteAllLabels() exatamente ao "
+"final do passeio. Isso é útil quando você optou por manter os "
+"marcadores/rótulos durante o passeio, mas deseja iniciar a próxima "
+"apresentação com a tela limpa."
+
+#: index.html:4948
+msgid "4. Deep Sky Options (only for DSO types)"
+msgstr "4. Opções de céu profundo (somente para tipos de DSO)"
+
+#: index.html:4950
+msgid ""
+"If the selected object type belongs to the deep-sky family (e.g. Messier "
+"Catalogue, Nebulae, Supernovae), an additional 'Deep Sky Options' section "
+"becomes visible. It controls:"
+msgstr ""
+"Se o tipo de objeto selecionado pertencer à família de objetos de céu "
+"profundo (p. ex., Catálogo Messier, Nebulosas, Supernovas), uma seção "
+"adicional 'Opções de céu profundo' ficará visível. Ela controla:"
+
+#: index.html:4953
+msgid ""
+"Whether to show DSO hints (MarkerMgr-like markers drawn by "
+"NebulaMgr.setFlagHints)."
+msgstr ""
+"Se devem ser exibidas indicações de DSO (marcadores semelhantes aos do "
+"MarkerMgr, desenhados por NebulaMgr.setFlagHints)."
+
+#: index.html:4954
+msgid "The amount of hints and labels (0 to 10)."
+msgstr "A quantidade de indicações e rótulos (0 a 10)."
+
+#: index.html:4955
+msgid "Whether to show outlines for large DSOs (NebulaMgr.setFlagOutlines)."
+msgstr ""
+"Se devem ser exibidos contornos para DSO grandes "
+"(NebulaMgr.setFlagOutlines)."
+
+#: index.html:4956
+msgid ""
+"Whether to enable the Digitized Sky Survey background "
+"(ToastMgr.setFlagShow). The DSS visibility time controls how long the script"
+" waits for the survey image to load before moving on."
+msgstr ""
+"Se o plano de fundo do Levantamento Digitalizado do Céu deve ser ativado "
+"(ToastMgr.setFlagShow). O tempo de visibilidade do DSS controla por quanto "
+"tempo o script aguarda o carregamento da imagem do levantamento antes de "
+"prosseguir."
+
+#: index.html:4957
+msgid ""
+"Catalog filters: 'Show only Messier objects' "
+"(NebulaMgr.setCatalogFilters(4)) or 'Standard catalogs (M, NGC, IC)' "
+"(NebulaMgr.selectStandardCatalogs())."
+msgstr ""
+"Filtros de catálogo: 'Exibir somente objetos Messier' "
+"(NebulaMgr.setCatalogFilters(4)) ou 'Catálogos padrão (M, NGC, IC)' "
+"(NebulaMgr.selectStandardCatalogs())."
+
+#: index.html:4960
+msgid ""
+"Tip: the DSO options are ignored for non-DSO types (stars, constellations, "
+"planets, etc.). They do not appear in the generated script."
+msgstr ""
+"Dica: as opções de DSO são ignoradas para tipos que não sejam de DSO "
+"(estrelas, constelações, planetas, etc.). Elas não aparecem no script "
+"gerado."
+
+#: index.html:4963
+msgid "5. Common Options"
+msgstr "5. Opções comuns"
+
+#: index.html:4965
+msgid "The general Script Options control:"
+msgstr "As Opções gerais do script controlam:"
+
+#: index.html:4968
+msgid "Duration per object, Zoom FOV, Overview FOV, Font size."
+msgstr ""
+"Duração por objeto, FOV do zoom, FOV da visão geral e tamanho da fonte."
+
+#: index.html:4969
+msgid ""
+"Whether to show on-screen labels and selection markers "
+"(core.selectObjectByName)."
+msgstr ""
+"Se devem ser exibidos rótulos na tela e marcadores de seleção "
+"(core.selectObjectByName)."
+
+#: index.html:4970
+msgid ""
+"Whether to lock the current observer location and time "
+"(core.setObserverLocation / core.setJDay)."
+msgstr ""
+"Se deve fixar a localização e o horário atuais do observador "
+"(core.setObserverLocation/core.setJDay)."
+
+#: index.html:4971
+msgid ""
+"Whether to save and restore the whole display state with save_state.inc."
+msgstr ""
+"Se deve salvar e restaurar todo o estado de exibição com save_state.inc."
+
+#: index.html:4972
+msgid ""
+"Whether to show the landscape/horizon at the beginning of the tour "
+"(LandscapeMgr.setFlagLandscape)."
+msgstr ""
+"Se deve exibir a paisagem/o horizonte no início do passeio "
+"(LandscapeMgr.setFlagLandscape)."
+
+#: index.html:4975
+msgid "6. Adaptive Behavior by Type Family"
+msgstr "6. Comportamento adaptativo por família de tipos"
+
+#: index.html:4977
+msgid "The script automatically adapts to the selected type:"
+msgstr "O script se adapta automaticamente ao tipo selecionado:"
+
+#: index.html:4980
+msgid ""
+"core.clear('deepspace'), NebulaMgr.setFlagShow(true), hints and labels."
+msgstr ""
+"core.clear('deepspace'), NebulaMgr.setFlagShow(true), indicações e rótulos."
+
+#: index.html:4981
+msgid "core.clear('deepspace')."
+msgstr "core.clear('deepspace')."
+
+#: index.html:4982 index.html:4984
+msgid "core.clear('starchart')."
+msgstr "core.clear('starchart')."
+
+#: index.html:4983
+msgid "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
+msgstr "core.clear('natural'), LandscapeMgr.setFlagLandscape(true)."
+
+#: index.html:4987
+msgid ""
+"This behavior mirrors the presets documented in StelMainScriptAPI.hpp and "
+"provides a natural starting point for each type of astronomical content."
+msgstr ""
+"Esse comportamento reproduz as predefinições documentadas em "
+"StelMainScriptAPI.hpp e oferece um ponto de partida natural para cada tipo "
+"de conteúdo astronômico."
+
+#: tablet7in.html:117
 msgid "Time Jump"
 msgstr "Salto de Tempo"
 
-#: tablet7in.html:40
+#: tablet7in.html:122
 msgid "Grids"
 msgstr "Grades"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Up/Left"
 msgstr "Cima/Esquerda"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Up"
 msgstr "Cima"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Up/Right"
 msgstr "Cima/Direita"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Left"
 msgstr "Esquerda"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Focus on selected object"
 msgstr "Focar no objeto selecionado"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Focus on selection"
 msgstr "Focar na seleção"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Right"
 msgstr "Direita"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Down/Left"
 msgstr "Baixo/Esquerda"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Down"
 msgstr "Baixo"
 
-#: tablet7in.html:102
+#: tablet7in.html:184
 msgid "Down/Right"
 msgstr "Baixo/Direita"
 
-#: tablet7in.html:279
+#: tablet7in.html:361
 msgid "Sirius"
 msgstr "Sirius"
 
-#: tablet7in.html:280
+#: tablet7in.html:362
 msgid "Arcturus"
 msgstr "Arcturus"
 
-#: tablet7in.html:281
+#: tablet7in.html:363
 msgid "Capella"
 msgstr "Capella"
 
-#: tablet7in.html:282
+#: tablet7in.html:364
 msgid "Vega"
 msgstr "Vega"
 
-#: tablet7in.html:283
+#: tablet7in.html:365
 msgid "Deneb"
 msgstr "Deneb"
 
-#: tablet7in.html:284
+#: tablet7in.html:366
 msgid "Altair"
 msgstr "Altair"
 
-#: tablet7in.html:285
+#: tablet7in.html:367
 msgid "Andromeda Galaxy"
 msgstr "Galáxia de Andrômeda"
 
-#: tablet7in.html:286
+#: tablet7in.html:368
 msgid "Hercules Cluster"
 msgstr "Aglomerado de Hércules"
 
-#: tablet7in.html:287
+#: tablet7in.html:369
 msgid "Orion Nebula"
 msgstr "Nebulosa de Órion"
 
-#: tablet7in.html:288
+#: tablet7in.html:370
 msgid "Eta Carinae Nebula"
 msgstr "Nebulosa de Eta Carinae"
 
-#: tablet7in.html:289
+#: tablet7in.html:371
 msgid "47 Tucanae Cluster"
 msgstr "Aglomerado 47 Tucanae"
 
-#: tablet7in.html:290
+#: tablet7in.html:372
 msgid "Aries"
 msgstr "Áries"
 
-#: tablet7in.html:291
+#: tablet7in.html:373
 msgid "Taurus"
 msgstr "Touro"
 
-#: tablet7in.html:292
+#: tablet7in.html:374
 msgid "Gemini"
 msgstr "Gêmeos"
 
-#: tablet7in.html:293
+#: tablet7in.html:375
 msgid "Cancer"
 msgstr "Caranguejo"
 
-#: tablet7in.html:294
+#: tablet7in.html:376
 msgid "Leo"
 msgstr "Leão"
 
-#: tablet7in.html:295
+#: tablet7in.html:377
 msgid "Virgo"
 msgstr "Virgem"
 
-#: tablet7in.html:296
+#: tablet7in.html:378
 msgid "Libra"
 msgstr "Balança"
 
-#: tablet7in.html:297
+#: tablet7in.html:379
 msgid "Scorpius"
 msgstr "Escorpião"
 
-#: tablet7in.html:298
+#: tablet7in.html:380
 msgid "Sagittarius"
 msgstr "Sagitário"
 
-#: tablet7in.html:299
+#: tablet7in.html:381
 msgid "Capricornus"
 msgstr "Capricórnio"
 
-#: tablet7in.html:300
+#: tablet7in.html:382
 msgid "Aquarius"
 msgstr "Aquário"
 
-#: tablet7in.html:301
+#: tablet7in.html:383
 msgid "Pisces"
 msgstr "Peixes"
 
-#: tablet7in.html:1279
+#: tablet7in.html:640
+msgid "Solstices"
+msgstr "Solstícios"
+
+#: tablet7in.html:641
+msgid "Crossquarters"
+msgstr "Quartos-cruzados"
+
+#: tablet7in.html:642
+msgid "Major Standstill"
+msgstr "Lunistício Maior"
+
+#: tablet7in.html:643
+msgid "Minor Standstill"
+msgstr "Lunistício Menor"
+
+#: tablet7in.html:895
+msgid "Show only constellations currently above horizon"
+msgstr "Exibir somente constelações atualmente acima do horizonte"
+
+#: tablet7in.html:934
+msgid "Show only asterisms currently above horizon"
+msgstr "Exibir somente asterismos atualmente acima do horizonte"
+
+#: tablet7in.html:966
+msgid "Show only lunar mansions currently above horizon"
+msgstr "Exibir somente mansões lunares atualmente acima do horizonte"
+
+#: tablet7in.html:992
+msgid "Name (Alphabetical)"
+msgstr "Nome (ordem alfabética)"
+
+#: tablet7in.html:994
+msgid "Brightness (Magnitude)"
+msgstr "Brilho (magnitude)"
+
+#: tablet7in.html:2433
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: tablet7in.html:1281
+#: tablet7in.html:2435
 msgid "Show 1"
 msgstr "Exibir 1"
 
-#: tablet7in.html:1282
+#: tablet7in.html:2436
 msgid "Remove Labels and Images"
 msgstr "Remover Rótulos e Imagens"
 
-#: tablet7in.html:1282
+#: tablet7in.html:2436
 msgid "Cleanup Screen"
 msgstr "Limpar Tela"
+
+#: tablet7in.html:2448
+msgid "Planet map"
+msgstr "Mapa planetário"

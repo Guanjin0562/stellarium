@@ -45,11 +45,6 @@ class Asterism : public StelObject
 public:
 	static const QString ASTERISM_TYPE;
 
-	//! Set the narration text for the asterism
-	void setNarration(const QString &narration);
-	//! Get the narration text for the asterism
-	QString getNarration(const StelCore *core, const InfoStringGroup &flags) const override;
-private:
 	Asterism();
 	~Asterism() override;
 
@@ -87,6 +82,19 @@ private:
 	//! Draw the asterism name
 	void drawName(const Vec3d &xyName, StelPainter& sPainter) const;
 
+	//! Test if a star is part of an Asterism.
+	//! This member tests to see if a star is one of those which make up
+	//! the lines of a Asterism.
+	//! @return a pointer to the asterism which the star is a part of,
+	//! or nullptr if the star is not part of an asterism
+	const Asterism* isStarIn(const StelObject*) const;
+
+	//! Get the brightest star/object in an Asterism.
+	//! Checks all stars/objects which make up the asterism lines, and returns
+	//! a pointer to the one with the brightest apparent magnitude.
+	//! @return a pointer to the brightest star/object
+	StelObjectP getBrightestStarInAsterism(void) const;
+
 	//! Get the translated name for the Asterism.
 	QString getNameI18n() const override {return culturalName.translatedI18n;}
 	//! Get the English name for the Asterism.
@@ -103,6 +111,11 @@ private:
 	QString getScreenLabel() const override;
 	//! Combine InfoString label from various components, depending on settings in SkyCultureMgr
 	QString getInfoLabel() const override;
+	//! set narration text. narration may contain Markdown syntax.
+	void setNarration(const QString &narration);
+	//! retrieve narration text, i.e. the text from description.md. @param flags is ignored.
+	QString getNarration(const StelCore *core, const InfoStringGroup& flags=StelObject::AllInfo) const override;
+private:
 	//! Underlying worker
 	QString getCultureLabel(StelObject::CulturalDisplayStyle style) const;
 	//! Draw the lines for the Asterism.
@@ -146,6 +159,8 @@ private:
 	QString abbreviationI18n;
 	//! Context for name
 	QString context;
+	//! narration text from the respective section in description.md
+	QString narration;
 	//! Direction vectors pointing on constellation name drawing position (J2000.0 coordinates)
 	//! Usually a single position is computed from averaging star positions forming the constellation, but we can override with an entry in index.json,
 	//! and even give more positions (e.g. for long or split-up constellations like Serpens.
@@ -159,7 +174,7 @@ private:
 	//! Type of asterism
 	Type typeOfAsterism = Type::Asterism;
 	bool flagAsterism; //!< True for genuine asterisms, false for ray helpers
-	//! List of stars forming the segments
+	//! List of stars forming the segments: [0, 1, 1, 2, 2, 3, ...]
 	std::vector<StelObjectP> asterism;
 	//! List of coordinates for dark asterisms (J2000.0 coordinates)
 	std::vector<Vec3d> darkAsterismCoordinates;
@@ -167,8 +182,6 @@ private:
 	//! or we have a line segment with such single star somewhere within the asterism,
 	//! we will draw a circle with this opening radius.
 	double singleStarAsterismRadius;
-	//! Narration text for the asterism
-	QString narration;
 
 	SphericalCap boundingCap;
 

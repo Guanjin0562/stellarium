@@ -164,7 +164,6 @@ public:
 	QList<int> getLinkStars() const { return linkStars; }
 	//! @return the list of names for the partitions
 	QList<StelObject::CulturalName> getNames() const { return names; }
-
 private:
 	void drawCap(StelPainter &sPainter, const SphericalCap& viewPortSphericalCap, double latDeg) const;
 	void drawMansionCap(StelPainter &sPainter, const SphericalCap& viewPortSphericalCap, double latDeg, double lon1, double lon2) const;

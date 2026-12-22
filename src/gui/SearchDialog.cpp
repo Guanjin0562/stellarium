@@ -96,6 +96,11 @@ QString makeLabelWrappable(const QString& text)
 	}
 	return out;
 }
+// Identifies an object whatever name it was found by, e.g. "α CMa" and "HIP 32349"
+QString objectKey(const StelObjectP& obj)
+{
+	return obj->getType() + '/' + obj->getID();
+}
 }
 
 // Added by Kwantsin
@@ -981,16 +986,9 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 	clearSimbadText(StelModule::ReplaceSelection);
 	// This block needs to go before the trimmedText.isEmpty() or the SIMBAD result does not
 	// get properly cleared.
-	if (useSimbad)
-	{
-		if (simbadReply)
-		{
-			disconnect(simbadReply, &SimbadLookupReply::statusChanged, this, &SearchDialog::onSimbadStatusChanged);
-			delete simbadReply;
-			simbadReply=nullptr;
-		}
-		simbadResults.clear();
-	}
+	cancelSimbadLookup();
+	simbadResults.clear();
+	localMatchKeys.clear();
 
 	// Use to adjust matches to be within range of maxNbItem
 	int maxNbItem;
@@ -1058,7 +1056,10 @@ void SearchDialog::onSearchTextChanged(const QString& text)
 		maxNbItem = maxResultsPerVariant;
 
 		for (const auto& [name,obj] : std::as_const(matchesWithPointers))
+		{
 			matches.append({name, obj->getType(), obj->getObjectTypeI18n()});
+			localMatchKeys.insert(objectKey(obj));
+		}
 
 		// Clean up matches
 		const auto allMatches = combineMatches(recentMatches, matches, maxNbItem);
@@ -1365,6 +1366,9 @@ void SearchDialog::lookupCoordinates()
 
 	Vec3d coords=sel.at(0)->getJ2000EquatorialPos(core);
 
+	// Would otherwise be left running, with its answer taken for the answer of this lookup
+	cancelSimbadLookup();
+	ui->simbadStatusLabel->clear();
 	simbadReply = simbadSearcher->lookupCoords(simbadServerUrl, coords, getSimbadQueryCount(), 500,
 						   getSimbadQueryDist(), getSimbadGetsIds(), getSimbadGetsTypes(),
 						   getSimbadGetsSpec(), getSimbadGetsMorpho(), getSimbadGetsDims());
@@ -1375,6 +1379,16 @@ void SearchDialog::lookupCoordinates()
 void SearchDialog::clearSimbadText(StelModule::StelModuleSelectAction)
 {
 	ui->simbadCooResultsTextBrowser->clear();
+}
+
+void SearchDialog::cancelSimbadLookup()
+{
+	if (simbadReply)
+	{
+		disconnect(simbadReply, &SimbadLookupReply::statusChanged, this, &SearchDialog::onSimbadStatusChanged);
+		delete simbadReply;
+		simbadReply=nullptr;
+	}
 }
 
 // Called when the current simbad query status changes
@@ -1414,10 +1428,30 @@ void SearchDialog::onSimbadStatusChanged()
 	{
 		simbadResults = simbadReply->getResults();
 		
+		const auto listed = searchListModel->getValues();
 		QVector<ObjectFound> objs;
 		
 		for (const auto& obj : simbadResults)
-			objs.append({obj.name, "", obj.type, obj.position});
+		{
+			const ObjectFound simbadObj(obj.name, "", obj.type, obj.position);
+			// E.g. among the recent searches
+			if (listed.contains(simbadObj))
+				continue;
+		// Found in the local catalogs as well, and listed under its local name.
+		//
+		// LOCAL FORK NOTE: upstream PR #5242 deduplicates SIMBAD hits against local
+		// matches here. This fork intentionally lists BOTH entries ("alpha CMa" and
+		// "HIP 32349 (SIMBAD)"), see local commit 7838a9509c, so the upstream check
+		// is kept below but disabled. To restore upstream behaviour, uncomment the
+		// three lines between the BEGIN/END markers -- objectKey() and
+		// localMatchKeys are still maintained so no other change is needed.
+		// --- upstream dedup BEGIN (disabled in local fork) ---
+		// const StelObjectP localObj = objectMgr->searchByName(obj.name);
+		// if (localObj && localMatchKeys.contains(objectKey(localObj)))
+		//     continue;
+		// --- upstream dedup END ---
+		objs.append(simbadObj);
+		}
 		
 		searchListModel->appendValues(objs);
 		// Update push button enabled state
@@ -1433,7 +1467,8 @@ void SearchDialog::onSimbadStatusChanged()
 	if (simbadReply->getCurrentStatus()!=SimbadLookupReply::SimbadLookupQuerying)
 	{
 		disconnect(simbadReply, &SimbadLookupReply::statusChanged, this, &SearchDialog::onSimbadStatusChanged);
-		delete simbadReply;
+		// We are in a signal of the reply, possibly emitted from its timeout timer
+		simbadReply->deleteLater();
 		simbadReply=nullptr;
 
 		// Update push button enabled state

@@ -259,28 +259,31 @@ QString radToDecDegNarration(const double angle, const int precision, const bool
 *************************************************************************/
 QString radToHmsStrAdapt(const double angle)
 {
-	unsigned int h,m;
-	double s;
+	// Round once to tenths of a second, the most that is shown, and then split, so that
+	// 59.96s carries into the minutes instead of being printed as 60.0s.
+	const qint64 tenths = std::llround(fmodpos(angle, 2.0*M_PI) * 12. / M_PI * 36000.) % (24 * 36000);
+	const qint64 h = tenths / 36000;
+	const qint64 m = (tenths / 600) % 60;
+	const qint64 s10 = tenths % 600;
 	QString buf;
 	QTextStream ts(&buf);
-	StelUtils::radToHms(angle+0.005*M_PI/12/(60*60), h, m, s);
 	ts << h << 'h';
-	if (std::fabs(s*100-static_cast<int>(s)*100)>=1)
+	if (s10 % 10 != 0)
 	{
 		ts << m << 'm';
 		ts.setRealNumberNotation(QTextStream::FixedNotation);
 		ts.setPadChar('0');
 		ts.setFieldWidth(4);
 		ts.setRealNumberPrecision(1);
-		ts << s;
+		ts << static_cast<double>(s10) / 10.;
 		ts.reset();
 		ts << 's';
 	}
-	else if (static_cast<int>(s)!=0)
+	else if (s10 != 0)
 	{
-		ts << m << 'm' << static_cast<int>(s) << 's';
+		ts << m << 'm' << s10 / 10 << 's';
 	}
-	else if (m!=0)
+	else if (m != 0)
 	{
 		ts << m << 'm';
 	}
@@ -379,12 +382,14 @@ QString radToDmsStrAdapt(const double angle, const bool useD)
 	bool sign;
 	unsigned int d,m;
 	double s;
-	StelUtils::radToDms(angle, sign, d, m, s);
+	// Round to hundredths of an arcsecond, the most that is shown, before splitting.
+	// Without a precision radToDms moves anything above 59.9" to the next minute.
+	StelUtils::radToDms(angle, sign, d, m, s, 2);
 	QString str;
 	QTextStream os(&str);
 
 	os << (sign?'+':'-') << d << degsign;
-	if (std::fabs(s*100-static_cast<int>(s)*100)>=1)
+	if (qRound(s*100) % 100 != 0)
 	{
 		#if (QT_VERSION>=QT_VERSION_CHECK(5, 14, 0))
 		os << m << '\'' << Qt::fixed << qSetRealNumberPrecision(2) << qSetFieldWidth(5) << qSetPadChar('0') << s << qSetFieldWidth(0) << '\"';
@@ -467,13 +472,25 @@ QString radToDmsPNarration(const double angle, const int precision, const bool u
 	return str;
 }
 
-void decDegToDms(double angle, bool &sign, unsigned int &d, unsigned int &m, double &s)
+void decDegToDms(double angle, bool &sign, unsigned int &d, unsigned int &m, double &s, int precision)
 {
 	sign = true;
 	if (angle<0.)
 	{
 		sign = false;
 		angle *= -1;
+	}
+
+	if (precision >= 0)
+	{
+		// Round once at the requested precision and then split, so the seconds are neither
+		// cut off just below a whole value nor left at 60.
+		const qint64 scale = static_cast<qint64>(std::pow(10., precision));
+		const qint64 units = std::llround(angle * 3600. * static_cast<double>(scale));
+		d = static_cast<unsigned int>(units / (3600 * scale));
+		m = static_cast<unsigned int>((units / (60 * scale)) % 60);
+		s = static_cast<double>(units % (60 * scale)) / static_cast<double>(scale);
+		return;
 	}
 
 	d = static_cast<unsigned int>(angle);
@@ -498,7 +515,8 @@ QString decDegToDmsStr(const double angle)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(angle, sign, d, m, s);
+	// Whole seconds are shown, so round to them before splitting the angle
+	decDegToDms(angle, sign, d, m, s, 0);
 	return QString("%1%2%3%4\'%5\"").arg(sign?'+':'-').arg(d).arg(QChar(0x00B0)).arg(m,2,10,QLatin1Char('0')).arg(static_cast<unsigned int>(s),2,10,QLatin1Char('0'));
 }
 
@@ -508,7 +526,7 @@ QString decDegToDmsNarration(const double angle, bool sayPlus)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(angle, sign, d, m, s);
+	decDegToDms(angle, sign, d, m, s, 0);
 	QString res(sign ? (sayPlus ? q_("plus") : "") : q_("minus"));
 	if (d>0)
 		res.append(QString(" %1 %2,").arg(QString::number(d), q_("degrees")));
@@ -526,7 +544,7 @@ QString decDegToLatitudeStr(const double latitude, bool dms)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(latitude, sign, d, m, s);
+	decDegToDms(latitude, sign, d, m, s, 0);
 	// Important note: we use untranslatable designations for North and South directions,
 	//                 because on some languages (e.g. Russian) the name of direction is
 	//                 followed the value of latitude.
@@ -547,7 +565,7 @@ QString decDegToLatitudeNarration(const double latitude, bool dms)
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(latitude, sign, d, m, s);
+	decDegToDms(latitude, sign, d, m, s, 0);
 	if (dms)
 		return QString("%1: %2 %3, %4 %5, %6 %7 %8").arg((sign ? qc_("North", "object narration") : qc_("South", "object narration")), QString::number(d), degreesStr, QString::number(m), minutesStr, andStr, narrateDecimal(round(s), 0), secondsStr);
 	else
@@ -574,7 +592,7 @@ QString decDegToLongitudeStr(const double longitude, bool eastPositive, bool sem
 	}
 	if (semiSphere)
 		longMod = longitude > 180. ? longitude-360. : longitude;
-	decDegToDms(longMod, sign, d, m, s);
+	decDegToDms(longMod, sign, d, m, s, 0);
 	// Important note: we use untranslatable designations for East and West directions,
 	//                 because on some languages (e.g. Russian) the name of direction is
 	//                 followed the value of longitude.
@@ -611,7 +629,7 @@ QString decDegToLongitudeNarration(const double longitude, bool eastPositive, bo
 	bool sign;
 	double s;
 	unsigned int d, m;
-	decDegToDms(longMod, sign, d, m, s);
+	decDegToDms(longMod, sign, d, m, s, 0);
 	if (dms)
 		return QString("%1: %2 %3, %4 %5, %6 %7 %8").arg((sign ? positive : negative), QString::number(d), degreesStr, QString::number(m), minutesStr, andStr, QString::number(round(s)), secondsStr);
 	else
@@ -656,7 +674,7 @@ double getDecAngle(const QString& str)
 				  );
 
 	#if (QT_VERSION >= QT_VERSION_CHECK(5, 12, 0))
-	QRegularExpression rex(QRegularExpression::anchoredPattern(reStr), QRegularExpression::CaseInsensitiveOption);
+	static const QRegularExpression rex(QRegularExpression::anchoredPattern(reStr), QRegularExpression::CaseInsensitiveOption);
 	QRegularExpressionMatch match=rex.match(str);
 	if( match.hasMatch() )
 	{
@@ -3161,26 +3179,20 @@ int getFixedFromGregorian(const int year, const int month, const int day)
 int compareVersions(const QString v1, const QString v2)
 {
 	// result (-1: v1<v2; 0: v1==v2; 1: v1>v2)
-	int ver1, ver2, result = 0;
-	QStringList v1s = v1.split(".");	
-	QStringList v2s = v2.split(".");	
-	if (v1s.count()==3) // Full format: X.Y.Z
-		ver1 = v1s.at(0).toInt()*1000 + v1s.at(1).toInt()*100 + v1s.at(2).toInt();
-	else // Short format: X.Y
-		ver1 = v1s.at(0).toInt()*1000 + v1s.at(1).toInt()*100;
-	if (v2s.count()==3)
-		ver2 = v2s.at(0).toInt()*1000 + v2s.at(1).toInt()*100 + v2s.at(2).toInt();
-	else
-		ver2 = v2s.at(0).toInt()*1000 + v2s.at(1).toInt()*100;
-
-	if (ver1<ver2)
-		result = -1;
-	else if (ver1 == ver2)
-		result = 0;
-	else if (ver1 > ver2)
-		result = 1;
-
-	return result;
+	// Compare the versions part by part, so that a part above 9 (e.g. "3.23") or above 99
+	// (the day of the year in snapshot versions like "26.2.349") cannot outweigh the part
+	// before it. A missing part counts as 0: "26.3" is equal to "26.3.0".
+	const QStringList v1s = v1.split(".");
+	const QStringList v2s = v2.split(".");
+	const int parts = static_cast<int>(qMax(v1s.count(), v2s.count()));
+	for (int i=0; i<parts; ++i)
+	{
+		const int p1 = v1s.value(i).toInt();
+		const int p2 = v2s.value(i).toInt();
+		if (p1!=p2)
+			return (p1<p2) ? -1 : 1;
+	}
+	return 0;
 }
 
 int gcd(int a, int b)
@@ -3587,6 +3599,28 @@ QList<double> findSameSkyPosition(const std::function<Vec3d(double)>& directionA
 		if (newCrossing && startJD <= jd && jd <= endJD && v.angle(target) <= tolerance)
 			result.append(jd);
 		t = jd + period; // the nearest crossing is at most half a cycle before t, so t always moves forward
+	}
+	return result;
+}
+
+QList<double> findSamplesAfterLocalMinima(const std::function<double(double)>& f, const double startJD, const double stopJD, const double step)
+{
+	QList<double> result;
+	if (step <= 0.)
+		return result;
+
+	// The step stays constant. A function like the distance of two objects is smallest at the very events
+	// searched for, and a longer step taken there can jump past the minimum (issue #5228).
+	double prevValue = f(startJD);
+	int prevSign = 0;
+	for (double jd = startJD + step; jd <= stopJD; jd += step)
+	{
+		const double value = f(jd);
+		const int valueSign = sign(value - prevValue);
+		if (prevSign == -1 && valueSign != -1)
+			result.append(jd);
+		prevValue = value;
+		prevSign = valueSign;
 	}
 	return result;
 }

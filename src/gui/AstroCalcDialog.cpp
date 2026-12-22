@@ -149,6 +149,7 @@ void AstroCalcDialog::retranslate()
 	if (dialog)
 	{
 		ui->retranslateUi(dialog);
+		ui->monthlyElevationHourSpinBox->setSuffix(QStringLiteral(" ") + qc_("h", "time"));
 		setCelestialPositionsHeaderNames();
 		setHECPositionsHeaderNames();
 		setEphemerisHeaderNames();
@@ -448,7 +449,10 @@ void AstroCalcDialog::createDialogContent()
 	monthlyElevationPositiveLimit=(conf->value("astrocalc/me_positive_limit", 0).toInt());
 	ui->monthlyElevationPositiveLimitSpinBox->setValue(monthlyElevationPositiveLimit);
 	ui->monthlyElevationTime->setValue(conf->value("astrocalc/me_time", 0).toInt());
-	syncMonthlyElevationTime();
+	ui->monthlyElevationHourSpinBox->setValue(ui->monthlyElevationTime->value());
+	ui->monthlyElevationHourSpinBox->setSuffix(QStringLiteral(" ") + qc_("h", "time"));
+	connect(ui->monthlyElevationTime, &QSlider::valueChanged, ui->monthlyElevationHourSpinBox, &QSpinBox::setValue);
+	connect(ui->monthlyElevationHourSpinBox, qOverload<int>(&QSpinBox::valueChanged), ui->monthlyElevationTime, &QSlider::setValue);
 	connect(ui->monthlyElevationTime,                 &QSlider::valueChanged,  this, &AstroCalcDialog::updateMonthlyElevationTime);
 	connect(ui->monthlyElevationPositiveCheckBox,     &QCheckBox::toggled,     this, &AstroCalcDialog::saveMonthlyElevationPositiveFlag);
 	connect(ui->monthlyElevationPositiveLimitSpinBox, qOverload<int>(&QSpinBox::valueChanged), this, &AstroCalcDialog::saveMonthlyElevationPositiveLimit);
@@ -6125,15 +6129,8 @@ void AstroCalcDialog::populateFunctionsList()
 	secondCB->blockSignals(false);
 }
 
-void AstroCalcDialog::syncMonthlyElevationTime()
-{
-	ui->monthlyElevationTimeInfo->setText(QString("%1 %2").arg(QString::number(ui->monthlyElevationTime->value()), qc_("h", "time")));
-}
-
 void AstroCalcDialog::updateMonthlyElevationTime()
 {
-	syncMonthlyElevationTime();
-
 	conf->setValue("astrocalc/me_time", ui->monthlyElevationTime->value());
 
 	drawMonthlyElevationGraph();
@@ -7089,15 +7086,15 @@ QMap<double, double> AstroCalcDialog::findClosestApproach(PlanetP& object1, Stel
 	QMap<double, double> separations;
 	QPair<double, double> extremum;
 
-	if (object2->getType()=="Planet")
+	const PlanetP secondPlanet = object2->getType()=="Planet" ? qSharedPointerCast<Planet>(object2) : PlanetP();
+	if (secondPlanet)
 	{
-		PlanetP planet = qSharedPointerCast<Planet>(object2);
 		// We shouldn't compute eclipses and shadow transits not for planets and their moons
-		if (mode==PhenomenaTypeIndex::Shadows && object2->getEnglishName()!="Sun" && planet->getParent()!=object1)
+		if (mode==PhenomenaTypeIndex::Shadows && secondPlanet->getEnglishName()!="Sun" && secondPlanet->getParent()!=object1)
 			return separations;
 
 		// If we don't have at least partial overlap between planet valid dates and our interval, skip by returning an empty map.
-		const Vec2d planetValidityLimits=planet->getValidPositionalDataRange(Planet::PositionQuality::Position);
+		const Vec2d planetValidityLimits=secondPlanet->getValidPositionalDataRange(Planet::PositionQuality::Position);
 		if ( (planetValidityLimits[0] > stopJD) || (planetValidityLimits[1] < startJD) )
 			return separations;
 	}
@@ -7106,54 +7103,25 @@ QMap<double, double> AstroCalcDialog::findClosestApproach(PlanetP& object1, Stel
 	Q_ASSERT(objects.isEmpty());
 	objects.append(object1->getEnglishName());
 	objects.append(object2->getEnglishName());
-	double step0 = findInitialStep(startJD, stopJD, objects);
-	double step = step0;
-	double jd = startJD;
-	double prevDist = findDistance(jd, object1, object2, mode);
-	int prevSgn = 0;
-	jd += step;
-	while (jd <= stopJD)
+	double step = findInitialStep(startJD, stopJD, objects);
+	if (secondPlanet && secondPlanet->getPlanetType()==Planet::isMoon && secondPlanet->getParent()==object1)
 	{
-		double dist = findDistance(jd, object1, object2, mode);
-		int sgn = StelUtils::sign(dist - prevDist);
-
-		double factor = qAbs((dist - prevDist) / dist);
-		if (factor > 10.)
-			step = step0 * factor / 10.;
-		else
-			step = step0;
-
-		if (sgn != prevSgn && prevSgn == -1)
+		// A moon can pass in front of and behind its planet in one orbit. Sample both approaches.
+		const double period = secondPlanet->getSiderealPeriod();
+		if (period > 0.)
+			step = qMin(step, period / 8.);
+	}
+	auto distanceAt = [&](double jd) { return findDistance(jd, object1, object2, mode); };
+	const QList<double> samples = StelUtils::findSamplesAfterLocalMinima(distanceAt, startJD, stopJD, step);
+	for (const double jd : samples)
+	{
+		// The distance stops decreasing at jd: search back from there for the minimum
+		if (findPrecise(&extremum, object1, object2, jd, step, 1, mode))
 		{
-			if (step > step0)
-			{
-				jd -= step;
-				step = step0;
-				sgn = prevSgn;
-				while (jd <= stopJD)
-				{
-					dist = findDistance(jd, object1, object2, mode);
-					sgn = StelUtils::sign(dist - prevDist);
-					if (sgn != prevSgn)
-						break;
-
-					prevDist = dist;
-					prevSgn = sgn;
-					jd += step;
-				}
-			}
-
-			if (findPrecise(&extremum, object1, object2, jd, step, sgn, mode))
-			{
-				double sep = extremum.second * 180. / M_PI;
-				if (sep < maxSeparation)
-					separations.insert(extremum.first, extremum.second);
-			}
+			double sep = extremum.second * 180. / M_PI;
+			if (sep < maxSeparation)
+				separations.insert(extremum.first, extremum.second);
 		}
-
-		prevDist = dist;
-		prevSgn = sgn;
-		jd += step;
 	}
 	return separations;
 }

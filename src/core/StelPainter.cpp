@@ -18,6 +18,7 @@
  */
 
 #include "StelPainter.hpp"
+#include "GeomMath.hpp"
 
 #include "StelApp.hpp"
 #include "StelSRGB.hpp"
@@ -46,6 +47,8 @@
 #include <QStringView>
 #include <QVector>
 
+#include <vector>
+
 namespace
 {
 static const int TEX_CACHE_LIMIT = 7000000;
@@ -57,6 +60,9 @@ static const int TEX_CACHE_LIMIT = 7000000;
 QOpenGLVertexArrayObject* vao;
 QOpenGLBuffer* verticesVBO;
 QOpenGLBuffer* indicesVBO;
+
+// CPU-side staging memory for StelOpenGL::uploadToArrayBuffer()
+std::vector<char> verticesStagingBuffer;
 }
 
 #ifndef NDEBUG
@@ -882,14 +888,11 @@ void StelPainter::drawText(float x, float y, const QString& str, float angleDeg,
 		auto& pr = *textShaderProgram;
 		pr.bind();
 
-		const auto bufferSize = vertexArray.vertexSizeInBytes()*vertexCount +
-		                        texCoordArray.vertexSizeInBytes()*vertexCount;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = vertexArray.vertexSizeInBytes()*vertexCount;
-		verticesVBO->write(0, vertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = vertexArray.vertexSizeInBytes()*vertexCount;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*vertexCount;
-		verticesVBO->write(texCoordDataOffset, texCoordArray.pointer, texCoordDataSize);
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*vertexCount;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{vertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
 
 		pr.setAttributeBuffer(textShaderVars.vertex, vertexArray.type, 0, vertexArray.size);
 		pr.enableAttributeArray(textShaderVars.vertex);
@@ -2754,7 +2757,8 @@ void StelPainter::drawFixedColorWideLinesAsQuads(const ArrayDesc& vertexArray, i
 	const auto lineVertData = static_cast<const float*>(vertexArray.pointer) + vertexArray.size*offset;
 	const int step = mode==Lines ? 2 : 1;
 	const bool connected = mode!=Lines;
-	Vec2f prevV1aNDC, prevV1bNDC, prevLineDirNDC;
+	const Vec2f halfWidthNDC = Vec2f(glState.lineWidth) / viewportSize;
+	Vec2f prevNormal(0.f);
 	for(int n = 0; n < count-1; n += step)
 	{
 		Vec4f in0;
@@ -2789,61 +2793,18 @@ void StelPainter::drawFixedColorWideLinesAsQuads(const ArrayDesc& vertexArray, i
 		const Vec3f ndc0 = Vec3f(clip0.v) / clip0[3];
 		const Vec3f ndc1 = Vec3f(clip1.v) / clip1[3];
 
-		const Vec2f lineDirNDC = normalize(Vec2f(ndc1.v) - Vec2f(ndc0.v));
-		const Vec2f lineDir2d = normalize(lineDirNDC * viewportSize);
-		const Vec2f perpendicularDir2d = Vec2f(-lineDir2d[1], lineDir2d[0]);
-
-		const Vec2f offset2d = (Vec2f(glState.lineWidth) / viewportSize) * perpendicularDir2d;
+		const Vec2f delta = (Vec2f(ndc1.v) - Vec2f(ndc0.v)) * viewportSize;
+		Vec2f normal(-delta[1], delta[0]);
+		// Coincident projected points form a degenerate quad. Never normalize a zero vector.
+		if(normal.normSquared() > 0.f)
+			normal.normalize();
+		const Vec2f offset2d = halfWidthNDC * normal;
 
 		// 2D NDC of the new pairs (a,b) of vertices for each input vertex (0,1)
-		      Vec2f v0aNDC = Vec2f(ndc0.v) + offset2d;
-		      Vec2f v0bNDC = Vec2f(ndc0.v) - offset2d;
+		const Vec2f v0aNDC = Vec2f(ndc0.v) + offset2d;
+		const Vec2f v0bNDC = Vec2f(ndc0.v) - offset2d;
 		const Vec2f v1aNDC = Vec2f(ndc1.v) + offset2d;
 		const Vec2f v1bNDC = Vec2f(ndc1.v) - offset2d;
-
-		if(connected && n > 0) // at n==0 we initialize prevV1{a,b}XY
-		{
-			const auto processLineSide = [lineDirNDC,prevLineDirNDC](const Vec2f& prevV1, Vec2f& currV0) -> bool
-			{
-				// Find prevT and currT for which prevV1+prevLineDirNDC*prevT==currV0+lineDirNDC*currT.
-				// This will define the intersection point of the line side.
-				const float prevT = (lineDirNDC[1]*(prevV1[0]-currV0[0]) + lineDirNDC[0]*(currV0[1]-prevV1[1]))
-				                                                               /
-				                               (lineDirNDC[0]*prevLineDirNDC[1] - lineDirNDC[1]*prevLineDirNDC[0]);
-				const float currT = (prevLineDirNDC[1]*(prevV1[0]-currV0[0]) + prevLineDirNDC[0]*(currV0[1]-prevV1[1]))
-				                                                               /
-				                               (lineDirNDC[0]*prevLineDirNDC[1] - lineDirNDC[1]*prevLineDirNDC[0]);
-				if(prevT > 0 && currT < 0)
-				{
-					// This is the outer corner of a joint. Extrapolate beginning
-					// of the current line back to the intersection.
-					currV0 += lineDirNDC*currT;
-					return true;
-				}
-				return false;
-			};
-
-			// Process one side of the line (we call it A)
-			if(processLineSide(prevV1aNDC, v0aNDC))
-			{
-				// Extrapolate the previous line end forward to the intersection
-				newVertices[6*(n-1)+2][0] = v0aNDC[0]*clip0[3];
-				newVertices[6*(n-1)+2][1] = v0aNDC[1]*clip0[3];
-				newVertices[6*(n-1)+3][0] = v0aNDC[0]*clip0[3];
-				newVertices[6*(n-1)+3][1] = v0aNDC[1]*clip0[3];
-			}
-
-			// Process the second side of the line (we call it B)
-			if(processLineSide(prevV1bNDC, v0bNDC))
-			{
-				// Extrapolate the previous line end forward to the intersection
-				newVertices[6*(n-1)+5][0] = v0bNDC[0]*clip0[3];
-				newVertices[6*(n-1)+5][1] = v0bNDC[1]*clip0[3];
-			}
-		}
-		prevV1aNDC = v1aNDC;
-		prevV1bNDC = v1bNDC;
-		prevLineDirNDC = lineDirNDC;
 
 		// 2D clip space coordinates of the new pairs (a,b) of vertices for each input vertex (0,1)
 		const Vec2f v0a_xy = v0aNDC*clip0[3];
@@ -2864,11 +2825,40 @@ void StelPainter::drawFixedColorWideLinesAsQuads(const ArrayDesc& vertexArray, i
 		newVertices[6*n+3] = v1a;
 		newVertices[6*n+4] = v0b;
 		newVertices[6*n+5] = v1b;
+
+		// Only extend the outer side. The inner sides already overlap.
+		const float turn = prevNormal[0]*normal[1] - prevNormal[1]*normal[0];
+		if(connected && n > 0 && turn != 0.f)
+		{
+			Vec2f miter;
+			if(computeLineMiter(prevNormal, normal, miter))
+			{
+				const Vec2f offset = halfWidthNDC * miter * clip0[3];
+				if(turn < 0.f)
+				{
+					const Vec4f corner(clip0[0]+offset[0], clip0[1]+offset[1], clip0[2], clip0[3]);
+					newVertices[6*n-4] = newVertices[6*n-3] = newVertices[6*n] = corner;
+				}
+				else
+				{
+					const Vec4f corner(clip0[0]-offset[0], clip0[1]-offset[1], clip0[2], clip0[3]);
+					newVertices[6*n-1] = newVertices[6*n+1] = newVertices[6*n+4] = corner;
+				}
+			}
+			else
+			{
+				// Bevel a sharp turn instead of extending it into a spike (e.g. an edge-on orbit).
+				newVertices.push_back(clip0);
+				newVertices.push_back(turn < 0.f ? v0a : newVertices[6*n-1]);
+				newVertices.push_back(turn < 0.f ? newVertices[6*n-4] : v0b);
+			}
+		}
+		prevNormal = normal;
 	}
 	if(mode == LineLoop)
 	{
 		// Connect the ends
-		const auto lastN = newVertices.size()-1;
+		const auto lastN = 6*(count-1)-1; // Bevel triangles follow the segment quads.
 		Q_ASSERT(lastN >= 2);
 		newVertices.push_back(newVertices[lastN-2]);
 		newVertices.push_back(newVertices[lastN]);
@@ -2998,14 +2988,11 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		const TexturesShaderVars& shaderVars = useAdjustedTextureShader ? adjustedTexturesShaderVars : texturesShaderVars;
 		pr->bind();
 
-		const auto bufferSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(0, projectedVertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(texCoordDataOffset, texCoordArray.pointer, texCoordDataSize);
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize}});
 
 		pr->setAttributeBuffer(shaderVars.vertex, projectedVertexArray.type, 0, projectedVertexArray.size);
 		pr->enableAttributeArray(shaderVars.vertex);
@@ -3030,18 +3017,14 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		pr = texturesColorShaderProgram;
 		pr->bind();
 
-		const auto bufferSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(0, projectedVertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto texCoordDataOffset = vertexDataSize;
-		const auto texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(texCoordDataOffset, texCoordArray.pointer, texCoordDataSize);
+		const GLsizeiptr texCoordDataSize = texCoordArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto colorDataOffset = vertexDataSize + texCoordDataSize;
-		const auto colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(colorDataOffset, colorArray.pointer, colorDataSize);
+		const GLsizeiptr colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {texCoordArray.pointer, texCoordDataSize},
+		                                 {colorArray.pointer, colorDataSize}});
 
 		pr->setAttributeBuffer(texturesColorShaderVars.vertex, projectedVertexArray.type, 0, projectedVertexArray.size);
 		pr->enableAttributeArray(texturesColorShaderVars.vertex);
@@ -3065,14 +3048,11 @@ void StelPainter::drawFromArray(DrawingMode mode, int count, int offset, bool do
 		pr = coreProfileWideLineMode ? colorfulWideLineShaderProgram : colorShaderProgram;
 		pr->bind();
 
-		const auto bufferSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy +
-								colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->allocate(bufferSize);
-		const auto vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(0, projectedVertexArray.pointer, vertexDataSize);
+		const GLsizeiptr vertexDataSize = projectedVertexArray.vertexSizeInBytes()*numberOfVerticesToCopy;
 		const auto colorDataOffset = vertexDataSize;
-		const auto colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
-		verticesVBO->write(colorDataOffset, colorArray.pointer, colorDataSize);
+		const GLsizeiptr colorDataSize = colorArray.vertexSizeInBytes()*numberOfVerticesToCopy;
+		StelOpenGL::uploadToArrayBuffer(this, verticesStagingBuffer,
+		                                {{projectedVertexArray.pointer, vertexDataSize}, {colorArray.pointer, colorDataSize}});
 
 		if(coreProfileWideLineMode)
 		{
