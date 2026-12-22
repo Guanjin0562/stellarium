@@ -295,7 +295,7 @@ void AsterismMgr::draw(StelCore* core)
 
 	// Bottom-to-top layer order: constellation boundaries (already drawn by
 	// ConstellationMgr::draw()), asterism lines, constellation lines,
-	// asterism labels, constellation labels.
+	// asterism labels, constellation labels, zodiac/lunar-system labels.
 	drawLines(sPainter, core);
 	drawRayHelpers(sPainter, core);
 
@@ -312,6 +312,9 @@ void AsterismMgr::draw(StelCore* core)
 
 	if (constellations)
 		constellations->drawNamesLayer(sPainter, vel);
+
+	if (constellations)
+		constellations->drawPartitionLabelsLayer(sPainter, core);
 }
 
 // Draw asterisms lines

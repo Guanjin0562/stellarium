@@ -108,6 +108,8 @@ public:
 	//! lines and labels with asterism lines and labels.
 	void drawLinesLayer(StelPainter& sPainter, const StelCore* core);
 	void drawNamesLayer(StelPainter& sPainter, const Vec3d& obsVelocity);
+	//! Draw zodiac / lunar-system labels above all other layers.
+	void drawPartitionLabelsLayer(StelPainter& sPainter, const StelCore* core);
 
 	///////////////////////////////////////////////////////////////////////////
 	// Methods defined in StelObjectModule class

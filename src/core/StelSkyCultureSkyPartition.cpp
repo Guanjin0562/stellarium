@@ -249,18 +249,10 @@ void StelSkyCultureSkyPartition::updateOffsetFromAries()
 void StelSkyCultureSkyPartition::draw(StelPainter& sPainter, const Vec3d &obsVelocity)
 {
 	Q_UNUSED(obsVelocity)
-	static StelSkyCultureMgr *scMgr=GETSTELMODULE(StelSkyCultureMgr);
 	static StarMgr *starMgr=GETSTELMODULE(StarMgr);
 	static StelCore *core=StelApp::getInstance().getCore();
 	StelProjectorP prj = core->getProjection(frameType, (frameType!=StelCore::FrameAltAz && frameType!=StelCore::FrameFixedEquatorial) ? StelCore::RefractionAuto : StelCore::RefractionOff);
 	sPainter.setProjector(prj);
-	QFont font=QGuiApplication::font();
-	font.setPixelSize(fontSize);
-	const bool lrFlipped=core->getFlipHorz();
-	const bool vertFlipped=core->getFlipVert();
-	const double txtOffset=lrFlipped ? 0.1 : -0.1; // coordinate offset for projecting text
-	const float yShift = vertFlipped ? -fontSize : 0.f;
-	const float screenScale = prj->getDevicePixelsPerPixel();
 
 	// If defined, find the necessary shift from single linkStar and offset, or use custom offset
 	updateOffsetFromAries();
@@ -340,6 +332,24 @@ void StelSkyCultureSkyPartition::draw(StelPainter& sPainter, const Vec3d &obsVel
 
 	centerLine->setCulturalOffset(offsetFromAries);
 	centerLine->draw(sPainter, 1.f); // The second arg. is irrelevant, will be restored again in the caller...
+
+}
+
+void StelSkyCultureSkyPartition::drawLabels(StelPainter& sPainter)
+{
+	static StelSkyCultureMgr *scMgr=GETSTELMODULE(StelSkyCultureMgr);
+	static StarMgr *starMgr=GETSTELMODULE(StarMgr);
+	static StelCore *core=StelApp::getInstance().getCore();
+	StelProjectorP prj = core->getProjection(frameType, (frameType!=StelCore::FrameAltAz && frameType!=StelCore::FrameFixedEquatorial) ? StelCore::RefractionAuto : StelCore::RefractionOff);
+	sPainter.setProjector(prj);
+	QFont font=QGuiApplication::font();
+	font.setPixelSize(fontSize);
+	const bool lrFlipped=core->getFlipHorz();
+	const bool vertFlipped=core->getFlipVert();
+	const double txtOffset=lrFlipped ? 0.1 : -0.1; // coordinate offset for projecting text
+	const float yShift = vertFlipped ? -fontSize : 0.f;
+	const float screenScale = prj->getDevicePixelsPerPixel();
+	updateOffsetFromAries();
 
 	// Helper function to get label latitude
 	auto getLabelLat = [this]() -> double {

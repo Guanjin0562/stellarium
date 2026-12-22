@@ -731,6 +731,29 @@ void ConstellationMgr::drawNamesLayer(StelPainter& sPainter, const Vec3d& obsVel
 	drawNames(sPainter, obsVelocity);
 }
 
+void ConstellationMgr::drawPartitionLabelsLayer(StelPainter& sPainter, const StelCore* core)
+{
+	if (core->getCurrentPlanet()->getEnglishName()!="Earth")
+		return;
+
+	// Match the color, font and blending used by the former combined draw path.
+	QFont font=QGuiApplication::font();
+	font.setPixelSize(fontSize);
+	sPainter.setFont(font);
+	sPainter.setBlending(true);
+
+	if (zodiac && zodiacFader.getInterstate()!=0.f)
+	{
+		sPainter.setColor(zodiacColor, zodiacFader.getInterstate());
+		zodiac->drawLabels(sPainter);
+	}
+	if (lunarSystem && lunarSystemFader.getInterstate()!=0.f)
+	{
+		sPainter.setColor(lunarSystemColor, lunarSystemFader.getInterstate());
+		lunarSystem->drawLabels(sPainter);
+	}
+}
+
 // Draw constellations art textures
 void ConstellationMgr::drawArt(StelPainter& sPainter, const Vec3d &obsVelocity) const
 {

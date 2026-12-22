@@ -144,6 +144,9 @@ public:
         StelSkyCultureSkyPartition(const QJsonObject &description);
 	~StelSkyCultureSkyPartition();
 	void draw(StelPainter& sPainter, const Vec3d &obsVelocity);
+	//! Draw symbols and partition labels only. Kept separate from draw() so the
+	//! layer order can place them above constellation labels.
+	void drawLabels(StelPainter& sPainter);
 	void setFontSize(int newFontSize);
 	//! Update ecliptic obliquity and center line. deltaTime since last frame in seconds.
 	void update(double deltaTime);
@@ -169,7 +172,6 @@ private:
 	//! (from "start_offset", or from a single "link" star). Also required by getLongitudeCoordinate(),
 	//! which is why it runs in update() and not only when the partitions are drawn.
 	void updateOffsetFromAries();
-	//void drawLabels(StelPainter &sPainter) const;
 
 	StelCore::FrameType frameType;         //!< Useful seem only: FrameObservercentricEclipticOfDate (e.g. Zodiac), FrameEquinoxEqu (e.g. Chin. Lunar Mansions)
 	QList<int> partitions;                 //!< A partition into [0] large parts of [1] smaller parts of [2] smaller parts... Currently only 2-part zodiacs [12, 30] or nakshatras [27, 4] are in use.
