@@ -1,0 +1,51 @@
+# name.fab 可疑/非标准编号核查清单
+# 来源: stars/hip_gaia3/name.fab 全文扫描 (脚本 outputs/gen_crossid_review_list.py)
+# 排序: 确认Gould → Gould与Flamsteed同号 → Flamsteed超出 → 格式怪异/其他; 组内按 HIP 升序
+# 类别: A=被注释废弃行; B=格式怪异N_Const_k; C=同HIP同号Gould裸别名; D=裸数字超佛氏上限离群
+# 格式: 可疑编号 | StarId | 键类型 | 备注
+# 备注: [组]类别/行号/同HIP别名/定性; 边缘项(仅超1)可能是Kostjuk表不全导致的假阳性
+120_Phe | HIP 8240 | HIP | [确认Gould]同号Gould裸别名;行3751;别名:120_Phe
+82_Eri | HIP 15510 | HIP | [确认Gould]被注释行(疑Gould裸数字);行2151;别名:e_Eri
+31_Men | HIP 25776 | HIP | [确认Gould]同号Gould裸别名;行3124;别名:31_Men
+72_Col | HIP 28756 | HIP | [确认Gould]同号Gould裸别名;行1520;别名:72_Col
+61_Pic | HIP 30932 | HIP | [确认Gould]同号Gould裸别名;行3768;别名:61_Pic
+61_Pup | HIP 34059 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4059;别名:H_Pup
+59_Pup | HIP 34081 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4058;别名:C_Pup
+70_Pup | HIP 34802 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4060;别名:E_Pup
+71_Pup | HIP 34834 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4061;别名:I_Pup
+72_Pup | HIP 34899 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4062;别名:L1_Pup
+145_CMa | HIP 35210 | HIP | [确认Gould]同号Gould裸别名;超佛氏上限离群;行974;别名:145_CMa
+142_Pup | HIP 37174 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4065;别名:y3_Pup
+138_Pup | HIP 37223 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4063;别名:e_Pup
+140_Pup | HIP 37379 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4064;别名:-
+171_Pup | HIP 37853 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4066;别名:-
+188_Pup | HIP 38146 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4067;别名:-
+212_Pup | HIP 38423 | HIP | [确认Gould]被注释行(疑Gould裸数字);行4068;别名:-
+16_Vel | HIP 40282 | HIP | [确认Gould]同号Gould裸别名;行4958;别名:16_Vel
+33_Vel | HIP 41616 | HIP | [确认Gould]同号Gould裸别名;行4959;别名:A_Vel,33_Vel
+47_Vel | HIP 42177 | HIP | [确认Gould]同号Gould裸别名;行4960;别名:E_Vel,47_Vel
+154_Vel | HIP 47717 | HIP | [确认Gould]同号Gould裸别名;行4961;别名:O_Vel,154_Vel
+35_Cru | HIP 61136 | HIP | [确认Gould]同号Gould裸别名;行1700;别名:35_Cru
+39_Cru | HIP 61966 | HIP | [确认Gould]同号Gould裸别名;行1701;别名:39_Cru
+236_Vir | HIP 69929 | HIP | [确认Gould]同号Gould裸别名;超佛氏上限离群;行5109;别名:236_Vir;定性:Gould 236 G. Vir; 当前映射已被变星 CS_Vir 取代
+1_Mon | HIP 28321 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行3148;别名:1_Mon
+2_Mon | HIP 28325 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行3149;别名:2_Mon
+3_Mon | HIP 28574 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行3150;别名:3_Mon
+2_Leo | HIP 46454 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行2708;别名:ω_Leo,2_Leo
+3_Leo | HIP 46457 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行2709;别名:3_Leo
+2_Sgr | HIP 87072 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行4165;别名:2_Sgr,3_Sgr
+15_Aql | HIP 93717 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行325;别名:h_Aql,15_Aql
+30_Peg | HIP 110298 | HIP | [Gould与Flamsteed同号]同号Gould裸别名;行3568;别名:30_Peg
+16_Tri | HIP 13121 | HIP | [Flamsteed超出]超佛氏上限离群;行4718;别名:16_Tri;边缘(超1,需确认)
+87_Gem | HIP 32968 | HIP | [Flamsteed超出]超佛氏上限离群;行2292;别名:87_Gem;定性:佛氏仅到85; 双子座不在Gould目录, 87为非标准名
+58_Cam | HIP 40875 | HIP | [Flamsteed超出]超佛氏上限离群;行3047;别名:30_Lyn,58_Cam;边缘(超1,需确认)
+30_Mon | HIP 41307 | HIP | [Flamsteed超出]超佛氏上限离群;行3181;别名:C_Hya,30_Mon;边缘(超1,需确认)
+31_Mon | HIP 42835 | HIP | [Flamsteed超出]超佛氏上限离群;行3182;别名:F_Hya,31_Mon
+53_LMi | HIP 54487 | HIP | [Flamsteed超出]超佛氏上限离群;行2855;别名:67_Leo,53_LMi;边缘(超1,需确认)
+87_UMa | HIP 67627 | HIP | [Flamsteed超出]超佛氏上限离群;行4869;别名:i_Dra,10_Dra,87_UMa;边缘(超1,需确认)
+51_Lib | HIP 78727 | HIP | [Flamsteed超出]超佛氏上限离群;行4248;别名:ξ_Sco,51_Lib;边缘(超1,需确认)
+191_Oph | HIP 85242 | HIP | [Flamsteed超出]超佛氏上限离群;行3346;别名:191_Oph,33_Sco;定性:佛氏仅到74; Gould 191 G. Oph 属于 HIP 88192(另一星)
+70_Sgr | HIP 89980 | HIP | [Flamsteed超出]超佛氏上限离群;行4228;别名:70_Sgr;定性:佛氏仅到65; 该星Gould=56 G. Sgr(异号), 70为遗留非标准名
+79_Dra | HIP 107995 | HIP | [Flamsteed超出]超佛氏上限离群;行1998;别名:79_Dra;边缘(超1,需确认)
+80_Dra | HIP 109434 | HIP | [Flamsteed超出]超佛氏上限离群;行1999;别名:80_Dra
+3_Col_1 | HIP 30277 | HIP | [格式怪异/其他]格式怪异N_Const_k;行1519;别名:δ_Col,3_CMa,3_Col_1;定性:历史编号 3 CMa 按现代星座Col改写, _1 为格式残留; 非佛氏非Gould
